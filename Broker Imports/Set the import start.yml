@@ -1,0 +1,29 @@
+info:
+  name: Set the import start
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/broker-import-starts"
+  body:
+    type: json
+    data: |-
+      {
+        "brokerName": "ZERODHA",
+        "accountHolder": "Holder One",
+        "startsOn": "2025-04-01"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The first trade date your imports from one broker, for one holder, may carry (W-440c1, D-1057 C8a): trades before it were
+  entered by hand, and an import refuses them. Set once, before the first import; sending the same date again changes
+  nothing, a different date is refused (a correction is a runbook step).

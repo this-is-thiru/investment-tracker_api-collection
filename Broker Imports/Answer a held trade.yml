@@ -1,0 +1,32 @@
+info:
+  name: Answer a held trade
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/held-trades/:id/answers"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "answer": "SAME_TRADE"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Answers a `HELD` trade from List held trades (its `id`): `SAME_TRADE` drops it as a trade already recorded (its key kept,
+  so the file sent again records nothing); `DIFFERENT_TRADE` records it through the flow that received it. Then the rows
+  waiting behind it are recorded in order, until one resembles another trade or is refused — that one is held in its turn,
+  and the answer says so.

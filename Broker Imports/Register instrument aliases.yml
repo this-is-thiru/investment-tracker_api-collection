@@ -1,0 +1,36 @@
+info:
+  name: Register instrument aliases
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instrument-aliases"
+  body:
+    type: json
+    data: |-
+      {
+        "aliases": [
+          { "kind": "ISIN", "brokerName": null, "value": "INE000A01011", "stockCode": "DUMMY" },
+          { "kind": "SCRIP_CODE", "brokerName": "UPSTOX", "value": "500000", "stockCode": "DUMMY" },
+          { "kind": "BROKER_SYMBOL", "brokerName": "FYERS", "value": "DUMMY LTD", "stockCode": "DUMMY" }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Registers what a broker's file names an instrument by, against the stock code the app records it under (W-440b, D-1055,
+  D-1056): an ISIN (no broker), an Upstox scrip code, or a Fyers symbol. An import refuses a row whose instrument is not
+  registered, naming it. The values here are made up: register the ones your files write.
+
+  **Answers:** what was registered. All or nothing: one refused alias (a malformed ISIN, a value already naming another
+  stock) refuses the call, naming it.
+
+  **Authorisation:** `SUPER_USER`.

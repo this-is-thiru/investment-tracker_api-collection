@@ -1,0 +1,18 @@
+info:
+  name: List instrument aliases
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instrument-aliases"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:** every registered alias, a page at a time (`page`, `size`). **Authorisation:** `SUPER_USER`.

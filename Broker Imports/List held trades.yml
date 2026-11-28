@@ -1,0 +1,26 @@
+info:
+  name: List held trades
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/held-trades"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Trades held for your answer instead of recorded (W-440e1, W-440e2; D-1063 C16): an imported row resembling a trade entered
+  by hand, or a trade entered by hand (V2, V1, the template upload) resembling an imported one — same broker, holder, stock,
+  side, date and quantity, the price within 0.05 — and the later rows of its stock waiting behind it. In the import's
+  execution order, a page at a time.
+
+  **Each:** `id`, `status` (`HELD` answerable, `WAITING` behind one), `source`, `reason` (the trade it resembles), the file and
+  row, the trade. While any is held: imports, uploads and V1 are refused; V2 and corporate actions for its stock; holdings
+  answer `X-Held-Trades`, P&L `heldTrades`; tax on the portfolio refuses (W-440e3).
