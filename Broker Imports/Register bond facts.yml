@@ -1,0 +1,39 @@
+info:
+  name: Register bond facts
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instrument-bond-facts"
+  body:
+    type: json
+    data: |-
+      {
+        "bonds": [
+          {
+            "stockCode": "DUMMY-NCD",
+            "listed": true,
+            "marketLinked": false
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Registers a bond or debenture's facts (W-437c, D-1088): whether it is listed in a recognised stock exchange in India, and
+  whether it is a market-linked debenture, under the stock code its trades are stored under. A bond sale's term turns on these:
+  listed, twelve months; unlisted or market-linked, short-term however long it is held. A capital-gains summary holding a bond
+  sale is refused, naming the bond, until they are registered. The values here are made up: state your bonds' own.
+
+  **Answers:** `created` and `skipped` (already on file with the same facts). All or nothing: other facts already on file for
+  the bond, a bond listed twice or a field left out refuses the call, naming it.
+
+  **Authorisation:** `SUPER_USER`.
