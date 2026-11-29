@@ -16,14 +16,9 @@ settings:
 
 docs: |-
   **Purpose:**
-  What the engine computed against what the user entered, per trade, with the difference. This is
-  the report Phase B exists to produce: shadow recording accumulates computed charges beside the
-  user-entered ones without changing anything, and these deltas are what has to be understood
-  before the computed total is allowed near cost basis.
-
-  **Requires `app.charges.shadow-recording=true`.** With the shipped default of `false` nothing is
-  recorded through the trade path, so `rows` is empty and `transactionsWithoutComputation` equals
-  the user's whole transaction count.
+  What the engine computed against what the user entered, per trade, with the difference. The
+  trade path prices and records every V2 trade and every V1 buy, so a trade with no row here was
+  recorded before the engine, or its pricing failed and was logged.
 
   **Reading the response:**
 
