@@ -1,0 +1,44 @@
+info:
+  name: Register fund shares
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instrument-fund-shares"
+  body:
+    type: json
+    data: |-
+      {
+        "funds": [
+          {
+            "stockCode": "DUMMY-FLEXI",
+            "taxYear": "2025-2026",
+            "listedEquityBasisPoints": 6800,
+            "debtAndMoneyMarketBasisPoints": 500,
+            "exchangeTradedFundUnitsBasisPoints": 0,
+            "exchangeTradedFundEquityBasisPoints": 0,
+            "debtFundUnitsBasisPoints": 0
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Registers a fund's holdings shares for one tax year, copied from its factsheet, in basis points (6500 is 65%) (W-437a, D-1073):
+  its listed domestic equity, its debt and money-market instruments, and for a fund of funds its share in one exchange-traded
+  fund with that fund's listed equity, and its share in debt funds. A share it does not hold is 0. A fund sale's term and rate
+  turn on these; a capital-gains summary holding a fund sale is refused, naming the fund and year, until they are registered.
+  The values here are made up: copy your funds' own.
+
+  **Answers:** `created` and `skipped` (already on file with the same shares). All or nothing: other shares already on file
+  for that year, a year not written as 2025-2026, a share outside 0 – 10000 or a field left out refuses the call, naming it.
+
+  **Authorisation:** `SUPER_USER`.
