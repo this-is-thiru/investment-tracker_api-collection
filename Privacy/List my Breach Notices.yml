@@ -1,0 +1,23 @@
+info:
+  name: List my Breach Notices
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/privacy/breach-notices"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The breach notices that reach the caller: what happened, its likely consequences, what is being done, and what they can
+  do to protect themselves.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/privacy/breach-notices` — the token names the user.

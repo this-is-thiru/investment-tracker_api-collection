@@ -1,0 +1,33 @@
+info:
+  name: Answer a Grievance (admin)
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/grievances/:grievanceId/answer"
+  params:
+    - name: grievanceId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "text": "The answer to the grievance."
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The owner's answer to one grievance.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/grievances/:grievanceId/answer` — `SUPER_USER` only.
+  `text` is required; a grievance already answered is refused (400, naming when).

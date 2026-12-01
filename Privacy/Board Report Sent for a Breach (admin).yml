@@ -1,0 +1,27 @@
+info:
+  name: Board Report Sent for a Breach (admin)
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/board-report-sent"
+  params:
+    - name: noticeId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Records that the detailed report on the breach was sent to the Board. Recorded once; a second call is refused (400,
+  naming when).
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/board-report-sent` — `SUPER_USER` only; no body.

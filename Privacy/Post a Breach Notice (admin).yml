@@ -1,0 +1,43 @@
+info:
+  name: Post a Breach Notice (admin)
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices"
+  body:
+    type: json
+    data: |-
+      {
+        "text": {
+          "description": "What happened, its extent and when.",
+          "consequences": "What is likely to follow for you.",
+          "mitigation": "What has been done and is being done.",
+          "safetyMeasures": "What you can do to protect yourself."
+        },
+        "becameAwareAt": "2026-11-30T10:00:00",
+        "scope": "LISTED",
+        "emails": [
+          "user@example.com"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The owner's report of a personal-data breach; answers 201 with the case. Each affected user reads it with "List my
+  Breach Notices".
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices` — `SUPER_USER` only.
+
+  - `text`: `description`, `consequences`, `mitigation`, `safetyMeasures`, each required.
+  - `becameAwareAt`: `yyyy-MM-dd'T'HH:mm:ss`, UTC, not in the future.
+  - `scope`: `LISTED` (the users in `emails`) or `EVERY_REGISTERED_USER`; a notice must reach at least one user.

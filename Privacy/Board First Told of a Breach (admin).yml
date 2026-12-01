@@ -1,0 +1,26 @@
+info:
+  name: Board First Told of a Breach (admin)
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/board-intimated"
+  params:
+    - name: noticeId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Records that the Board was first told of the breach. Recorded once; a second call is refused (400, naming when).
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/board-intimated` — `SUPER_USER` only; no body.

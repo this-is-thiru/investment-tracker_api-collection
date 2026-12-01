@@ -1,0 +1,29 @@
+info:
+  name: Raise a Grievance
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/privacy/grievances"
+  body:
+    type: json
+    data: |-
+      {
+        "text": "My statement of the grievance."
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Raises a grievance with the owner; answers 201 with its receipt: when it was received and the date by which it will be
+  answered.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/privacy/grievances` — the token names the user. `text` is required.

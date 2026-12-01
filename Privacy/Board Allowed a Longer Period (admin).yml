@@ -1,0 +1,35 @@
+info:
+  name: Board Allowed a Longer Period (admin)
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/board-extension"
+  params:
+    - name: noticeId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "reportDueAt": "2026-12-31T10:00:00",
+        "reference": "The Board reference"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Records a longer period the Board allowed for the detailed report, on a written request.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/board-extension` — `SUPER_USER` only.
+  `reportDueAt` (`yyyy-MM-dd'T'HH:mm:ss`, UTC) and `reference` are required; a due time not later than the current one is
+  refused.

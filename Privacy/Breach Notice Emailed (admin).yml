@@ -1,0 +1,36 @@
+info:
+  name: Breach Notice Emailed (admin)
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/emailed"
+  params:
+    - name: noticeId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "emails": [
+          "user@example.com"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Records the affected users the owner has emailed the notice to, and answers the breach report.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/emailed` — `SUPER_USER` only.
+  `emails` must name at least one user, each one the breach affects (400 naming any other). A user already recorded
+  keeps the first time, so a repeated call changes nothing.

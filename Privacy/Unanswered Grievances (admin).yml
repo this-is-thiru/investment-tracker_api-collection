@@ -1,0 +1,22 @@
+info:
+  name: Unanswered Grievances (admin)
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/grievances"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Every grievance not yet answered, the one due soonest first.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/grievances` — `SUPER_USER` only.
