@@ -1,0 +1,36 @@
+info:
+  name: Add a Family Member
+  type: http
+  seq: 32
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/family-members"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Asha",
+        "relationship": "PARENT",
+        "dateOfBirth": "1958-05-01",
+        "dependant": false,
+        "residentInIndia": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Adds a family member to the profile, referenced by id across years.
+
+  **Endpoint:** `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/family-members`
+
+  `name`, `relationship` (`SPOUSE`, `CHILD`, `PARENT`, `SIBLING`, `DEPENDANT_OTHER`) and `dateOfBirth` are required; `pan` is checked if given; `dependant`, `disability`, `dateOfDeath`, `multipleBirthAfterFirstChild`, `residentInIndia` are optional. 400 where the profile is not this account's.

@@ -1,0 +1,24 @@
+info:
+  name: Make a Draft Primary
+  type: http
+  seq: 51
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/primary"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Makes the draft its workspace's primary draft; answers the workspace.
+
+  **Endpoint:** `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/primary` — no body.

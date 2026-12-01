@@ -1,0 +1,39 @@
+info:
+  name: Replace a Family Member
+  type: http
+  seq: 34
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/family-members/:id"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Asha",
+        "relationship": "PARENT",
+        "dateOfBirth": "1958-05-01",
+        "dependant": false,
+        "residentInIndia": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Replaces one family member of the profile with the body, whole.
+
+  **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/family-members/:id`
+
+  `name`, `relationship` (`SPOUSE`, `CHILD`, `PARENT`, `SIBLING`, `DEPENDANT_OTHER`) and `dateOfBirth` are required; `pan` is checked if given; `dependant`, `disability`, `dateOfDeath`, `multipleBirthAfterFirstChild`, `residentInIndia` are optional. 400 where the profile holds no such record.

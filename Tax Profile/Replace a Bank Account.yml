@@ -1,0 +1,39 @@
+info:
+  name: Replace a Bank Account
+  type: http
+  seq: 46
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/bank-accounts/:id"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "bankName": "State Bank",
+        "ifsc": "SBIN0000001",
+        "maskedNumber": "XXXX1234",
+        "kind": "SAVINGS",
+        "nominatedForRefund": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Replaces one bank account of the profile with the body, whole.
+
+  **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/bank-accounts/:id`
+
+  `bankName` and `kind` (`SAVINGS`, `TIME_DEPOSIT`, `CURRENT`, `POST_OFFICE`) are required; `ifsc`, `maskedNumber` and `nominatedForRefund` are optional. 400 where the profile holds no such record.

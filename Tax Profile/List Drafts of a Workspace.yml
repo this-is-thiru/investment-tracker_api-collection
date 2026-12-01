@@ -1,0 +1,27 @@
+info:
+  name: List Drafts of a Workspace
+  type: http
+  seq: 48
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/workspaces/:taxYear/drafts"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+    - name: taxYear
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The drafts of the profile's workspace for a tax year.
+
+  **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/workspaces/:taxYear/drafts`

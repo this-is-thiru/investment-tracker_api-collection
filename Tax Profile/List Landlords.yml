@@ -1,0 +1,24 @@
+info:
+  name: List Landlords
+  type: http
+  seq: 39
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/landlords"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The profile's landlords.
+
+  **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/landlords` — 400 where the profile is not this account's.

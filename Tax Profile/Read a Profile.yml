@@ -1,0 +1,24 @@
+info:
+  name: Read a Profile
+  type: http
+  seq: 30
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  One profile of the account, its PAN shown masked.
+
+  **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId` — 400 where the profile is not this account's.

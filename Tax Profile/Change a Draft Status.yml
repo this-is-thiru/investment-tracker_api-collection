@@ -1,0 +1,33 @@
+info:
+  name: Change a Draft Status
+  type: http
+  seq: 50
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/status"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "status": "READY"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Moves a draft to another status: `DRAFT`, `READY`, `ACTED_ON`, `ARCHIVED`.
+
+  **Endpoint:** `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/status`
+
+  - `status` is required ("A status change needs a status").
+  - `regimeCode` is sent only with `ACTED_ON` — the regime the user elected — and must be one the year offers.

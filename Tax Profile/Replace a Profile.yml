@@ -1,0 +1,39 @@
+info:
+  name: Replace a Profile
+  type: http
+  seq: 31
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Self",
+        "pan": "ABCDE1234F",
+        "kind": "INDIVIDUAL",
+        "dateOfBirth": "1985-06-01",
+        "residentialStatus": "RESIDENT",
+        "holdsPortfolio": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Replaces a profile's facts with the body, whole.
+
+  **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId`
+
+  - `name`, `pan`, `kind` (`INDIVIDUAL` or `HUF`) and `residentialStatus` are required; an individual needs `dateOfBirth`.
+  - `disability` (`DISABILITY` or `SEVERE_DISABILITY`), `dateOfDeath` and `holdsPortfolio` are optional.
+  - 400 where the profile is not this account's.

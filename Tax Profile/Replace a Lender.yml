@@ -1,0 +1,37 @@
+info:
+  name: Replace a Lender
+  type: http
+  seq: 43
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/lenders/:id"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "State Bank",
+        "kind": "BANK",
+        "address": "Mumbai"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Replaces one lender of the profile with the body, whole.
+
+  **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/lenders/:id`
+
+  `name` and `kind` (`BANK`, `HOUSING_FINANCE_COMPANY`, `EMPLOYER`, `OTHER`) are required; `pan` is checked if given. 400 where the profile holds no such record.

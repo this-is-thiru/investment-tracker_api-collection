@@ -1,0 +1,38 @@
+info:
+  name: Replace a Employer
+  type: http
+  seq: 37
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/employers/:id"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Acme",
+        "tan": "BLRA12345B",
+        "type": "PRIVATE",
+        "address": "Bengaluru"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Replaces one employer of the profile with the body, whole.
+
+  **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/employers/:id`
+
+  `name`, `tan` and `type` (`GOVT`, `PSU`, `PRIVATE`) are required; `pan` is checked if given. A TAN the profile already holds is refused: "This profile already holds an employer with that TAN". 400 where the profile holds no such record.

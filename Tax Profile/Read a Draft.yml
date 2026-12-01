@@ -1,0 +1,24 @@
+info:
+  name: Read a Draft
+  type: http
+  seq: 49
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  One draft with its inputs; the `ETag` header carries its revision, to send as `If-Match` with a PATCH.
+
+  **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId` — 400 where the draft is not this account's.

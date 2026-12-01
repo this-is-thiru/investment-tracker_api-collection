@@ -1,0 +1,36 @@
+info:
+  name: Add a Bank Account
+  type: http
+  seq: 44
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/bank-accounts"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "bankName": "State Bank",
+        "ifsc": "SBIN0000001",
+        "maskedNumber": "XXXX1234",
+        "kind": "SAVINGS",
+        "nominatedForRefund": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Adds a bank account to the profile, referenced by id across years.
+
+  **Endpoint:** `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/bank-accounts`
+
+  `bankName` and `kind` (`SAVINGS`, `TIME_DEPOSIT`, `CURRENT`, `POST_OFFICE`) are required; `ifsc`, `maskedNumber` and `nominatedForRefund` are optional. 400 where the profile is not this account's.

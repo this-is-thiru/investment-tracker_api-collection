@@ -1,0 +1,37 @@
+info:
+  name: Replace a Landlord
+  type: http
+  seq: 40
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/landlords/:id"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Ravi",
+        "address": "Chennai",
+        "relationshipToTaxpayer": null
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Replaces one landlord of the profile with the body, whole.
+
+  **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/landlords/:id`
+
+  `name` is required; `pan` is checked if given; `address` and `relationshipToTaxpayer` are optional. 400 where the profile holds no such record.
