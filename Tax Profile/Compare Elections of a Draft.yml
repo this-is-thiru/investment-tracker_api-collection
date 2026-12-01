@@ -1,0 +1,26 @@
+info:
+  name: Compare Elections of a Draft
+  type: http
+  seq: 28
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/compare-elections"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The regime, the houses specified as self-occupied and the order the other heads absorb a loss, priced together on the
+  draft (W-394): elections lists REGIME, HOUSES and SET_OFF_ORDER, each with chosen (the cheapest choice, described), mode
+  and priced (every choice with its bill, each at its best combination with the others). coarse and says as in "Compare
+  Regimes of a Draft". Advice: the draft is unchanged and nothing is stored — enter the houses and the order you choose.
+  400 where the draft is not this account's.
