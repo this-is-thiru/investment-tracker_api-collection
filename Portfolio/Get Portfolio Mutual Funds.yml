@@ -1,0 +1,22 @@
+info:
+  name: Get Portfolio Mutual Funds
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/mutual-funds"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The caller's mutual-fund holdings, as "Get Portfolio Stocks" lists their stocks.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/mutual-funds` — the token names the user.

@@ -1,0 +1,26 @@
+info:
+  name: Get Portfolio Stocks (admin)
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/users/:email/stocks"
+  params:
+    - name: email
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  One user's stock holdings, read by the owner. A user reads their own with "Get Portfolio Stocks".
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/users/:email/stocks` — `SUPER_USER` only.

@@ -1,0 +1,32 @@
+info:
+  name: Search Stocks by Date Range
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/stocks/search"
+  body:
+    type: json
+    data: |-
+      {
+        "dateRange": {
+          "startDate": "2025-04-01",
+          "endDate": "2026-03-31"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The caller's holdings bought within a date range: lots whose transaction date falls between `startDate` and `endDate`.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/stocks/search` — the token names the user. `dateRange`'s
+  `startDate` and `endDate` are `yyyy-MM-dd` and both are required (400 naming them otherwise).
