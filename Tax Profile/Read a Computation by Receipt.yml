@@ -1,0 +1,25 @@
+info:
+  name: Read a Computation by Receipt
+  type: http
+  seq: 54
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/computations/:receipt"
+  params:
+    - name: receipt
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  One stored computation, by its receipt (e.g. `TXC-2026-…`): the figure and its workings as computed then. Take its PDF with
+  "Report of a Computation".
+
+  **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/computations/:receipt` — 400 "This account holds no such receipt" where it is not this account's. The read is recorded in the access log.
