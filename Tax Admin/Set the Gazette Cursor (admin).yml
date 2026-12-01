@@ -1,0 +1,30 @@
+info:
+  name: Set the Gazette Cursor (admin)
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/tax/gazette-cursor"
+  body:
+    type: json
+    data: |-
+      {
+        "year": 2026,
+        "lastNumber": 271439
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Where the Gazette watch starts: it reads the numbers after `lastNumber` in `year`'s folder.
+
+  **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/tax/gazette-cursor` — `SUPER_USER` only.
+
+  Both fields are required (a missing one is refused as the body is read); a `lastNumber` of 0 or below is refused: "The last
+  number read must be positive".
