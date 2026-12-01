@@ -1,0 +1,28 @@
+info:
+  name: Charge gaps (admin)
+  type: http
+  seq: 18
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/user-charges/users/:email/gaps"
+  params:
+    - name: email
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  One user's trades whose charges could not be fully assessed (no rate card for the period, no instrument profile, or a
+  provisional computation), read by the owner — the same answer "Charge gaps" gives the
+  user.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/user-charges/users/:email/gaps` — `SUPER_USER` only.

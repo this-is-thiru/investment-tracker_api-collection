@@ -1,0 +1,26 @@
+info:
+  name: Rate card by code
+  type: http
+  seq: 20
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/charge-schedules/:scheduleCode"
+  params:
+    - name: scheduleCode
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  One rate card, by its `scheduleCode` — as "Rate cards by broker" lists them.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/charge-schedules/:scheduleCode`

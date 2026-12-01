@@ -1,0 +1,25 @@
+info:
+  name: Seed the catalogue and rate cards (admin)
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/seed"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Applies the shipped charge catalogue, rate cards and scheme profiles to this database. Seeding is a call somebody
+  makes, never a startup side effect, so every document it writes carries the caller's name.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/seed` — `SUPER_USER` only; no body.
+
+  Idempotent: a second run writes nothing and says so in the report.

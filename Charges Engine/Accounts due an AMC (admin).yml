@@ -1,0 +1,32 @@
+info:
+  name: Accounts due an AMC (admin)
+  type: http
+  seq: 16
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-accounts/due?frequency=ANNUALLY&billedThrough=2025-12-31"
+  params:
+    - name: frequency
+      value: "ANNUALLY"
+      type: query
+    - name: billedThrough
+      value: "2025-12-31"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  What an AMC run would bill, without billing it. There is no scheduler, so this is how a run that nobody made becomes
+  visible. Safe to poll: it writes nothing and moves no billing watermark.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-accounts/due?frequency=…&billedThrough=yyyy-MM-dd` —
+  `SUPER_USER` only. `frequency` is `ANNUALLY` or `QUARTERLY`; "Run the AMC cycle" takes the same two parameters
+  and bills.

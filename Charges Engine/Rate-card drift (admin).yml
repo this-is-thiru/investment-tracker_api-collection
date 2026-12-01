@@ -1,0 +1,25 @@
+info:
+  name: Rate-card drift (admin)
+  type: http
+  seq: 15
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-schedules/drift"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Where the shipped rate cards and the database disagree. Seeding never overwrites a card already on file, so a card
+  corrected in production and a card edited in the repository but not yet applied both show here. It does not say which
+  side is right.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-schedules/drift` — `SUPER_USER` only: it discloses
+  the full pricing of every broker.
