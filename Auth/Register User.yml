@@ -12,7 +12,7 @@ http:
 
       \  \"email\": \"rajtest@gmail.com\",\r
 
-      \  \"password\": \"password\",\r
+      \  \"password\": \"a-long-enough-password\",\r
 
       \  \"privacyNoticeVersion\": \"{{PRIVACY_NOTICE_VERSION}}\"\r
 
@@ -35,7 +35,7 @@ docs: |-
 
   **Request Body Parameters:**
   - `email` (string, required): The user's email address.
-  - `password` (string, required): The user's password.
+  - `password` (string, required): The user's password, 15 to 64 characters (Unicode code points); shorter or longer is refused with 400 (W-380f, NIST SP 800-63B). No rule on character types.
   - `role` is not accepted: a body naming it is refused with 400 and nothing is stored (W-255).
   - `privacyNoticeVersion` (string, required): the `version` of the privacy notice the person read before consenting (W-250;
     DPDP Act s.5(1), s.6(10)). Run *Privacy / Read the Privacy Notice as JSON* first: it stores the version as
@@ -48,7 +48,7 @@ docs: |-
   ```json
   {
     "email": "user@example.com",
-    "password": "yourPassword",
+    "password": "a-long-enough-password",
     "privacyNoticeVersion": "<version from GET /privacy/rights>"
   }
   ```
