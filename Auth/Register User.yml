@@ -53,4 +53,4 @@ docs: |-
   }
   ```
 
-  Ensure all required fields are provided. The response will indicate success or failure of the registration process.
+  Ensure all required fields are provided. **Response:** `201 Created` with no body; a refusal is a 400 `ProblemDetail` (W-380e).
