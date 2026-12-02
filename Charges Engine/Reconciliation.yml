@@ -34,7 +34,7 @@ docs: |-
   number that reads as a defect and is not one:
 
   1. **The computation did not resolve** (`NO_SCHEDULE`, `NO_INSTRUMENT_PROFILE`,
-     `NO_MATCHING_RULES`, `PROVISIONAL`). A trade in a period with no rate card computes zero for a
+     `NO_STATUTORY_SCHEDULE`, `RULE_NOT_PRICED`, `NO_MATCHING_RULES`). A trade in a period with no rate card computes zero for a
      stated reason; counting it would read as the engine undercharging by the entire entered amount.
   2. **The transaction is gone.** With no entered figure there is nothing to compare, and treating
      the absence as zero would read as the engine overcharging by its whole total.

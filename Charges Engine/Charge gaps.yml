@@ -17,8 +17,9 @@ settings:
 docs: |-
   **Purpose:**
   Trades whose charges could not be fully assessed — no rate card covering the period
-  (`NO_SCHEDULE`), no instrument profile where one was required (`NO_INSTRUMENT_PROFILE`), or a
-  provisional computation (`PROVISIONAL`).
+  (`NO_SCHEDULE`), no instrument profile where one was required (`NO_INSTRUMENT_PROFILE`), no
+  statutory card for the trade (`NO_STATUTORY_SCHEDULE`), a rule priced at nothing for want of a
+  fact (`RULE_NOT_PRICED`), or a card with no rule that applies (`NO_MATCHING_RULES`).
 
   A row is written even when nothing is charged, carrying the reason. Backfilling several years
   crosses periods with no card on file, and a warning in a log scrolls away long before anyone
