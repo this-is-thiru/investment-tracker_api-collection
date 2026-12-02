@@ -18,3 +18,9 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  **Authorisation:** none (public).
+
+  `transactions-template.xlsx`, an `.xlsx` attachment: the upload form with one sample row, its headings exactly the columns
+  *Upload Transactions* reads (*Template | Fields*, W-372).
