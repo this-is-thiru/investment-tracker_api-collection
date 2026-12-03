@@ -5,22 +5,11 @@ info:
 
 http:
   method: PUT
-  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions/perform"
-  body:
-    type: json
-    data: |-
-      {
-        "stockCode": "ICICIBANK3",
-        "stockName": "ICICI Bank Ltd",
-        "toStockCode": "ICICIBANK",
-        "toStockName": "ICICI Bank Ltd",
-        "type": "NAME_OR_SYMBOL_CHANGE",
-        "description": "Setting the to default",
-        "actionPrice": "actionPrice_d0b714a54f55",
-        "ratio": "ratio_caf24b98b0aa",
-        "exDate": "2025-05-27",
-        "recordDate": "2025-05-23"
-      }
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions/:id/perform"
+  params:
+    - name: id
+      value: 69e63956d319642fc261966d
+      type: path
   auth: inherit
 
 settings:
@@ -29,4 +18,4 @@ settings:
   followRedirects: true
   maxRedirects: 5
 docs: |-
-  **Authorisation:** `SUPER_USER` (W-317). Corporate actions are shared by every user, so only an administrator adds, reprioritises or performs them.
+  **Authorisation:** `SUPER_USER` (W-317). Applies a recorded name or symbol change for every user at once (W-356a): first record it with **Add - CA** — `type` `NAME_OR_SYMBOL_CHANGE`, `stockCode` / `stockName` the old ones, `toStockCode` / `toStockName` the new ones (both required), `recordDate`, `exDate` — then send this with its id. Every row under the old code moves to the new one, whatever its date; a second run changes nothing. A bonus, split or demerger is refused here: each user performs those through **CA - Perform**.
