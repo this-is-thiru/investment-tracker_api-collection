@@ -1,0 +1,24 @@
+info:
+  name: Remove a Property Sale
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales/:saleId"
+  params:
+    - name: saleId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Removes one of your property sales (its id from List Property Sales). To correct a sale, remove it and record it again; anyone else's id, or one that does not exist, answers 400.
+
+  **Endpoint:** `DELETE {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales/:saleId` — no body.
