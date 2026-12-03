@@ -31,7 +31,7 @@ docs: |-
   **Purpose:**
   Sets a Fyers holdings statement (the CSV of Fyers' Holdings page) beside your open lots for that broker and holder
   (W-355a, D-1181). Read-only: nothing is recorded. Holdings meet by ISIN through the instrument registry; quantities are
-  compared at the statement's two decimals, averages shown side by side and never judged. Zerodha and Upstox follow (W-355b, c).
+  compared at the statement's two decimals, averages shown side by side and never judged. Zerodha: Reconcile Zerodha holdings; Upstox follows (W-355c).
 
   **Answers:** `statementDate`; `recordedThrough`, the date of your latest trade with this broker and holder — earlier than
   the statement means the trades between them are not in the app yet (import their tradebook, then reconcile again);
