@@ -37,7 +37,7 @@ docs: |-
   **Purpose:**
   Imports a Fyers CSV tradebook through V2 (W-440c1 – c4), every row checked before any is recorded: its layout and cells, the
   import start, its instruments registered, no corporate action already performed after it. A file sent again, or one
-  overlapping it, records nothing twice. Fyers names no exchange, so `exchangeName` (NSE or BSE) names it for the whole file (D-1060 C7b); a buy is refused until a Fyers file with one has been read.
+  overlapping it, records nothing twice. Fyers names no exchange, so `exchangeName` (NSE or BSE) names it for the whole file (D-1060 C7b); a buy is read as `BUY`, the form its sales take (D-1185).
 
   **Answers:** `From <file>: N recorded, N already recorded …`, and `N held for your answer` when a row resembles a trade
   entered by hand (W-440e1): see List held trades.
