@@ -1,0 +1,35 @@
+info:
+  name: Apply a shipped rate card (admin)
+  type: http
+  seq: 22
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-schedules/:scheduleCode/shipped"
+  params:
+    - name: scheduleCode
+      value: ZERODHA_EQ_DELIVERY_2025_04
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Brings a stored rate card in line with its shipped file (W-221). Seeding never overwrites a card already on file, so a
+  card corrected in the repository reaches a seeded database only through this, asked for by code. Trades already priced
+  keep their charges.
+
+  **Endpoint:**
+  `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-schedules/{scheduleCode}/shipped` — no body,
+  `SUPER_USER` only.
+
+  **Answers:** `{"scheduleCode", "fileName", "differingFields"}` — the fields it changed; `[]` when the stored card already
+  matches, so a second call changes nothing.
+
+  **Refusals (400):** no shipped file has the code; the card is not on file (seed it); applying it would make two cards of
+  one scope overlap where they did not (names both). Back up the row first: deploy runbook §3.
