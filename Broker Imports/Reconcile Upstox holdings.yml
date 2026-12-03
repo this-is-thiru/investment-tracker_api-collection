@@ -1,0 +1,42 @@
+info:
+  name: Reconcile Upstox holdings
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holdings/reconciliations"
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - ~/Downloads/holdings.xlsx
+      - name: brokerName
+        type: text
+        value: UPSTOX
+      - name: accountHolder
+        type: text
+        value: Holder One
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Sets an Upstox holdings statement (the HOLDING workbook) beside your open lots for that broker and holder (W-355c, D-1183).
+  Read-only: nothing is recorded. Upstox gives no average, so a line shows the app's alone; it writes fund units cut to two
+  decimals, so a fund counts as equal when the units differ by less than 0.01, the gap shown (C5a). Shares compared exactly.
+
+  **Answers:** `statementDate`; `recordedThrough`, the date of your latest trade with this broker and holder — earlier than
+  the statement means the trades between them are not in the app yet (import their tradebook, then reconcile again);
+  `tradeDatesAfterStatement`, trades the app already holds dated after the statement; and `lines`, one per instrument, each
+  `EQUAL`, `QUANTITY_DIFFERS`, `ONLY_AT_BROKER`, `ONLY_IN_APP` or `UNREGISTERED` (register the ISIN at Register instrument
+  aliases).
+
+  **Before it:** Register instrument aliases for your ISINs. Pick your own file for `file`.
