@@ -1,0 +1,29 @@
+info:
+  name: Record a Property Sale Bought Below Its Stamp Duty Value
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales"
+  body:
+    type: json
+    data: |-
+      {
+        "propertyName": "Plot 7",
+        "acquiredOn": "2018-06-01",
+        "costRupees": 5000000,
+        "acquisitionExpenses": {},
+        "taxedOnReceiptRupees": 2000000,
+        "transferredOn": "2025-10-01",
+        "considerationRupees": 10000000,
+        "stampDutyValueRupees": 10000000,
+        "transferExpenses": {}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
