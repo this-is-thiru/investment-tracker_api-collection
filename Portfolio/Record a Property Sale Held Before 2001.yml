@@ -1,0 +1,36 @@
+info:
+  name: Record a Property Sale Held Before 2001
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales"
+  body:
+    type: json
+    data: |-
+      {
+        "propertyName": "Plot 9",
+        "acquiredOn": "1998-05-01",
+        "costRupees": 1000000,
+        "acquisitionExpenses": {
+          "STAMP_DUTY": 50000,
+          "REGISTRATION": 20000
+        },
+        "transferredOn": "2025-06-01",
+        "considerationRupees": 9000000,
+        "stampDutyValueRupees": 9000000,
+        "valuation": {
+          "valuedOn": "2001-04-01",
+          "fairMarketValueRupees": 2500000,
+          "stampDutyValueRupees": 2000000
+        },
+        "transferExpenses": {}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
