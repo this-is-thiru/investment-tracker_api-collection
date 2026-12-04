@@ -1,0 +1,35 @@
+info:
+  name: Record a Property Sale Received on a Partition
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales"
+  body:
+    type: json
+    data: |-
+      {
+        "propertyName": "Plot 11",
+        "acquisitionMode": "PARTITION",
+        "acquiredOn": "2019-08-01",
+        "costRupees": 0,
+        "acquisitionExpenses": {},
+        "previousOwner": {
+          "acquiredOn": "2003-07-01",
+          "costRupees": 2000000,
+          "acquisitionExpenses": {},
+          "improvements": []
+        },
+        "transferredOn": "2025-10-01",
+        "considerationRupees": 10000000,
+        "stampDutyValueRupees": 10000000,
+        "transferExpenses": {}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
