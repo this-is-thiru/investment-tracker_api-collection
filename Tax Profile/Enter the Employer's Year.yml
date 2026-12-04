@@ -1,0 +1,65 @@
+info:
+  name: Enter the Employer's Year
+  type: http
+  seq: 57
+
+http:
+  method: PATCH
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  headers:
+    - name: If-Match
+      value: '"rev-1"'
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "op": "add",
+          "path": "/employerYears",
+          "value": [
+            {
+              "employment": 0,
+              "joinedOn": "2026-09-01",
+              "payslips": [
+                {
+                  "paidOn": "2026-09-30",
+                  "taxDeducted": {
+                    "amountInRupees": 18000
+                  }
+                },
+                {
+                  "paidOn": "2026-10-31",
+                  "taxDeducted": {
+                    "amountInRupees": 18000
+                  }
+                }
+              ],
+              "changes": [
+                {
+                  "knownOn": "2026-11-01",
+                  "code": {
+                    "value": "BASIC"
+                  },
+                  "annualAmountBefore": {
+                    "amountInRupees": 600000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Records an employment's year as its employer saw it, for the salary TDS projection (F12; W-454a): employment is the position in /entered/employments; joinedOn and leftOn where the person joined or left within the tax year; payslips the runs paid so far, one per calendar month in date order, each with the tax deducted; changes what the employer reckoned a component's year at (annualAmountBefore) until knownOn, a raise or a bonus; employerRegime (optional, e.g. {"value": "NEW_TAX_REGIME"}) the regime the employer deducts under. Runs are taken as monthly. Refused with a 400 naming the field: a position naming no employment, two years for one employment, a date outside the tax year or the period with the employer, two payslips in one month, a change to a component the employment does not have. Nothing is computed from it yet. If-Match is the draft's current revision.
