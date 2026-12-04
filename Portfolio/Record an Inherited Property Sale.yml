@@ -1,0 +1,42 @@
+info:
+  name: Record an Inherited Property Sale
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales"
+  body:
+    type: json
+    data: |-
+      {
+        "propertyName": "Plot 11",
+        "acquisitionMode": "INHERITANCE",
+        "acquiredOn": "2019-08-01",
+        "costRupees": 0,
+        "acquisitionExpenses": {},
+        "previousOwner": {
+          "acquiredOn": "2003-07-01",
+          "costRupees": 4000000,
+          "acquisitionExpenses": {
+            "STAMP_DUTY": 240000
+          },
+          "improvements": [
+            {
+              "improvedOn": "2010-05-01",
+              "costRupees": 1000000
+            }
+          ]
+        },
+        "transferredOn": "2025-10-01",
+        "considerationRupees": 16000000,
+        "stampDutyValueRupees": 16000000,
+        "transferExpenses": {}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
