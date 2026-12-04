@@ -21,6 +21,12 @@ http:
         "transferredOn": "2025-09-01",
         "considerationRupees": 10000000,
         "stampDutyValueRupees": 10500000,
+        "improvements": [
+          {
+            "improvedOn": "2018-09-15",
+            "costRupees": 1000000
+          }
+        ],
         "transferExpenses": {
           "BROKERAGE": 100000,
           "LEGAL_FEE": 20000
