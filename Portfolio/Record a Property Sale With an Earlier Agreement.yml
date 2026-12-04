@@ -1,0 +1,39 @@
+info:
+  name: Record a Property Sale With an Earlier Agreement
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales"
+  body:
+    type: json
+    data: |-
+      {
+        "propertyName": "Plot 7",
+        "acquiredOn": "2015-06-01",
+        "costRupees": 4000000,
+        "acquisitionExpenses": {},
+        "transferredOn": "2025-09-01",
+        "considerationRupees": 9000000,
+        "stampDutyValueRupees": 10000000,
+        "agreement": {
+          "agreedOn": "2025-05-10",
+          "stampDutyValueRupees": 9500000,
+          "payments": [
+            {
+              "paidOn": "2025-05-10",
+              "rupees": 500000,
+              "mode": "UPI"
+            }
+          ]
+        },
+        "transferExpenses": {}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
