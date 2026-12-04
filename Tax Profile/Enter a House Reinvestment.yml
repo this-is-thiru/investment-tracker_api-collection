@@ -1,0 +1,44 @@
+info:
+  name: Enter a House Reinvestment
+  type: http
+  seq: 55
+
+http:
+  method: PATCH
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  headers:
+    - name: If-Match
+      value: '"rev-0"'
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "op": "add",
+          "path": "/entered/houseReinvestments/-",
+          "value": {
+            "transferDate": "2026-09-01",
+            "newAssetOn": "2027-01-15",
+            "constructed": false,
+            "newAssetCost": {
+              "amountInRupees": 800000
+            },
+            "otherHousesOwned": 0,
+            "otherHousesAcquired": 0
+          }
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Claims the house-reinvestment exemption (2025 s.86; 1961 s.54F; W-088i, W-088i8) for the long-term gains of the portfolio's sales on transferDate: the house bought (constructed false) or built (true) on newAssetOn for newAssetCost. otherHousesOwned and otherHousesAcquired count the other residential houses whose income is chargeable under house property, owned on the transfer date or bought or built within the law's periods; the exemption is barred above the law's counts. The periods and the cap are the rule pack's. If-Match is the draft's current revision.

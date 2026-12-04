@@ -1,0 +1,47 @@
+info:
+  name: Enter a House Reinvestment Charge-Back
+  type: http
+  seq: 56
+
+http:
+  method: PATCH
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  headers:
+    - name: If-Match
+      value: '"rev-0"'
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "op": "add",
+          "path": "/entered/houseReinvestmentChargeBacks/-",
+          "value": {
+            "transferDate": "2025-09-01",
+            "newAssetOn": "2025-12-01",
+            "event": "OTHER_HOUSE_PURCHASED",
+            "eventOn": "2027-01-15",
+            "notCharged": {
+              "amountInRupees": 4000000
+            },
+            "assetKind": "EQUITY",
+            "sttOnAcquisition": "PAID",
+            "sttOnTransfer": "PAID",
+            "acquisitionMode": "PURCHASE"
+          }
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Enters an earlier year's house-reinvestment exemption charged back in this draft's year (2025 s.86(6), (7); 1961 s.54F(2), (3); W-088i3, W-088i8): notCharged is the gain that year left uncharged; event is OTHER_HOUSE_PURCHASED, OTHER_HOUSE_CONSTRUCTED or NEW_HOUSE_TRANSFERRED, on eventOn, which must fall in the draft's year. The original asset's facts (assetKind, STT on each side, acquisitionMode) choose the long-term part it is charged in. Whether the event falls within the law's period is the rule pack's; one outside it charges nothing. If-Match is the draft's current revision.
