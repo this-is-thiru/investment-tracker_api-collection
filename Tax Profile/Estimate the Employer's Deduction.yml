@@ -1,0 +1,28 @@
+info:
+  name: Estimate the Employer's Deduction
+  type: http
+  seq: 58
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/employer-estimate?employment=0&asOf=2026-10-31"
+  params:
+    - name: employment
+      value: "0"
+      type: query
+    - name: asOf
+      value: "2026-10-31"
+      type: query
+    - name: draftId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The tax for the year one employer should be deducting toward, on what it knew on asOf (2025 s.392(1); 1961 s.192(1); F12, W-454b1): employment is the position in /entered/employments; asOf defaults to today and must fall in the draft's tax year. The employer's view is that employment's pay alone, each component at the figure the employer reckoned before any change in /employerYears not yet known on asOf, with the salary-head and Chapter VIII entries (claims taken as declared to the employer); other employments' pay and entries, and the other heads, are left out. The regime is the employer's recorded one, else the year's default. Answers salaryAsKnown, taxForYear (tax, surcharge and cess) and changesKnown. Form No. 122 particulars and the monthly spread are not yet included.
