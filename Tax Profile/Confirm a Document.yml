@@ -30,5 +30,6 @@ settings:
 docs: |-
   Confirms the latest reading of a certificate (W-131d1): rows taken as read (accepted), rows written anew as text
   (corrected: rupees, yes/no, yyyy-MM-dd/yyyy-MM-dd, or words), rows left out (rejected). Refused (400) for an older or
-  failed reading, one already confirmed, a row the reading cannot take, a correction that does not read, or an
-  employee PAN (Part A item 11) missing or not the profile's. 503 while switched off.
+  failed reading, one already confirmed, a row the reading cannot take, a correction that does not read, or the
+  document's PAN (Form No. 130's Part A item 11, partA.employee.pan; the AIS's Part A PAN, partA.pan) missing or not
+  the profile's. 503 while switched off.

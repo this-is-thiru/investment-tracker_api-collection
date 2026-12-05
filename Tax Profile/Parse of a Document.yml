@@ -20,6 +20,6 @@ settings:
 
 docs: |-
   What was read from an uploaded certificate (W-131d1): WAITING until the first reading, then the latest reading's
-  outcome, rows (path, text read, value as text, confidence, page), unread text and notes; employeePan MATCHES,
+  outcome, rows (path, text read, value as text, confidence, page), unread text and notes; employeePan (the AIS's PAN for an AIS) MATCHES,
   DIFFERS or NOT_READ against the profile's PAN, which is never printed; and whether the reading is confirmed. Each
   call is recorded as a read of the document. 400 where the document is not this account's; 503 while switched off.
