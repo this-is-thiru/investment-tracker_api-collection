@@ -1,0 +1,57 @@
+info:
+  name: Link a Tenancy's Landlord and a Loan's Lender
+  type: http
+  seq: 60
+
+http:
+  method: PATCH
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  headers:
+    - name: If-Match
+      value: '"rev-1"'
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "op": "add",
+          "path": "/thirdParties/landlordIds/-",
+          "value": "<a landlord id from List Landlords>"
+        },
+        {
+          "op": "add",
+          "path": "/thirdParties/tenancyLandlords/-",
+          "value": {
+            "tenancy": 0,
+            "landlordId": "<the same landlord id>"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/thirdParties/lenderIds/-",
+          "value": "<a lender id from List Lenders>"
+        },
+        {
+          "op": "add",
+          "path": "/thirdParties/loanLenders/-",
+          "value": {
+            "house": 0,
+            "loan": 0,
+            "lenderId": "<the same lender id>"
+          }
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Says which of the draft's landlords lets which tenancy and which of its lenders lent which loan (W-456), so an employer's need for their particulars (2026 r.205(2) Table Sl. 1: the landlord's name, address and PAN where the year's rent passes the threshold; Sl. 3: the lender's) is answered per tenancy and per loan. tenancy is the position in /entered/tenancies; house the position in /entered/houseProperties and loan the position in its loans; a tenancy let by several landlords has a link for each. A link's id must be one of /thirdParties/landlordIds or /thirdParties/lenderIds, and its positions must exist: otherwise 400 naming the link (a link left behind by a removed tenancy or loan is refused, not moved). Drafts saved before W-456 hold no links. Used only by the employer's estimate after its cut-off (Project the Employer's Deductions).
