@@ -31,8 +31,9 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  Uploads a salary certificate (W-131d1) or the AIS (W-455b): a PDF of at most 20 MB and 50 pages, without a password, for one of the
-  account's profiles. Accepted for a form some parser reads (FORM_130; FORM_168, the AIS as the portal downloads it, saved
-  without its password) and a tax year whose pack has its layout (2026 on for both);
+  Uploads a salary certificate (W-131d1), the AIS (W-455b), or TRACES' Annual Tax Statement (W-455b2): a PDF of at most 20 MB
+  and 50 pages without a password for forms (FORM_130; FORM_168, the AIS as the portal downloads it, saved without its
+  password), or a plain UTF-8 ^-delimited Text file of at most 20 MB for TRACES_STATEMENT (stored as 1 page), for one of the
+  account's profiles and a tax year whose pack has its layout (2026 on);
   otherwise 400 naming why. The same bytes again under the profile return the stored document with newlyStored false.
   Read in the background within a minute. 503 while app.tax.documents.enabled is false, as every profile yaml ships it.
