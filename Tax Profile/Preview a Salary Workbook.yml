@@ -28,6 +28,7 @@ docs: |-
   A CTC workbook (.xlsx) previewed against the draft (F28, W-133a); nothing is stored. The first sheet's header row names
   "Component" and "Annual Amount" and/or "Monthly Amount" (any case, any order); at most 200 rows, 1 MiB. matched: each row
   whose label is a pay-line component's code or name exactly, with its annual amount (monthly × 12 where only that is given,
-  fromMonthly true); returned: each other row with its amount and why, never guessed and never dropped; components: what a
-  returned row can be mapped to. 400 for another account's draft, an unreadable workbook, or a row whose amount is no rupee
-  figure (named by row). Applying the preview to the draft is W-133b.
+  fromMonthly true; a formula cell is taken at its full computed value and the year's amount rounded once to the paisa, so
+  =100000/12 a month is 100000.00, W-483); returned: each other row with its amount and why, never guessed and never dropped,
+  a row whose amount is no rupee figure among them, with no amount; components: what a
+  returned row can be mapped to. 400 for another account's draft or an unreadable workbook. Applying the preview to the draft is W-133b.
