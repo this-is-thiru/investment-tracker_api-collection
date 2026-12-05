@@ -23,3 +23,9 @@ docs: |-
   fees), byEmployer (the draft's /filing/ofWhichByEmployer, the employer's part of tax at source, null where not
   stated) and otherCredits; liability − byEmployer − otherCredits + rounding = net. Computed under the draft's elected
   regime, or the year's default; stored nowhere. 400 where the draft is not this account's or states no due date.
+  drivers (F29.3, W-113a): for each employment, employerRegime and returnRegime side by side and rules, at most three:
+  each rule's income, exemption, deduction and set-off lines totalled on the return (onReturn) and in that employer's
+  view of the year at its last run (inEmployersView: its leaving day, else 31 March, with the particulars told and the
+  claims as counted after the proofs cut-off), plus the return's interest and fees, which an employer never deducts.
+  Ranked by the difference, largest first, ties by rule id; a rule equal on both sides is not listed. Amounts are the
+  lines' own, not the tax they move.
