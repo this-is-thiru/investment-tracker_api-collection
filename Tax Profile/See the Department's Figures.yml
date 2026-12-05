@@ -19,10 +19,15 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  The department's confirmed figures beside the draft (DR 05 M4.2, W-455c1). Reads the year's latest confirmed Annual
-  Information Statement (Form No. 168) at request time without copying anything into the draft: each Part B item as
-  printed (part, category, informationCode, informationDescription, informationSource, count, amount), how many detail
-  rows print a status other than "Active" (inactiveRows), and statement metadata (documentId, uploadedOn,
-  uploadedBeforeYearEnded, and a note citing Income-tax Rules, 2026 rule 245(1)'s ninety-day window when uploaded on or
-  before the tax year ended). When no AIS is confirmed for the year, statement is absent and items is empty (not an
-  error). 503 while app.tax.documents.enabled is off; 400 where the draft is not this account's.
+  The department's confirmed figures beside the draft (DR 05 M4.2, W-455c1, W-455c2). Reads the year's latest confirmed
+  Annual Information Statement (Form No. 168) and TRACES Annual Tax Statement at request time without copying anything into
+  the draft:
+  - items / statement: each AIS Part B item as printed (part, category, informationCode, informationDescription,
+    informationSource, count, amount), how many detail rows print a status other than "Active" (inactiveRows), and upload
+    metadata (documentId, uploadedOn, uploadedBeforeYearEnded, and a note citing Income-tax Rules, 2026 rule 245(1)'s
+    ninety-day window when uploaded on or before year-end). When no AIS is confirmed, statement is absent and items is empty.
+  - credits: compares TRACES deposited tax credits (2025 s.390(5), rule 203(1)) against /filing/taxAtSource (year line) and
+    each confirmed Form No. 130 by employer TAN (s.392 rows from the layout's section-code legend), with verdict
+    MATCHED / MINOR_DIFFERENCE / MATERIAL_DIFFERENCE / CANNOT_COMPARE and reasons BOOKING_NOT_FINAL, STATEMENT_PARTIAL,
+    DEPOSITED_LESS_THAN_DEDUCTED, ROUNDING.
+  503 while app.tax.documents.enabled is off; 400 where the draft is not this account's.
