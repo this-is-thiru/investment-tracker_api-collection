@@ -33,4 +33,4 @@ docs: |-
 
   **Endpoint:** `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/bank-accounts`
 
-  `bankName` and `kind` (`SAVINGS`, `TIME_DEPOSIT`, `CURRENT`, `POST_OFFICE`) are required; `ifsc`, `maskedNumber` and `nominatedForRefund` are optional. 400 where the profile is not this account's.
+  `bankName` and `kind` (`SAVINGS`, `TIME_DEPOSIT`, `CURRENT`, `POST_OFFICE`) are required; `ifsc`, `maskedNumber` and `nominatedForRefund` are optional. 400 where the profile is not this account's. `maskedNumber` is held masked: four or more `X`, `x` or `*`, then at most the account's last four digits (`XXXX1234`); any other shape is refused with 400.
