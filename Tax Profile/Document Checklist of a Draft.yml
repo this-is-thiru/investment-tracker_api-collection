@@ -25,7 +25,8 @@ docs: |-
   draft measures it; NOT_ASKED, the landlord's particulars where rent is not above r.205(2)'s figure; or NOT_RECORDED,
   where WealthLens keeps no record and the person checks it. says gives the state in the year's words. What answers a
   document comes from the draft's /evidence (receipted months, journey expenditure, payment amounts, Chapter VIII
-  amounts), the profile's landlords and lenders the draft links (name, address and PAN on file), and the home loan's
+  amounts), the profile's landlords and lenders the draft links to each tenancy and loan (name, address and PAN on file;
+  says names each tenancy by its period, and each loan by the day it was taken, that lacks them — W-464), and the home loan's
   lenderCertificateHeld. Conditions that are not documents, such as how a payment was made, are applied in the
   computation itself. Nothing is stored and no figure of the draft moves. 400 where the draft is not this account's or
   states no due date.
