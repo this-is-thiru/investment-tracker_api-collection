@@ -1,0 +1,28 @@
+info:
+  name: See the Department's Figures
+  type: http
+  seq: 61
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/department-figures"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The department's confirmed figures beside the draft (DR 05 M4.2, W-455c1). Reads the year's latest confirmed Annual
+  Information Statement (Form No. 168) at request time without copying anything into the draft: each Part B item as
+  printed (part, category, informationCode, informationDescription, informationSource, count, amount), how many detail
+  rows print a status other than "Active" (inactiveRows), and statement metadata (documentId, uploadedOn,
+  uploadedBeforeYearEnded, and a note citing Income-tax Rules, 2026 rule 245(1)'s ninety-day window when uploaded on or
+  before the tax year ended). When no AIS is confirmed for the year, statement is absent and items is empty (not an
+  error). 503 while app.tax.documents.enabled is off; 400 where the draft is not this account's.
