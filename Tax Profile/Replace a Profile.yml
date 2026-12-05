@@ -19,8 +19,7 @@ http:
         "kind": "INDIVIDUAL",
         "dateOfBirth": "1985-06-01",
         "residentialStatus": "RESIDENT",
-        "holdsPortfolio": true,
-        "accountHolder": "Self"
+        "holdsPortfolio": true
       }
   auth: inherit
 
@@ -36,8 +35,9 @@ docs: |-
   **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId`
 
   - `name`, `pan`, `kind` (`INDIVIDUAL` or `HUF`) and `residentialStatus` are required; an individual needs `dateOfBirth`.
-  - `disability` (`DISABILITY` or `SEVERE_DISABILITY`), `dateOfDeath`, `holdsPortfolio` and `accountHolder` are optional.
-  - `accountHolder` names the portfolio's account holder whose `SELF` trades are this person's gains and held lots, matched
-    exactly after trimming; a profile that holds the portfolio also takes trades naming no holder; `OUTSOURCED` trades are
-    nobody's (W-485). Blank, or a holder another profile of the account names, is a 400.
+  - `disability` (`DISABILITY` or `SEVERE_DISABILITY`), `dateOfDeath`, `holdsPortfolio` and `accountHolderId` are optional.
+  - `accountHolderId` is an id from List account holders: that holder's `SELF` trades are this person's gains and held lots;
+    `OUTSOURCED` trades are nobody's (W-485, W-502a). A profile that holds the portfolio and names none takes the login's own
+    holder. Blank, another login's id, or a holder another profile of the account names, is a 400; a body naming
+    `accountHolder` by name is refused.
   - 400 where the profile is not this account's.

@@ -1,0 +1,34 @@
+info:
+  name: Merge an account holder
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/account-holders/:holderId/merge"
+  params:
+    - name: holderId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "intoId": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Two holders that are one person become one (W-502a, D-1273 C4a): every row naming `holderId` moves to `intoId` and
+  `holderId` is removed; a tax profile naming it names `intoId`. Answers the holder kept.
+
+  **Refused (400), nothing moved:** the login's own holder merged into another; a holder merged into itself; both holders
+  having an import start at one broker; both named by a tax profile. Sent again, the merged id is unknown: a 400 that
+  changes nothing.

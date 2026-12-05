@@ -1,0 +1,26 @@
+info:
+  name: Register an account holder
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/account-holders"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Holder One"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Registers a person the login trades for and answers `{id, name, own}` (W-502a). A name another holder of the login has,
+  in any case or spacing, is a 400.

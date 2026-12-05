@@ -16,9 +16,6 @@ http:
       - name: brokerName
         type: text
         value: ZERODHA
-      - name: accountHolder
-        type: text
-        value: Holder One
       - name: accountType
         type: text
         value: SELF
@@ -40,3 +37,6 @@ docs: |-
   entered by hand (W-440e1): see List held trades.
 
   **Before it:** Set the import start; register the file's instruments. Pick your own file for `file`.
+
+  **Account holder (W-502a):** send `accountHolderId`, an id from List account holders, as one more part to import
+  for another holder; left out, the trades are the login's own.

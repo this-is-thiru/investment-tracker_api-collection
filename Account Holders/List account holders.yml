@@ -1,0 +1,24 @@
+info:
+  name: List account holders
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/account-holders"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The login's account holders (W-502a, D-1273), its own first: each `{id, name, own}`. Every trade, import, import start,
+  reconciliation, demat account, property sale and tax profile names its holder by one of these ids, as `accountHolderId`;
+  left out, it is the login's own holder, made on first use and called "Self".
+
+  Only a spreadsheet's ACCOUNT HOLDER cell names a holder in words: it is matched to a holder here ignoring case and spacing,
+  and a name no holder has refuses the whole sheet. Register the name first.

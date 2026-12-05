@@ -79,7 +79,7 @@ docs: |-
     free and still attracts charges)
 
   **Optional fields:**
-  - `email` and `accountHolder` — supplied, scoped charges such as the depository fee are checked
+  - `email` and `accountHolderId` (an id from List account holders) — supplied, scoped charges such as the depository fee are checked
     against what that account was already charged that day, so the answer is what a *second* sale
     would really cost. Omitted, every scoped charge is priced as a first occurrence
   - `baseAmounts` — a map of `TURNOVER`, `NOTIONAL`, `PREMIUM`, `INTRINSIC`, `PRINCIPAL`. Omitted, it

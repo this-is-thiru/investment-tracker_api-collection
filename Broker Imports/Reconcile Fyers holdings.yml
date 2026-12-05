@@ -16,9 +16,6 @@ http:
       - name: brokerName
         type: text
         value: FYERS
-      - name: accountHolder
-        type: text
-        value: Holder One
   auth: inherit
 
 settings:
@@ -40,3 +37,6 @@ docs: |-
   aliases).
 
   **Before it:** Register instrument aliases for your ISINs. Pick your own file for `file`.
+
+  **Account holder (W-502a):** send `accountHolderId`, an id from List account holders, as one more part to compare
+  another holder's lots; left out, the login's own are compared.

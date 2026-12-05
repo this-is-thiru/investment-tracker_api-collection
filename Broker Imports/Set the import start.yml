@@ -11,7 +11,6 @@ http:
     data: |-
       {
         "brokerName": "ZERODHA",
-        "accountHolder": "Holder One",
         "startsOn": "2025-04-01"
       }
   auth: inherit
@@ -27,3 +26,6 @@ docs: |-
   The first trade date your imports from one broker, for one holder, may carry (W-440c1, D-1057 C8a): trades before it were
   entered by hand, and an import refuses them. Set once, before the first import; sending the same date again changes
   nothing, a different date is refused (a correction is a runbook step).
+
+  **Account holder (W-502a):** `accountHolderId`, an id from List account holders, sets another holder's start; left out,
+  the start is the login's own holder's.

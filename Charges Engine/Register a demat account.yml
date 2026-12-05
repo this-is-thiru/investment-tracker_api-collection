@@ -10,7 +10,6 @@ http:
     type: json
     data: |-
       {
-        "accountHolder": "self",
         "brokerName": "ZERODHA",
         "dematAccountId": "DEMAT-1",
         "planCode": null,
@@ -31,8 +30,9 @@ docs: |-
   Registers a demat account so account-level charges — annual maintenance, account opening — have
   something to bill against. Trade-level charges need no registration.
 
-  `accountHolder` matters beyond bookkeeping: a depository charge is levied per demat account, so
-  two holders selling the same scrip on the same day incur two separate debits.
+  `accountHolderId` (an id from List account holders; left out, the login's own holder) matters beyond bookkeeping: a
+  depository charge is levied per demat account, so two holders selling the same scrip on the same day incur two separate
+  debits.
 
   **Endpoint:**
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/charge-accounts`

@@ -1,0 +1,30 @@
+info:
+  name: Rename an account holder
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/account-holders/:holderId"
+  params:
+    - name: holderId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Holder One"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Renames a holder; its id stays, and every lot, trade, held trade, import start, demat account and charge naming it reads
+  the new name (W-502a). A name another holder has is a 400; so is an id that is not one of the login's.
