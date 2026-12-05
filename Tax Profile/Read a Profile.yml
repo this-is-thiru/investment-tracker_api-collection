@@ -19,6 +19,6 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  One profile of the account, its PAN shown masked.
+  One profile of the account, its PAN shown masked, with `holdsPortfolio` and the `accountHolder` it names (or null).
 
   **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId` — 400 where the profile is not this account's.
