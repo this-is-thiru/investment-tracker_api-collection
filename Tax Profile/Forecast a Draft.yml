@@ -20,8 +20,10 @@ settings:
 
 docs: |-
   Refund after filing, or payable now and by when (F29, W-113). Three figures: liability (the bill with interest and
-  fees), byEmployer (the draft's /filing/ofWhichByEmployer, the employer's part of tax at source, null where not
-  stated) and otherCredits; liability − byEmployer − otherCredits + rounding = net. Computed under the draft's elected
+  fees), byEmployer (the employer's part of tax at source: where every employment's year with its employer is entered
+  and /filing/ofWhichByEmployer is stated, the sum of each employment's runs, paid and projected, which replaces the
+  stated part in the tax at source computed (byEmployerBasis PROJECTED, byEmployment each employment's share; W-465);
+  else the stated part (STATED), null where not stated) and otherCredits; liability − byEmployer − otherCredits + rounding = net. Computed under the draft's elected
   regime, or the year's default; stored nowhere. 400 where the draft is not this account's or states no due date.
   drivers (F29.3, W-113a): for each employment, employerRegime and returnRegime side by side and rules, at most three:
   each rule's income, exemption, deduction and set-off lines totalled on the return (onReturn) and in that employer's
