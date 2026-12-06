@@ -15,7 +15,7 @@ http:
         "kind": "INDIVIDUAL",
         "dateOfBirth": "1995-09-30",
         "residentialStatus": "RESIDENT",
-        "holdsPortfolio": true
+        "accountHolderId": ""
       }
   auth: inherit
 
@@ -28,6 +28,6 @@ settings:
 docs: |-
   Send the requests in order, once, on a new draft; copy profileId and draftId along. PR-1, 31, Bengaluru, CTC 28,00,000, with listed equity sold on 2026-09-01: a long-term lot (gain 1,49,922.34 after charges) and a short-term lot (39,960.68). Bill: new regime 3,83,017.98; old regime 4,68,381.18.
   
-  Use an account of this persona's own: only one profile per account may hold the portfolio, and the trades are read from the account's portfolio. Seed the rate cards first.
+  Use an account of this persona's own, and set accountHolderId to the login's own holder (List account holders, the one with own true): its trades are this profile's, and only one profile may name it (W-505b). Seed the rate cards first.
   
   A PAN is registered once per database: if this one is taken, change it to another of the form AAAAA9999A.

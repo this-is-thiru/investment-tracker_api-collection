@@ -14,8 +14,7 @@ http:
         "pan": "AAAPA3333C",
         "kind": "INDIVIDUAL",
         "dateOfBirth": "1964-09-30",
-        "residentialStatus": "RESIDENT",
-        "holdsPortfolio": false
+        "residentialStatus": "RESIDENT"
       }
   auth: inherit
 

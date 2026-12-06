@@ -25,4 +25,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  What the profile that holds the portfolio sold in the tax year, as the year's rows read it (W-160g): each bucket with its term, the row that decided it and each charge's limb. taxYear is the start year as a whole number (2026 for 2026-27); 2026-27 answers 400 (W-263). With asOf, held also lists each held lot's term if sold that day; "Held Assets by Term" gives that view in full.
+  What the account holder the profile names sold in the tax year (W-505b), as the year's rows read it (W-160g): each bucket with its term, the row that decided it and each charge's limb. taxYear is the start year as a whole number (2026 for 2026-27); 2026-27 answers 400 (W-263). With asOf, held also lists each held lot's term if sold that day; "Held Assets by Term" gives that view in full.

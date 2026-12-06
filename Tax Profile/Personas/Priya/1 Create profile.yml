@@ -14,8 +14,7 @@ http:
         "pan": "AAAPP2222B",
         "kind": "INDIVIDUAL",
         "dateOfBirth": "1985-06-15",
-        "residentialStatus": "RESIDENT",
-        "holdsPortfolio": false
+        "residentialStatus": "RESIDENT"
       }
   auth: inherit
 
