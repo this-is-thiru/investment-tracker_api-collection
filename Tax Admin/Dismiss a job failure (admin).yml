@@ -1,0 +1,22 @@
+info:
+  name: Dismiss a job failure (admin)
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/tax/jobs/failures/{{JOB_FAILURE_ID}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Removes one open job refusal once the owner has acted on it.
+
+  **Endpoint:** `DELETE {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/tax/jobs/failures/{{JOB_FAILURE_ID}}` — `SUPER_USER` only.
+
+  Answers `204 No Content` when removed, or `404 Not Found` if no open refusal carries that id.

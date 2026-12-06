@@ -1,0 +1,22 @@
+info:
+  name: Job Failures (admin)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/tax/jobs/failures"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Every open job refusal (the jobs' dead letter), newest first, for the owner to inspect and act on.
+
+  **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/tax/jobs/failures` — `SUPER_USER` only.
+
+  Answers a page: `content` holds the rows and `page` the size, number and totals; ask for the next with `?page=1`.
