@@ -1,0 +1,27 @@
+info:
+  name: Move outsourced trades off the own holder
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/account-holders/:holderId/outsourced-from-own"
+  params:
+    - name: holderId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  A one-time step of the holder release (W-505a, D-1276 C1a; runbook §1.31 step 2; removed by W-507): every OUTSOURCED lot,
+  transaction and trade-outcome row on the login's own holder, and the charges recorded for those trades, move to
+  `holderId`. Answers how many lots, transactions and trade-outcome rows moved; sent again, all three are 0.
+
+  **Refused (400), nothing moved:** `holderId` is the login's own holder, or not one of the login's holders.
