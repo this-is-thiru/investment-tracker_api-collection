@@ -32,3 +32,7 @@ settings:
 docs: |-
   Records a buy through the V2 flow (D-994: V2 is the flow to lead with): one lot per buy, its charges priced by the
   engine and made the cost basis. Dated before Sell Stock | V2, so that sale has this lot to draw on.
+
+  ISIN (W-522): an EQUITY, MUTUAL_FUND, BOND or GOLD_BOND trade carries the ISIN the instrument registry holds for its stock code on
+  the trade day; register it first at Broker Imports/Register instrument aliases, or the trade is refused naming the code and day.
+  An optional "isin" in the body is checked against that one and refused when it differs; an FD or INSURANCE trade names none.

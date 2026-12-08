@@ -28,3 +28,8 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  ISIN (W-522): an EQUITY, MUTUAL_FUND, BOND or GOLD_BOND trade carries the ISIN the instrument registry holds for its stock code on
+  the trade day; register it first at Broker Imports/Register instrument aliases, or the trade is refused naming the code and day.
+  An optional "isin" in the body is checked against that one and refused when it differs; an FD or INSURANCE trade names none.
