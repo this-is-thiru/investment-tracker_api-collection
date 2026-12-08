@@ -28,9 +28,10 @@ docs: |-
   **Purpose:**
   Registers what a broker's file names an instrument by, against the stock code the app records it under (W-440b, D-1055,
   D-1056): an ISIN (no broker), an Upstox scrip code, or a Fyers symbol. An import refuses a row whose instrument is not
-  registered, naming it. The values here are made up: register the ones your files write.
+  registered, naming it. An ISIN may carry `validFrom` and `validTo` (`yyyy-MM-dd`, both inclusive, left out for open): a code
+  holds at most one ISIN on any day (W-521). The values here are made up: register the ones your files write.
 
   **Answers:** what was registered. All or nothing: one refused alias (a malformed ISIN, a value already naming another
-  stock) refuses the call, naming it.
+  stock, an ISIN whose days meet another ISIN's of the same code, days on a broker's value) refuses the call, naming it.
 
   **Authorisation:** `SUPER_USER`.

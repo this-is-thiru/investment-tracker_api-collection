@@ -1,0 +1,30 @@
+info:
+  name: Set an ISIN's days
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instrument-aliases/isins/INE000A01011/validity"
+  body:
+    type: json
+    data: |-
+      { "validFrom": null, "validTo": "2024-05-31" }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Sets the days a registered ISIN was its stock code's (W-521, D-1298): `validFrom` and `validTo`, `yyyy-MM-dd`, both
+  inclusive, `null` for an open end (both `null` reopens it). A code holds at most one ISIN on any day, so after a split or
+  another change of ISIN the old one ends the day before the new one starts. The ISIN here is made up.
+
+  **Answers:** the alias with its days. Refused (400), changing nothing, when the start is after the end, the ISIN is not
+  registered, or another ISIN of the code would then be its code's on one of those days (naming both).
+
+  **Authorisation:** `SUPER_USER`.
