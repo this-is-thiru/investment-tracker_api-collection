@@ -1,0 +1,33 @@
+info:
+  name: Fold a stock code
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/stock-codes/SUZLONENERGY/fold"
+  body:
+    type: json
+    data: |-
+      { "toStockCode": "SUZLON", "toStockName": "Suzlon Energy" }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Folds one instrument's codes into one (W-532, runbook §1.40): every row of the code in the path — lots, transactions, held
+  and temporary trades, sale outcomes, aliases, fund shares, bond facts, charge profiles, recorded charges, corporate actions
+  and their guards — moves to `toStockCode`, carrying `toStockName`. Unlike a recorded name or symbol change, no corporate
+  action is stored or copied onto a lot, since nothing happened to the instrument: it was entered under two codes.
+
+  **Answers:** the count moved in each place (`lots`, `transactions`, `heldTrades`, `saleOutcomes`, `aliases`,
+  `fundShares`, `bondFacts`, `chargeProfiles`, `recordedCharges`, `corporateActions`, `guards`); a second call answers 0
+  everywhere. Refused (400), changing nothing, when the code is folded into itself, both codes hold an ISIN, or both hold fund
+  shares, bond facts or a charge profile for the same year or day.
+
+  **Authorisation:** `SUPER_USER`.
