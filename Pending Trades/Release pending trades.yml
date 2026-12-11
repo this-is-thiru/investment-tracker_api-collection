@@ -1,0 +1,20 @@
+info:
+  name: Release pending trades
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/pending-trades/release"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Releases all releasable pending trades for the signed-in user (awaiting-corporate-action rows and unblocked waiting rows)
+  in trade/execution order (W-540b2).

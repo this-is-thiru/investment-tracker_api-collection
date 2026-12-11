@@ -1,0 +1,32 @@
+info:
+  name: Resolve a pending trade
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/pending-trades/:id/resolution"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "resolution": "NOT_A_TRADE",
+        "note": "Rejected buyback return row"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Resolves a single pending trade (W-540b2, R4, R5). `resolution` is one of `RECORD`, `RECORD_CORRECTED` (with optional
+  `quantity`, `price`, `corporateActionId`), `NOT_A_TRADE`, or `SAME_TRADE`. Idempotent when repeated with the same
+  resolution; refuses conflicting resolutions with 400. Releases waiting rows of its holding key in execution order.

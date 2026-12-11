@@ -1,0 +1,31 @@
+info:
+  name: Resolve a pending trade group
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/pending-trades/groups/:groupId/resolution"
+  params:
+    - name: groupId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "resolution": "NOT_A_TRADE",
+        "note": "Tender rejected, shares stayed in demat"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Resolves a group of pending trades whole or not at all (W-540b2, R4, Q4). Supports `NOT_A_TRADE`, `SAME_TRADE`, `RECORD`,
+  and `RECORD_CORRECTED` (with `corporateActionId`; `quantity`/`price` overrides are refused on multi-row groups).

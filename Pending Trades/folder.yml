@@ -1,0 +1,7 @@
+info:
+  name: Pending Trades
+  type: folder
+  seq: 11
+
+request:
+  auth: inherit
