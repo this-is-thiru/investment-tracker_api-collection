@@ -78,3 +78,5 @@ docs: |-
   **Authorisation:** `SUPER_USER` (W-317). Corporate actions are shared by every user, so only an administrator adds, reprioritises or performs them.
 
   **ISINs (W-523):** `STOCK_SPLIT`, `DEMERGER`, `NAME_OR_SYMBOL_CHANGE` and `ISIN_CHANGE` (standalone ISIN change, `toIsin` required) may name `toIsin`, and each `demergerDetail.demergerStocks[]` entry may name `isin`. Recording a split, demerger or `ISIN_CHANGE` atomically closes the old ISIN at `exDate - 1`, opens `toIsin` from `exDate`, and registers each demerged stock's `isin` from `allotmentDate` (or `exDate`); a rename moves its ISIN on `perform`.
+
+  **Facts, window & legs (W-540c2):** Optional ISO dates `announcementDate`, `windowOpens`, `windowCloses`, `windowSettles` (`windowOpens <= windowCloses <= windowSettles`) and optional `legs[]` (`kind`: `TO_INSTRUMENT`, `CASH_PER_UNIT`, `FACE_VALUE_TO`, `CALL`, `LAPSE`). When `legs` is omitted, canonical legs are derived automatically for `STOCK_SPLIT`, `BONUS`, `DEMERGER`, `NAME_OR_SYMBOL_CHANGE`, and `ISIN_CHANGE`.
