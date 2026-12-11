@@ -1,0 +1,40 @@
+info:
+  name: Holding Rebuild Differences (admin)
+  type: http
+  seq: 19
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/users/:email/holding-rebuild/differences?page=0&size=50"
+  params:
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+    - name: email
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The holding rebuild's dry run for one user (W-540d1a). Every holding (stock, broker, account holder) is replayed in memory
+  from its recorded trades, using the trade path's own arithmetic and the charges the engine recorded, and compared with the
+  stored lots and trade outcomes. Nothing is written.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/users/:email/holding-rebuild/differences` — `SUPER_USER` only; a page.
+
+  **Answer:** each difference names the holding, its `kind` (`LOT` by buy transaction, `OUTCOME` by sale transaction,
+  `NOT_REPLAYED` where a corporate action reached the holding — actions are replayed from W-540d1b), the `field`, the
+  `stored` and `replayed` values (`absent` where one side has none) and `hasV1OrFlowlessTrade`: the holding holds a
+  trade from the removed V1 flow or from before trades recorded their flow, so a difference there is read against V1's
+  rules (one lot per day, unpriced sales). An empty page means every replayed holding matches what is stored.
