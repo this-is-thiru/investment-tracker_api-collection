@@ -31,3 +31,20 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Performs the quarter's corporate actions for one broker (`allBrokers=true` for every broker) and answers what it did
+  (W-540d3b). Each action applied is then replayed against the holding keys it reaches, so an action recorded after later trades
+  corrects them (W-540d3a); the figures a rebuild moved are read at `GET /api/v1/me/portfolio/holding-corrections`.
+
+  **Endpoint:**
+  `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/corporate-actions/perform?allBrokers=` — the token names the user; the body
+  names one month of a quarter (`JANUARY` / `APRIL` / `JULY` / `OCTOBER`), its year, and the broker (omit the broker with
+  `allBrokers=true`).
+
+  **Answer:** `actions`, one entry per action considered per broker: the action's `corporateActionId`, `type`, `stockCode`,
+  `recordDate` and `brokerName`, its `outcome` (`PERFORMED`, `ALREADY_PERFORMED`, or `SKIPPED` with a `reason` when a trade
+  dated before its record date is still waiting), and, for one performed, the `holdings` it rebuilt — each key's `stockCode`,
+  `brokerName`, `accountHolderId`, `status` (`REBUILT` / `UNCHANGED` / a `REFUSED_*` with its `reason`).
+
