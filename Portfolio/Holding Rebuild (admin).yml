@@ -1,0 +1,41 @@
+info:
+  name: Holding Rebuild (admin)
+  type: http
+  seq: 20
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/users/:email/holding-rebuild"
+  params:
+    - name: email
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "INFY",
+        "brokerName": "ZERODHA",
+        "accountHolderId": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Rebuild one holding key (stock, broker and account holder), and every key joined to it by a demerger, from its recorded
+  trades, applied corporate actions and stored charges. Lots and non-property trade outcomes are replaced, and the holder's
+  P&L gains for every affected financial year are recomputed from all of that holder's non-property outcome rows. Stored
+  charge summaries are kept; nothing is priced again. The whole write is one transaction.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/users/:email/holding-rebuild` — `SUPER_USER` only.
+
+  **Answer:** `REBUILT`, or `UNCHANGED` when the replay already agrees with storage. `REFUSED_V1_FLOW` keeps a key holding
+  a V1 or flowless trade untouched; `REFUSED_NOT_REPLAYED` means its history cannot be rebuilt safely. Refusals also return
+  the differences and the before figures. Before and after each contain open lots and realised gain by financial year.
