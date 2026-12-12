@@ -1,0 +1,35 @@
+info:
+  name: List Holding Corrections
+  type: http
+  seq: 21
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-corrections?page=0&size=50"
+  params:
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The caller's holding corrections, newest first: one row per holding key a rebuild changed (W-540d2b). A rebuild replaces a
+  key's lots and outcome rows and recomputes the holder's realised gains from them; each change is kept here with the key, the
+  date its replay covered from, and the quantity and realised gain per financial year before and after.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-corrections` — the token names the user; a page, newest first.
+
+  **Answer:** each row names the `stockCode`, `brokerName` and `accountHolderId` of the key, the `fromDate`, `quantityBefore`
+  and `quantityAfter`, and `realisedGainBefore` / `realisedGainAfter` (a map of financial-year label to realised gain), with
+  `createdAt` the time of the rebuild.
