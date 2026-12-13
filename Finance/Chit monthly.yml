@@ -1,0 +1,63 @@
+info:
+  name: Chit monthly
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/public/finances/chits/monthly"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "grossAmount": 1000000,
+        "instalmentCount": 20,
+        "firstInstalmentDate": "2026-01-01",
+        "defaultMonthlyAmount": 50000,
+        "payout": { "amount": 900000, "monthNumber": 10 },
+        "difference": { "auctionDiscount": 100000 },
+        "benchmark": 0.08,
+        "valuationDate": "2026-01-01"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Projects a single full-ticket monthly INR chit (MVP): the dated schedule, the cash paid and received, the
+  nominal net, what is still payable after the payout, prize reconciliation, a rate status and present
+  value at an optional benchmark.
+
+  **Inputs:** `grossAmount` (the full-ticket prize basis); the length as `instalmentCount`, or `durationYears`
+  and `durationMonths` (both must agree); `firstInstalmentDate` and `defaultMonthlyAmount`; optional
+  `overrides` (one `{instalmentNumber, amount}` per instalment); `payout` (`amount` with exactly one of
+  `monthNumber` or `date`); optional `difference` (`auctionDiscount`, `deferred {amount, date}`,
+  `offsets [{month, amount}]`, `subscriberCredit {month, amount}`); optional `benchmark` (a decimal fraction,
+  above −100%) and `valuationDate` (default: the first instalment date).
+
+  **Answers:** `schedule` (one row per instalment: `plannedAmount`, `credit`, `offset`, `cashOutflow`, any
+  same-date `payout`); `receipts` (every dated prize receipt, including off-cycle and deferred payments);
+  `totals` (`totalCashPaid`, `totalCashReceived`, `nominalNet`, `remainingAfterPayout`);
+  `prizeGap` (`grossBasis` against `primaryReceipt`, `auctionDiscount`, `deferred`, `offset` and
+  `unexplained`); `valuationDate`; `xnpv` and `xnpvStatus`; `xirr` (`status`, and `annualRate` only for
+  `UNIQUE_RATE`); and `warnings` with `conditional`. A same-date `schedule.payout` repeats an entry in
+  `receipts`. `xnpvStatus` reports an unavailable value if no benchmark was supplied or the value is
+  outside the numerical range.
+
+  **Rate status:** `INCOMPLETE_SETTLEMENT` means the unexplained prize gap may change the cash flows.
+  For a reconciled prize, statuses include `UNIQUE_RATE`, `MIXED_SIGN_CHANGES`, `NO_FINITE_RATE`,
+  `INSUFFICIENT_DATA` and `RATE_NOT_VERIFIED`.
+
+  **Refusals (400):** a count that disagrees with the duration; a duplicate, out-of-range or over-target
+  override/credit/offset; a payout naming both a month and a date, or neither; a benchmark at or below −100%;
+  a payout and its components above the prize basis; a negative auction discount; a deferred receipt on
+  or before the primary payout; a prize offset before the primary payout; an amount with more than two
+  decimals.
