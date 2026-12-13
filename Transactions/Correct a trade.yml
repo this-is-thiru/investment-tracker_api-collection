@@ -1,0 +1,34 @@
+info:
+  name: Correct a trade
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/transactions/:id/amendments"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "kind": "AMEND",
+        "reason": "Corrected the traded price",
+        "price": 1234.50
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Corrects one of the caller's trades (W-540k K2). `kind` is `VOID` (the trade is marked voided and its lot is removed) or
+  `AMEND` (with `quantity`, `price` or `transactionDate`). The key is rebuilt in the same transaction; a correction that makes
+  the replay refuse writes nothing (400). Refused by name: an id that is not the caller's, a trade derived from a corporate
+  action, and a trade already voided.
