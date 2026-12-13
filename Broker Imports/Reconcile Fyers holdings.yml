@@ -34,7 +34,9 @@ docs: |-
   the statement means the trades between them are not in the app yet (import their tradebook, then reconcile again);
   `tradeDatesAfterStatement`, trades the app already holds dated after the statement; and `lines`, one per instrument, each
   `EQUAL`, `QUANTITY_DIFFERS`, `ONLY_AT_BROKER`, `ONLY_IN_APP` or `UNREGISTERED` (register the ISIN at Register instrument
-  aliases), plus `isinNotice` when a statement row's ISIN is not the registry's ISIN in force on `statementDate` (W-523).
+  aliases), plus `isinNotice` when a statement row's ISIN is not the registry's ISIN in force on `statementDate` (W-523). Each
+  line's `app.openQuantity` is the open lots and `app.replayedQuantity` what its trades replay to, and a line that differs carries
+  `likelyCauses` — `PENDING_ROW`, `V1_OR_FLOWLESS_TRADE`, `ACTION_NOT_APPLIED`, `TRANSFER_NOT_RECORDED` or `UNEXPLAINED` (W-540o).
 
   **Before it:** Register instrument aliases for your ISINs. Pick your own file for `file`.
 
