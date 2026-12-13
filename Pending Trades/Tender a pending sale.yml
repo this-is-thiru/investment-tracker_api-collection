@@ -1,0 +1,33 @@
+info:
+  name: Tender a pending sale
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/pending-trades/:id/resolution"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "resolution": "TENDER",
+        "acceptedQuantity": 1,
+        "note": "Buyback accepted 1 of 1"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Answers a sale inside a buyback's window with the accepted quantity (W-540f2). `acceptedQuantity` is required for
+  `TENDER` and refused for every other resolution. The sale is recorded at the action's offer price on the window's
+  settlement date for the accepted quantity; the rest of the group resolves `NOT_A_TRADE`.
