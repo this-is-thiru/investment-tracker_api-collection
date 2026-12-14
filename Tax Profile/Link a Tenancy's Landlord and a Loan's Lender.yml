@@ -26,7 +26,7 @@ http:
           "op": "add",
           "path": "/thirdParties/tenancyLandlords/-",
           "value": {
-            "tenancy": 0,
+            "tenancyId": "<a tenancy id from Get a Draft>",
             "landlordId": "<the same landlord id>"
           }
         },
@@ -39,8 +39,8 @@ http:
           "op": "add",
           "path": "/thirdParties/loanLenders/-",
           "value": {
-            "house": 0,
-            "loan": 0,
+            "houseId": "<a house property id from Get a Draft>",
+            "loanId": "<a loan id of that house property>",
             "lenderId": "<the same lender id>"
           }
         }
@@ -54,4 +54,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  Says which of the draft's landlords lets which tenancy and which of its lenders lent which loan (W-456), so an employer's need for their particulars (2026 r.205(2) Table Sl. 1: the landlord's name, address and PAN where the year's rent passes the threshold; Sl. 3: the lender's) is answered per tenancy and per loan. tenancy is the position in /entered/tenancies; house the position in /entered/houseProperties and loan the position in its loans; a tenancy let by several landlords has a link for each. A link's id must be one of /thirdParties/landlordIds or /thirdParties/lenderIds, and its positions must exist: otherwise 400 naming the link (a link left behind by a removed tenancy or loan is refused, not moved). Drafts saved before W-456 hold no links. Used only by the employer's estimate after its cut-off (Project the Employer's Deductions).
+  Says which of the draft's landlords lets which tenancy and which of its lenders lent which loan (W-456), so an employer's need for their particulars (2026 r.205(2) Table Sl. 1: the landlord's name, address and PAN where the year's rent passes the threshold; Sl. 3: the lender's) is answered per tenancy and per loan. tenancyId is the id the draft gave the tenancy in /entered/tenancies; houseId the id of the house property in /entered/houseProperties and loanId the id of one of its loans; a tenancy let by several landlords has a link for each. A link's landlordId or lenderId must be one of /thirdParties/landlordIds or /thirdParties/lenderIds, and its tenancyId, houseId and loanId must name entries the draft holds: otherwise 400 naming the link (a link left behind by a removed tenancy or loan is refused, not moved). A draft stored before W-504a named a tenancy by its position in /entered/tenancies and a loan by the positions of its house property and of the loan within it; it is read with the id at each position. Drafts saved before W-456 hold no links. Used only by the employer's estimate after its cut-off (Project the Employer's Deductions).
