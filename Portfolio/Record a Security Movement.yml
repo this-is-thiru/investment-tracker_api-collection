@@ -1,0 +1,47 @@
+info:
+  name: Record a Security Movement
+  type: http
+  seq: 22
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements"
+  body:
+    type: json
+    data: |-
+      {
+        "brokerName": "ZERODHA",
+        "assetType": "EQUITY",
+        "stockCode": "MEESHO",
+        "stockName": "Meesho",
+        "isin": "INE0VDM01015",
+        "direction": "CREDIT",
+        "reasonCode": "IPO_CREDIT",
+        "quantity": 135.0,
+        "movementDate": "2025-12-10",
+        "unitCost": 167.55,
+        "notes": "IPO allotment credited"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Records a holding's movement that is not a trade (W-540h1): a credit of shares with its depository reason code, its quantity,
+  the date the depository credited it (R-1, the acquisition date) and the cost the credit states. `IPO_CREDIT` needs a positive
+  `quantity`, a `movementDate` and a `unitCost` or `totalCost`; `ESOP_CREDIT` (code 95) needs the fair market value on exercise
+  as its `unitCost`. The holding key (stock, broker, holder) is rebuilt from its entries in the same transaction, so the lot it
+  makes appears in the holdings at once, acquired by `IPO` or `ESOP`. A `DEBIT`, an `OWN_ACCOUNT_TRANSFER`, a `GIFT` or a
+  `FAMILY_TRANSFER` is refused with 400 naming W-525 / W-526 until those items record it.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements` — the token names the user; `accountHolderId` names the
+  holder, or is left out for the login's own.
+
+  **Answer:** `201 Created` with the movement as recorded: its `id`, `stockCode`, `direction`, `reasonCode`,
+  `depositoryCode`, `quantity`, `movementDate`, `unitCost`, `totalCost`, `charges`, `notes` and `voided`.

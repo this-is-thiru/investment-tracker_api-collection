@@ -1,0 +1,34 @@
+info:
+  name: List Security Movements
+  type: http
+  seq: 23
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements?stockCode=MEESHO&reasonCode=IPO_CREDIT"
+  params:
+    - name: stockCode
+      value: "MEESHO"
+      type: query
+    - name: reasonCode
+      value: "IPO_CREDIT"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The caller's security movements that are not trades (W-540h1), newest credit first: each an IPO or ESOP credit with its
+  depository reason code, its quantity, its credit date and the cost the credit states. Optional filters narrow the list:
+  `accountHolderId`, `brokerName`, `stockCode` and `reasonCode` — leave one out to keep every movement it would narrow.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements` — the token names the user.
+
+  **Answer:** the movements as recorded, each with its `id`, `stockCode`, `stockName`, `isin`, `direction`, `reasonCode`,
+  `depositoryCode`, `quantity`, `movementDate`, `unitCost`, `totalCost`, `charges`, `notes` and `voided`.
