@@ -1,0 +1,90 @@
+info:
+  name: Merger or Segregated Portfolio
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions"
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "OLDCO",
+        "stockName": "Old Company Ltd",
+        "type": "MERGER",
+        "assetType": "EQUITY",
+        "description": "Merged into New Company Ltd",
+        "priority": 1,
+        "recordDate": "2026-06-01",
+        "exDate": "2026-06-01",
+        "legs": [
+          {
+            "kind": "TO_INSTRUMENT",
+            "targetStockCode": "NEWCO",
+            "targetStockName": "New Company Ltd",
+            "ratio": "1:1",
+            "costSharePercent": 100
+          }
+        ]
+      }
+
+      // {
+      //   "stockCode": "OLDCO",
+      //   "stockName": "Old Company Ltd",
+      //   "type": "CONSOLIDATION_WITH_CASH",
+      //   "assetType": "EQUITY",
+      //   "priority": 1,
+      //   "recordDate": "2026-06-01",
+      //   "exDate": "2026-06-01",
+      //   "legs": [
+      //     {
+      //       "kind": "TO_INSTRUMENT",
+      //       "targetStockCode": "OLDCO",
+      //       "targetStockName": "Old Company Ltd",
+      //       "ratio": "1:2",
+      //       "costSharePercent": 100
+      //     },
+      //     {
+      //       "kind": "CASH_PER_UNIT",
+      //       "cashPerUnit": 25
+      //     }
+      //   ]
+      // }
+
+      // {
+      //   "stockCode": "OLDSCH",
+      //   "stockName": "Old Scheme",
+      //   "type": "SEGREGATED_PORTFOLIO",
+      //   "assetType": "MUTUAL_FUND",
+      //   "priority": 1,
+      //   "recordDate": "2026-06-01",
+      //   "exDate": "2026-06-01",
+      //   "legs": [
+      //     {
+      //       "kind": "TO_INSTRUMENT",
+      //       "targetStockCode": "MAINSCH",
+      //       "targetStockName": "Main Scheme",
+      //       "ratio": "1:1",
+      //       "costSharePercent": 90
+      //     },
+      //     {
+      //       "kind": "TO_INSTRUMENT",
+      //       "targetStockCode": "SIDEPOCKET",
+      //       "targetStockName": "Side Pocket",
+      //       "ratio": "1:1",
+      //       "costSharePercent": 10
+      //     }
+      //   ]
+      // }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+docs: |-
+  **Authorisation:** `SUPER_USER` (W-317). Corporate actions are shared by every user, so only an administrator adds, reprioritises or performs them.
+
+  **Conversions (W-540i1):** `MERGER`, `CONSOLIDATION_WITH_CASH`, `SCHEME_MERGER` and `SEGREGATED_PORTFOLIO` require explicit `legs[]`. A `MERGER`, `SCHEME_MERGER` or `CONSOLIDATION_WITH_CASH` carries exactly one `TO_INSTRUMENT` leg (target stock, `ratio` `new:old`, `costSharePercent` 100); `CONSOLIDATION_WITH_CASH` also carries one `CASH_PER_UNIT` leg; `SEGREGATED_PORTFOLIO` carries exactly two `TO_INSTRUMENT` legs whose `costSharePercent` values sum to 100.
