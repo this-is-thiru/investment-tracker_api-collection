@@ -1,0 +1,38 @@
+info:
+  name: Apply a shipped scheme profile (admin)
+  type: http
+  seq: 24
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/instrument-profiles/:stockCode/shipped"
+  params:
+    - name: stockCode
+      value: HDFCLIQUID
+      type: path
+    - name: startDate
+      value: "2025-04-01"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Brings a stored scheme (instrument) profile in line with its shipped file (W-221a). Seeding never overwrites a profile
+  already on file, so a profile corrected in the repository reaches a seeded database only through this, asked for by the
+  scrip and the day its version took effect. Trades already priced keep their charges.
+
+  **Endpoint:**
+  `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/instrument-profiles/{stockCode}/shipped?startDate=yyyy-MM-dd`
+  — no body, `SUPER_USER` only.
+
+  **Answers:** `{"stockCode", "startDate", "fileName", "differingFields"}` — the fields it changed; `[]` when the stored
+  profile already matches, so a second call changes nothing.
+
+  **Refusals (400):** no shipped file matches the scrip and start date; the profile is not on file (seed it). Back up the
+  row first: deploy runbook §3.

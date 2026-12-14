@@ -1,0 +1,28 @@
+info:
+  name: Scheme-profile drift (admin)
+  type: http
+  seq: 23
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/instrument-profiles/drift"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Where the shipped scheme (instrument) profiles and the database disagree (W-221a). Seeding never overwrites a profile
+  already on file, so a profile corrected in production and a profile edited in the repository but not yet applied both
+  show here. It does not say which side is right.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/instrument-profiles/drift` — `SUPER_USER` only: it discloses
+  the full pricing of every scheme.
+
+  **Answers:** a list of `{"stockCode", "startDate", "fileName", "differingFields"}`; `differingFields` is `["absent from
+  the database"]` where no stored profile matches the scrip and start date.
