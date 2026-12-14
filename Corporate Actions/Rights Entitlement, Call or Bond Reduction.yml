@@ -1,0 +1,31 @@
+info:
+  name: Rights Entitlement, Call or Bond Reduction
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions"
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "PARENT",
+        "stockName": "Parent Company",
+        "type": "RIGHTS_ENTITLEMENT",
+        "assetType": "EQUITY",
+        "description": "Rights entitlement credit",
+        "priority": 1,
+        "recordDate": "2026-06-01",
+        "exDate": "2026-06-01",
+        "legs": [{"kind": "TO_INSTRUMENT", "targetStockCode": "PARENT-RE", "ratio": "1:5", "costSharePercent": 0}]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+docs: |-
+  **Authorisation:** `SUPER_USER`. Register the target instrument's ISIN before performing its credit. Record the entitlement credit on the parent instrument. Record a later lapse separately on the entitlement instrument, with its `LAPSE` leg date equal to the action's ex-date. Calls and bond face-value reductions use their own dated actions.
