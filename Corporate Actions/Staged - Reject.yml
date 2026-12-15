@@ -1,0 +1,28 @@
+info:
+  name: Staged - Reject
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions/staged/:id/reject"
+  params:
+    - name: id
+      value: staged-row-id
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "reviewNote": "Not a structural action"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Authorisation:** `SUPER_USER` (W-540q1). Marks a `PENDING_REVIEW` staged row `REJECTED` with its `reviewNote` and answers the updated staged row. The unique source key `(source_exchange, stock_code, ex_date, raw_purpose)` keeps a later overlapping upload from staging it again.

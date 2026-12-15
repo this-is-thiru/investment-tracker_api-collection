@@ -1,0 +1,35 @@
+info:
+  name: Staged - Promote
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions/staged/:id/promote"
+  params:
+    - name: id
+      value: staged-row-id
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "ACME",
+        "stockName": "Acme Ltd",
+        "type": "BONUS",
+        "assetType": "EQUITY",
+        "ratio": "1:1",
+        "exDate": "2025-05-10",
+        "recordDate": "2025-05-10",
+        "priority": 0
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Authorisation:** `SUPER_USER` (W-540q1). Records the reviewer's confirmed `CorporateActionDto` through the corporate-action service, marks the staged row `PROMOTED` with its `promotedActionId`, and answers the updated staged row. It never performs the action: `PUT /api/v1/admin/corporate-actions/:id/perform` stays a separate step. Only a `PENDING_REVIEW` row can be promoted.
