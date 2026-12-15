@@ -1,0 +1,35 @@
+info:
+  name: Staged - Import
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions/staged/import"
+  body:
+    type: multipart-form
+    data:
+      - name: exchange
+        type: text
+        value: NSE
+      - name: heldOnly
+        type: text
+        value: "true"
+      - name: file
+        type: file
+        value:
+          - ~/Downloads/nse-corporate-actions.csv
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Authorisation:** `SUPER_USER` (W-540q2). Uploads an NSE or BSE corporate-action CSV export (`exchange`: `NSE` or `BSE`; headers matched case-insensitively with spacing ignored, `SYMBOL`/`Security Code`, `PURPOSE` and `EX-DATE`/`Ex Date` required) into the staged review queue.
+
+  **Filtering:** `heldOnly` defaults to `true`, staging only rows matching a stock code or ISIN any user has ever traded/held; send `heldOnly=false` to stage the whole CSV. Pure `DIVIDEND` / `AGM` / `EGM` / `INTEREST` rows are skipped; ambiguous purposes stage with `proposedType = null` for review; a ratio is extracted only from an explicit `new:old` token, never guessed.
+
+  **Answer:** counts `{staged, skippedDuplicate, skippedNotHeld, skippedNonStructural}`. Re-uploading overlapping CSVs stages nothing twice because `(source_exchange, stock_code, ex_date, raw_purpose)` is unique.
