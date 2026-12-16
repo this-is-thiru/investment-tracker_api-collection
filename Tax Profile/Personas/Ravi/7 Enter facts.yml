@@ -21,6 +21,7 @@ http:
           "op": "add",
           "path": "/entered/employments/-",
           "value": {
+            "id": "employment-0",
             "components": [
               {
                 "code": {
@@ -80,7 +81,7 @@ http:
           "op": "add",
           "path": "/entered/employerContributions/-",
           "value": {
-            "employment": 0,
+            "employmentId": "employment-0",
             "fund": "RECOGNISED_PROVIDENT_FUND",
             "amount": {
               "amountInRupees": 134400
