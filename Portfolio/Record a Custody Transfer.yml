@@ -1,0 +1,45 @@
+info:
+  name: Record a Custody Transfer
+  type: http
+  seq: 24
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/custody-transfers"
+  body:
+    type: json
+    data: |-
+      {
+        "fromBroker": "ZERODHA",
+        "toBroker": "UPSTOX",
+        "assetType": "EQUITY",
+        "stockCode": "ACME",
+        "stockName": "Acme Ltd",
+        "isin": "INE000A01011",
+        "quantity": 4.0,
+        "transferDate": "2025-02-01",
+        "dpCharge": 15.0,
+        "notes": "broker move"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Records an own-account transfer of securities between two brokers of the same holder (W-525a, D-1298 D4a/D5a): source
+  `DELIVERY` lots are reduced FIFO or by the optional `sourceLotIds` list, and linked destination lots keep the acquisition
+  date, cost, pro-rata buy charges/breakup, acquisition mode and applied corporate-action copies. Both holding keys are locked
+  in broker-name order; a pending blocking corporate action due on or before `transferDate` refuses the move.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/custody-transfers` — the token names the user;
+  `accountHolderId` names the holder, or is left out for the login's own.
+
+  **Answer:** `201 Created` with the transfer and its `lots` links, each carrying `sourceLotId`, `destinationLotId`,
+  `movedQuantity`, `originalAcquisitionDate`, `unitCost`, `allocatedBrokerCharges`, `allocatedMiscCharges` and
+  `acquisitionMode`.
