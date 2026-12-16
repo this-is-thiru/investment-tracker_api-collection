@@ -23,7 +23,8 @@ docs: |-
   Undoes a custody transfer (W-525a) while nothing moved was sold or acted on: every destination lot must still hold the
   moved quantity, have no sell transaction and carry the same number of applied corporate actions. The destination lots are
   deleted and the moved quantity and charges/breakup are restored onto the source lots (recreating a source lot deleted by a
-  full move). An already-undone transfer answers 400 naming it as already undone.
+  full move). An action performed at either broker after the transfer refuses the
+  undo, naming it (W-575). An already-undone transfer answers 400 naming it as already undone.
 
   **Endpoint:**
   `DELETE {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/custody-transfers/:id` — the token names the user.

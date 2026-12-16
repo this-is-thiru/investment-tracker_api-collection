@@ -37,5 +37,6 @@ docs: |-
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/users/:email/holding-rebuild` — `SUPER_USER` only.
 
   **Answer:** `REBUILT`, or `UNCHANGED` when the replay already agrees with storage. `REFUSED_V1_FLOW` keeps a key holding
-  a V1 or flowless trade untouched; `REFUSED_NOT_REPLAYED` means its history cannot be rebuilt safely. Refusals also return
+  a V1 or flowless trade untouched; `REFUSED_NOT_REPLAYED` means its history cannot be rebuilt safely;
+  `REFUSED_MOVED_LOTS` names a gift or custody transfer whose lots the replay cannot move (W-575, W-576). Refusals also return
   the differences and the before figures. Before and after each contain open lots and realised gain by financial year.

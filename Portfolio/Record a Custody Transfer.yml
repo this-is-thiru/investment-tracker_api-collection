@@ -34,7 +34,8 @@ docs: |-
   Records an own-account transfer of securities between two brokers of the same holder (W-525a, D-1298 D4a/D5a): source
   `DELIVERY` lots are reduced FIFO or by the optional `sourceLotIds` list, and linked destination lots keep the acquisition
   date, cost, pro-rata buy charges/breakup, acquisition mode and applied corporate-action copies. Both holding keys are locked
-  in broker-name order; a pending blocking corporate action due on or before `transferDate` refuses the move.
+  in broker-name order; a pending blocking corporate action due on or before `transferDate` refuses the move,
+  and so does a `transferDate` on or before an action already performed at either broker (W-575).
 
   **Endpoint:**
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/custody-transfers` — the token names the user;
