@@ -20,9 +20,10 @@ settings:
 
 docs: |-
   **Purpose:**
-  Voids one of the caller's own security movements (W-574) and rebuilds its holding from its entries. A credit's lot is removed
-  and a gift debit's giver lots are restored. It is refused while a later sale would no longer fit; a movement already voided
-  answers as it stands, changing nothing.
+  Voids one of the caller's own security movements (W-574) and rebuilds its holding from its entries. A credit's lot is removed;
+  an external gift (no `counterpartyHolderId`) voids the same way. A movement between tracked account holders — one with a
+  `counterpartyHolderId` — is refused until W-576 voids the pair together. It is refused while a later sale would no longer fit;
+  a movement already voided answers as it stands, changing nothing.
 
   **Endpoint:**
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements/:id/void` — the token names the user; another user's id
