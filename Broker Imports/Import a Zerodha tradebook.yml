@@ -30,10 +30,16 @@ docs: |-
   import start, its instruments registered, no corporate action already performed after it. A file sent again, or one
   overlapping it, records nothing twice, also after its holder is renamed (W-506). For an Upstox statement send `brokerName` UPSTOX.
 
-  **Answers:** `From <file>: N recorded, N already recorded …`, and `N held for your answer` when a row resembles a trade
-  entered by hand (W-440e1): see List held trades.
+  **Zerodha IPO rows (W-540l2):** a blank-ISIN row whose Trade ID and Order ID are both `IPO` is recorded as an `IPO_CREDIT`
+  movement, not a trade. Register its symbol as a `BROKER_SYMBOL` for ZERODHA and its ISIN before importing, and send each IPO
+  row's depository credit date (from the demat statement) as a repeatable `ipoCreditDate` part, `SYMBOL:yyyy-MM-dd`; a missing
+  or unmatched value refuses the file before anything is recorded.
 
-  **Before it:** Set the import start; register the file's instruments. Pick your own file for `file`.
+  **Answers:** `From <file>: N recorded, N already recorded …`, and `N held for your answer` when a row resembles a trade
+  entered by hand (W-440e1): see List held trades. When the file holds IPO rows, credits are counted apart:
+  `N IPO credit recorded, M already recorded`.
+
+  **Before it:** Set the import start; register the file's instruments (and an IPO row's `BROKER_SYMBOL` and ISIN). Pick your own file for `file`.
 
   **Account holder (W-502a):** send `accountHolderId`, an id from List account holders, as one more part to import
   for another holder; left out, the trades are the login's own.
