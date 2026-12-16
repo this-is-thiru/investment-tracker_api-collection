@@ -1,0 +1,48 @@
+info:
+  name: Record a Gift Movement
+  type: http
+  seq: 27
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements"
+  body:
+    type: json
+    data: |-
+      {
+        "brokerName": "ZERODHA",
+        "assetType": "EQUITY",
+        "stockCode": "ACME",
+        "stockName": "Acme Ltd",
+        "isin": "INE000A01011",
+        "direction": "CREDIT",
+        "reasonCode": "GIFT",
+        "quantity": 10.0,
+        "movementDate": "2025-02-01",
+        "unitCost": 250.0,
+        "previousOwnerAcquisitionDate": "2020-01-15",
+        "notes": "Gift received"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Records a gift or family transfer (W-526; `GIFT` code 92, `FAMILY_TRANSFER` code 89). An external giver sends `CREDIT`
+  with the previous owner's `unitCost` or `totalCost` and `previousOwnerAcquisitionDate`, and no `counterpartyHolderId`.
+  A transfer between two tracked holders sends `DEBIT` (giver in `accountHolderId`, receiver in `counterpartyHolderId`) or
+  `CREDIT` (receiver in `accountHolderId`, giver in `counterpartyHolderId`); the giver's lots leave FIFO without a sale or P&L
+  row and the receiver gets the previous owner's acquisition date, cost and `AcquisitionMode.GIFT`. Gifting an ESOP lot is
+  refused under the proviso to section 47(iii) of the Income-tax Act, 1961; a same-holder move uses
+  `POST /api/v1/me/portfolio/custody-transfers`.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements` — the token names the user; `accountHolderId` names the
+  holder, or is left out for the login's own.
+
+  **Answer:** `201 Created` with the recorded movement, including `previousOwnerAcquisitionDate` and `counterpartyHolderId`.
