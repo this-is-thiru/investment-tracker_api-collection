@@ -1,0 +1,41 @@
+info:
+  name: Record an Opening Position
+  type: http
+  seq: 29
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements"
+  body:
+    type: json
+    data: |-
+      {
+        "brokerName": "ZERODHA",
+        "assetType": "EQUITY",
+        "stockCode": "ACME",
+        "stockName": "Acme Ltd",
+        "isin": "INE000A01011",
+        "direction": "CREDIT",
+        "reasonCode": "OPENING_POSITION",
+        "quantity": 10,
+        "movementDate": "2025-02-01",
+        "totalCost": 2500.00,
+        "acquisitionDate": "2020-01-15",
+        "acquisitionDateBound": "ON_OR_BEFORE",
+        "acquisitionMode": "PURCHASE",
+        "openingSource": "HAND"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Records the shares held at this broker on the movement date. Use `EXACT` if the acquisition date is known.
+  With `ON_OR_BEFORE`, the lot uses the stated date as its acquisition date.
+  Supply either a total or a unit cost. Only a `CORPORATE_ACTION` opening may have zero cost.
+  A trade or movement already recorded for the holding on or before the movement date prevents the opening.
+  The 201 response includes any warnings about a performed split, bonus or demerger that may already be reflected in the quantity.
