@@ -16,5 +16,5 @@ settings:
 
 docs: |-
   **Purpose:**
-  Releases all releasable pending trades for the signed-in user (awaiting-corporate-action rows and unblocked waiting rows)
-  in trade/execution order (W-540b2).
+  Retries rows awaiting a corporate action, imported sales held as `EXCEEDS_HOLDING`, and unblocked waiting rows
+  in trade and execution order. A sale that is still short stays pending with its current held and sold quantities.

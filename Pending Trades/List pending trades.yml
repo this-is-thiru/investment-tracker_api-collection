@@ -23,3 +23,4 @@ docs: |-
   **Purpose:**
   Unified paged list of all trades waiting in `portfolio.pending_trades` (both rows held for your answer and rows awaiting
   a corporate action; W-540b2, C1). Defaults to `status=PENDING` (also accepts `RECORDED`, `NOT_A_TRADE`, `SAME_TRADE`).
+  `EXCEEDS_HOLDING` identifies a broker sale held whole because the available lots on its date could not cover it.
