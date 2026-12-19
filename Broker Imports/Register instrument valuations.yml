@@ -1,0 +1,34 @@
+info:
+  name: Register instrument valuations
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instrument-valuations"
+  body:
+    type: json
+    data: |-
+      {
+        "valuations": [
+          {
+            "stockCode": "DUMMY-EQUITY",
+            "valuedOn": "2018-01-31",
+            "valuePerUnitRupees": 1150,
+            "basis": "QUOTED_HIGH"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  An administrator registers an instrument's quoted high or NAV on its historical unit basis.
+  The example amount is made up. Enter the source value for the instrument, before adjusting for later splits.
+  Use `NOT_LISTED` with no `valuePerUnitRupees` for an unlisted observation.
+  The response lists `created` and `skipped` observations. A conflicting value refuses the whole list.
