@@ -1,0 +1,47 @@
+info:
+  name: Open positions from holdings statement
+  type: http
+  seq: 19
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holdings/openings"
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - ~/Downloads/holdings.xlsx
+      - name: brokerName
+        type: text
+        value: ZERODHA
+      - name: acquiredOnOrBefore
+        type: text
+        value: "2025-03-31"
+      - name: confirm
+        type: text
+        value: "false"
+      - name: allowUnknownCost
+        type: text
+        value: "false"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Opens positions from a broker's holdings statement of today (W-591, D-1434). Statements dated before today are refused.
+
+  **Preview first:** Send `confirm=false` to inspect every opening that would be created (`openings`) and every line
+  skipped (`skipped`: unregistered ISINs, keys that already have entries on or before today, lines whose statement does not
+  say whether they are a share or a fund unit (Upstox), or lines without an average price unless `allowUnknownCost=true`)
+  without writing anything. Send `confirm=true` to record all openings in one
+  transaction and set the broker import start to tomorrow (refused if an import start is already on or before today).
+
+  **Account holder:** send `accountHolderId`, an id from List account holders, as one more part to open for another
+  holder; left out, the login's own is used.
