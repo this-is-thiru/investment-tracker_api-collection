@@ -1,0 +1,40 @@
+info:
+  name: Record an Opening Position at an Unknown Cost
+  type: http
+  seq: 30
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements"
+  body:
+    type: json
+    data: |-
+      {
+        "brokerName": "ZERODHA",
+        "assetType": "EQUITY",
+        "stockCode": "INFY",
+        "stockName": "Infosys Ltd",
+        "isin": "INE009A01021",
+        "direction": "CREDIT",
+        "reasonCode": "OPENING_POSITION",
+        "quantity": 150,
+        "movementDate": "2020-04-01",
+        "costUnknown": true,
+        "acquisitionDate": "2019-03-31",
+        "acquisitionDateBound": "ON_OR_BEFORE",
+        "acquisitionMode": "PURCHASE",
+        "openingSource": "HAND"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Records an opening position whose acquisition cost is not known (`costUnknown: true`, no `unitCost` or `totalCost`).
+  The resulting lot carries `UNKNOWN_COST` and price `0`, is listed in `unknownCostStocks` on the portfolio summary,
+  is left out of XIRR, and any sale from it is excluded from P&L profit sums (listed under `unknownCostSales`) and
+  refused by the tax year until its cost is stated.
