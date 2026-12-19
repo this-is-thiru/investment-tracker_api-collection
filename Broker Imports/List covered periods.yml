@@ -1,0 +1,26 @@
+info:
+  name: List covered periods
+  type: http
+  seq: 20
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/covered-periods?brokerName=ZERODHA"
+  params:
+    - name: brokerName
+      value: ZERODHA
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Returns the caller's covered `islands` and the `gaps` between them for one broker and account holder.
+  Each interval has inclusive `coversFrom` and `coversTo` dates. Adjacent and overlapping uploads join.
+  Add the `accountHolderId` query parameter for another holder. Omit it to use the caller's own holder.
+  On a broker tradebook upload, supply both `coversFrom` and `coversTo` multipart fields in yyyy-MM-dd
+  format to declare its export period. Otherwise the first and last file dates determine the period.
