@@ -19,8 +19,10 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  Returns the caller's covered `islands` and the `gaps` between them for one broker and account holder.
-  Each interval has inclusive `coversFrom` and `coversTo` dates. Adjacent and overlapping uploads join.
+  Returns the caller's covered `islands`, all `gaps`, and `blockingGaps` (stated-to-stated gaps that block sales)
+  for one broker and account holder. Each interval has inclusive `coversFrom` and `coversTo` dates; adjacent and
+  overlapping uploads join. Each entry in `blockingGaps` also lists `heldSales` (`pendingTradeId`, `stockCode`,
+  `saleDate`, `quantity`) in date order for pending `EXCEEDS_HOLDING` sales whose latest blocking gap is that gap.
   Add the `accountHolderId` query parameter for another holder. Omit it to use the caller's own holder.
   On a broker tradebook upload, supply both `coversFrom` and `coversTo` multipart fields in yyyy-MM-dd
   format to declare its export period. Otherwise the first and last file dates determine the period.
