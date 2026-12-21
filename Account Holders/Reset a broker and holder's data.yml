@@ -1,0 +1,42 @@
+info:
+  name: Reset a broker and holder's data
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/account-holders/:holderId/brokers/:broker/reset"
+  params:
+    - name: holderId
+      value: ""
+      type: path
+    - name: broker
+      value: "ZERODHA"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "confirmHolderName": "Self"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Clears all portfolio and trade-charge data for one account holder and broker in a single transaction (W-586g g3,
+  D-1473, D-1474): deletes that pair's lots, trades, trade amendments, sale rows, holding corrections, security
+  movements, pending trades, covered periods, import start, trade charges, applied corporate actions, and any
+  corporate-action watermarks no other holder at that broker still uses. Refolds affected P&L years (gains and charges)
+  from what remains and marks affected tax drafts stale. Answers the deleted row counts by table.
+
+  **Refused (400), nothing deleted:** unknown holder id; `confirmHolderName` does not exactly match the holder's name;
+  any live custody transfer of the holder touches `broker` on either side.
+
+  **Idempotent:** a second identical call deletes 0 rows and leaves P&L unchanged. Charge accounts and AMC charges are
+  kept.
