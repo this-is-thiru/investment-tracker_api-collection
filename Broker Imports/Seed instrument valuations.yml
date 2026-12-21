@@ -1,0 +1,20 @@
+info:
+  name: Seed instrument valuations
+  type: http
+  seq: 26
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instrument-valuations/seed"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  An administrator seeds the shipped 31-Jan-2018 NSE and BSE equity highs into `portfolio.instrument_valuations`.
+  Maps each ISIN through the instrument registry's ISIN days covering 2018-01-31, skips identical rows, leaves any stock
+  code that already has a hand-entered valuation on 2018-01-31 untouched, and counts unregistered ISINs. Safe to rerun.
