@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "scheduleCode": "ZERODHA_EQ_DELIVERY_2026_04",
+        "scheduleCode": "SAMPLE_ZERODHA_EQ_DELIVERY",
         "brokerName": "ZERODHA",
         "assetType": "EQUITY",
         "segment": "DELIVERY",

@@ -5,13 +5,13 @@ info:
 
 http:
   method: PATCH
-  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-schedules/:scheduleCode/close?endDate=2026-03-31"
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-schedules/:scheduleCode/close?endDate=2026-04-30"
   params:
     - name: scheduleCode
-      value: "ZERODHA_EQ_DELIVERY_2025_04"
+      value: "SAMPLE_ZERODHA_EQ_DELIVERY"
       type: path
     - name: endDate
-      value: "2026-03-31"
+      value: "2026-04-30"
       type: query
   auth: inherit
 
@@ -28,6 +28,9 @@ docs: |-
   there is no successor.
 
   The record stays usable: trades dated inside the closed window still resolve against it.
+
+  It names the card "Publish a rate card" stores, never one the application ships: closing a shipped
+  card moves its end date for every user priced on it.
 
   **Endpoint:**
   `PATCH {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-schedules/:scheduleCode/close?endDate=yyyy-MM-dd`
