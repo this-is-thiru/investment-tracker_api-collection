@@ -111,3 +111,5 @@ docs: |-
   An item in `otherSourceItems` may carry `receivedOn` (`yyyy-MM-dd`), the day it was received. Only a dividend's is read, by the relief from deferment interest (s.425(4) / s.234C; W-112a). A dividend without it gets no relief, as if it had arisen by every instalment date, and the computation says so. Anand's items are interest, so they carry none.
 
   `/filing/refundGrantedOn` (`yyyy-MM-dd`, optional) is the day a refund was granted. It ends the interest the Government adds to a refund (s.437 / s.244A; W-112b), shown as `interestOnRefund` and never in the amount payable. Without it, the interest runs to the day of the computation, as if the refund were granted then.
+
+  `/filing/revisedReturn` (optional) is a return revised after it was filed: `{"furnishedOn": "yyyy-MM-dd", "firstReturnRegime": {"value": "NEW_TAX_REGIME"}}`. `/filing/furnishedOn` stays the day of the first return, which decides the late fee, the regime and the losses carried forward. A revision from 1 January after the tax year is charged its own fee (s.428(b) / s.234-I; W-631).
