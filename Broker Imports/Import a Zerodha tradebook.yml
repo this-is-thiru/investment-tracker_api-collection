@@ -35,6 +35,10 @@ docs: |-
   row's depository credit date (from the demat statement) as a repeatable `ipoCreditDate` part, `SYMBOL:yyyy-MM-dd`; a missing
   or unmatched value refuses the file before anything is recorded.
 
+  **Other rows (W-540q8):** an Upstox purchase with no trade number is an allotment, recorded the same way; name it in `ipoCreditDate`
+  by its scrip code. A Zerodha `BUYBACK` row needs its symbol registered and the company's buyback recorded first, then waits for your
+  answer at List pending trades; its exchange is recorded as NSE.
+
   **Answers:** `From <file>: N recorded, N already recorded …`, and `N held for your answer` when a row resembles a trade
   entered by hand (W-440e1): see List held trades. When the file holds IPO rows, credits are counted apart:
   `N IPO credit recorded, M already recorded`.
