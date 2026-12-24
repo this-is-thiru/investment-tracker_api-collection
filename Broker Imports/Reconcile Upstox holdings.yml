@@ -38,7 +38,7 @@ docs: |-
   differs carries `likelyCauses` — `PENDING_ROW`, `V1_OR_FLOWLESS_TRADE`, `ACTION_NOT_APPLIED`, `TRANSFER_NOT_RECORDED` or
   `UNEXPLAINED` (W-540o).
 
-  **Before it:** Register instrument aliases for your ISINs. Pick your own file for `file`.
+  **Before it:** Confirm instruments for your ISINs. Pick your own file for `file`.
 
   **Account holder (W-502a):** send `accountHolderId`, an id from List account holders, as one more part to compare
   another holder's lots; left out, the login's own are compared.

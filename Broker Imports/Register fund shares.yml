@@ -34,8 +34,9 @@ docs: |-
   **Purpose:**
   Registers a fund's holdings shares for one tax year, copied from its factsheet, in basis points (6500 is 65%) (W-437a, D-1073):
   its listed domestic equity, its debt and money-market instruments, and for a fund of funds its share in one exchange-traded
-  fund with that fund's listed equity, and its share in debt funds. A share it does not hold is 0. A fund sale's term and rate
-  turn on these; a capital-gains summary holding a fund sale is refused, naming the fund and year, until they are registered.
+  fund with that fund's listed equity, and its share in debt funds. A share it does not hold is 0. An exchange-traded fund needs them
+  too (W-650h); the fund must be on file. A fund sale's term and rate
+  turn on these; until they are registered the sale is listed as lacking them and the year's tax is refused, naming the fund and year.
   The values here are made up: copy your funds' own.
 
   **Answers:** `created` and `skipped` (already on file with the same shares). All or nothing: other shares already on file

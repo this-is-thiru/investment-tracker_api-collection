@@ -1,0 +1,48 @@
+info:
+  name: Confirm instruments
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instruments/confirmations"
+  body:
+    type: json
+    data: |-
+      {
+        "instruments": [
+          {
+            "stockCode": "DUMMY-NCD",
+            "name": "Dummy Finance 9% 2030",
+            "kind": "BOND",
+            "category": null,
+            "identifiers": [
+              { "kind": "ISIN", "brokerName": null, "value": "INE000A07011", "validFrom": null, "validTo": null },
+              { "kind": "SCRIP_CODE", "brokerName": "UPSTOX", "value": "900000", "validFrom": null, "validTo": null }
+            ],
+            "bondFacts": { "listed": true, "marketLinked": false },
+            "maturesOn": "2030-01-01"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Says what instruments are and what names them (W-650c, W-650f): the one way in for a kind, an identifier, an ISIN's days, a bond's
+  facts and a maturity. A code not on file is added, and needs its ISIN. The values here are made up.
+
+  `kind`: `COMPANY_SHARE`, `EXCHANGE_TRADED_FUND`, `REIT`, `INVIT`, `MUTUAL_FUND`, `BOND` or `GOLD_BOND`; the asset type follows from it.
+  `identifiers`: only the ones to add, or an ISIN on file with its days (`validFrom`, `validTo`, both inclusive, null for open); those on file
+  and not sent stay. Only `SCRIP_CODE` and `BROKER_SYMBOL` name a broker. `bondFacts` and `maturesOn` left out keep what is on file.
+
+  **Answers:** each instrument as List instruments gives it. Refused whole, naming the row: a code listed twice, a new code with no
+  ISIN, a kind whose asset type is not its trades', a bond's facts on another kind, or an identifier that already names another stock.
+
+  **Authorisation:** `SUPER_USER`.

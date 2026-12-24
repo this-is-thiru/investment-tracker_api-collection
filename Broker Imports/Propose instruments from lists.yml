@@ -1,0 +1,32 @@
+info:
+  name: Propose instruments from lists
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instruments/proposals"
+  body:
+    type: multipart-form
+    data:
+      - name: files
+        type: file
+        value:
+          - ~/Downloads/EQUITY_L.csv
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Reads NSE's, BSE's and AMFI's own lists, one or several `files`, and says what they give for each instrument on file or named by a
+  held trade, matched by ISIN alone (W-650c). Nothing is stored.
+
+  **Answers:** `proposals`, each in the shape Confirm instruments takes; `unsettled`, each with why the lists do not settle it;
+  `unchanged`, how many are confirmed already as the lists have them.
+
+  **Authorisation:** `SUPER_USER`.

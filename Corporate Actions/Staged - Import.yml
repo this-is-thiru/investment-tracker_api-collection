@@ -32,4 +32,4 @@ docs: |-
 
   **Filtering:** `heldOnly` defaults to `true`, staging only rows matching a stock code or ISIN any user has ever traded/held; send `heldOnly=false` to stage the whole CSV. Pure `DIVIDEND` / `AGM` / `EGM` / `INTEREST` rows are skipped; ambiguous purposes stage with `proposedType = null` for review; a ratio is extracted only from an explicit `new:old` token, never guessed.
 
-  **Answer:** counts `{staged, skippedDuplicate, skippedNotHeld, skippedNonStructural}`. Re-uploading overlapping CSVs stages nothing twice because `(source_exchange, stock_code, ex_date, raw_purpose)` is unique.
+  **Answer:** counts `{staged, skippedDuplicate, skippedNotHeld, skippedNonStructural}`. Re-uploading overlapping CSVs stages nothing twice because `(source_exchange, exchange_code, ex_date, raw_purpose)` is unique.

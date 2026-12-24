@@ -1,0 +1,22 @@
+info:
+  name: List instruments
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instruments"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:** what each stock, fund or bond is (W-650, D-1631), by stock code, a page at a time (`page`, `size`): its name, asset type, kind,
+  a fund's category, a bond's facts, the day it matures and what names it (ISINs with their days, NSE's symbol, BSE's number, each
+  broker's own names). `confirmedAt` is null while nobody has confirmed its name and kind.
+
+  **Authorisation:** `SUPER_USER`.

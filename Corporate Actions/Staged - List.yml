@@ -19,4 +19,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  **Authorisation:** `SUPER_USER` (W-540q1). Answers a page (W-358c3b) of staged exchange corporate actions, newest ex-date first: `content` holds the rows and `page` the size, number and totals. `status` narrows to `PENDING_REVIEW`, `PROMOTED` or `REJECTED`; omit it for every status.
+  **Authorisation:** `SUPER_USER` (W-540q1). Answers a page (W-358c3b) of staged exchange corporate actions, newest ex-date first: `content` holds the rows and `page` the size, number and totals. `status` narrows to `PENDING_REVIEW`, `PROMOTED` or `REJECTED`; omit it for every status. `exchangeCode` is what the exchange calls the stock (NSE's symbol, BSE's number); `stockCode` is the stock on file that is, null while none is registered to it (W-650e).
