@@ -1,0 +1,28 @@
+info:
+  name: Get Holding Entry
+  type: http
+  seq: 32
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries/:id"
+  params:
+    - name: id
+      value: "00000000-0000-0000-0000-000000000000"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  One entry of the caller's holding history (W-540q11), whichever kind it is: the `id` a holding's `acquisitions` names.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries/{id}`
+
+  **Answer:** the entry, or 404 when it is unknown, voided or another user's.

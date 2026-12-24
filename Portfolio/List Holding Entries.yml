@@ -1,0 +1,34 @@
+info:
+  name: List Holding Entries
+  type: http
+  seq: 31
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries?page=0&size=50"
+  params:
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  How the caller's shares came and went (W-540q11), newest first: trades, security movements (an allotment, employee shares, a
+  gift, an opening) and custody transfers between brokers. `Get transactions` lists the trades alone.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries` — the token names the user.
+
+  **Answer:** a page. Each entry has its `kind` (`TRADE`, `MOVEMENT`, `TRANSFER`), `id`, `date`, stock, broker (a transfer has
+  `fromBroker` and `toBroker`), `direction`, `quantity`, `price`, `charges` and `cashRecord`: `RECORDED` with `cashFlowRupees`
+  (negative when paid), `NONE` when no money moved, `NOT_RECORDED` when what was paid is not known.
