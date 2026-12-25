@@ -29,6 +29,7 @@ docs: |-
 
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-corrections` — the token names the user; a page, newest first.
+  Optional (W-727): `stockCode`, `brokerName` and `accountHolderId`.
 
   **Answer:** each row names the `stockCode`, `brokerName` and `accountHolderId` of the key, the `fromDate`, `quantityBefore`
   and `quantityAfter`, and `realisedGainBefore` / `realisedGainAfter` (a map of financial-year label to realised gain), with

@@ -16,5 +16,7 @@ settings:
 
 docs: |-
   Your recorded property sales as entered, the latest sale first, each with the id that removes it; a page of 50 by default (`page`, `size`).
+  Optional (W-729): `search`, each of whose words must be in the property's name, how it was acquired, its kind, or the day it was bought or
+  sold; and `acquisitionMode`, such as `PURCHASE` or `GIFT`.
 
   **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales` — no body.
