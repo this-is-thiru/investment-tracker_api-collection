@@ -1,0 +1,37 @@
+info:
+  name: Charge totals
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/user-charges/totals?from=2025-04-01&to=2025-06-30&assetType=EQUITY"
+  params:
+    - name: from
+      value: "2025-04-01"
+      type: query
+    - name: to
+      value: "2025-06-30"
+      type: query
+    - name: assetType
+      value: "EQUITY"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  What the charge history adds up to over the same filters, so the history's table can be read a page at a time (W-648).
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/user-charges/totals`
+
+  **Query parameters (all optional):** `from` and `to` (inclusive, both or neither), `assetType`.
+
+  **Answer:** `charges` (rows covered), `withoutFigure` (rows the engine could not price, whose charge is not in the total),
+  `totalCharges`, and `byCode`: `code`, `displayName`, `category`, `amount`, the largest first.
