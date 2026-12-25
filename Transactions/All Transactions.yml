@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/transactions"
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/transactions?search="
   body:
     type: json
     data: "{\r
@@ -39,3 +39,5 @@ settings:
 
 docs: |-
   Answers a page (W-358c3b): `content` holds the rows and `page` the size, number and totals; ask for the next with `?page=1` (and `&size=`, 50 by default, at most 200).
+
+  `search` keeps the trades holding every word typed, each in the stock's code or name, the broker, buy or sell, or the day: `infosys sell`, `2025-08` (W-683).

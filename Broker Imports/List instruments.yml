@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instruments"
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instruments?search=&unconfirmedOnly=false"
   auth: inherit
 
 settings:
@@ -15,8 +15,11 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  **Purpose:** what each stock, fund or bond is (W-650, D-1631), by stock code, a page at a time (`page`, `size`): its name, asset type, kind,
+  **Purpose:** what each stock, fund or bond is (W-650, D-1631), those still to be confirmed first, then by stock code, a page at a time (`page`, `size`): its name, asset type, kind,
   a fund's category, a bond's facts, the day it matures and what names it (ISINs with their days, NSE's symbol, BSE's number, each
   broker's own names). `confirmedAt` is null while nobody has confirmed its name and kind.
+
+  `search` keeps those whose code, name or identifier contains it. `unconfirmedOnly=true` keeps those still to be confirmed; `page.totalElements`
+  is then their count, so `size=1` is enough to read it (W-684).
 
   **Authorisation:** `SUPER_USER`.
