@@ -1,0 +1,33 @@
+info:
+  name: Set off a day
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/transactions/same-day-set-offs"
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "INFY",
+        "brokerName": "ZERODHA",
+        "accountHolderId": "",
+        "exchangeName": "NSE",
+        "transactionDate": "2026-06-10",
+        "reason": "Bought and sold on one day"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Makes what was bought and sold on one day intraday, where both sides are recorded as deliveries (W-641). A trade matched in part
+  is split and the rest stays a delivery. Do not call it for a share that was in the trade-for-trade segment that day: every such
+  trade is delivered. Refused, changing nothing (400): no trade on that day, a buyback open that day, an entry made by a company
+  event, or a holding the rebuild refuses. A second call answers `intradayQuantity` 0 and changes nothing.
