@@ -32,3 +32,7 @@ docs: |-
   `AMEND` (with `quantity`, `price` or `transactionDate`). The key is rebuilt in the same transaction; a correction that makes
   the replay refuse writes nothing (400). Refused by name: an id that is not the caller's, a trade derived from a corporate
   action, and a trade already voided.
+
+  A date after today is refused (W-714). The answer names the trade, gives `fieldsBefore` and `fieldsAfter` (W-716), and in `effect` the
+  shares held and each year's realised gain before and after (W-717). A refusal carries, beside its sentence, `refusal` with a `reason`
+  and, for `SALE_SHORT_OF_SHARES`, the `shortSales` (W-718).
