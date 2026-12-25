@@ -1,0 +1,33 @@
+info:
+  name: Check a tradebook before importing
+  type: http
+  seq: 31
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/tradebook-checks"
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - ~/Downloads/tradebook.csv
+      - name: brokerName
+        type: text
+        value: FYERS
+      - name: exchangeName
+        type: text
+        value: NSE
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Reads a broker's file and records nothing (W-725): `newTrades`, `alreadyRecorded`, `ipoAllotments`, and each of its `trades` with
+  `alreadyRecorded`. A trade an earlier import left waiting counts as already recorded. `stockCode` is null while the stock is not on
+  file. It needs no import start. Importing a new trade can still hold it, for example a sale of more shares than are held.
