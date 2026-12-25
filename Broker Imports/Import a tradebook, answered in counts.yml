@@ -1,0 +1,33 @@
+info:
+  name: Import a tradebook, answered in counts
+  type: http
+  seq: 29
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/tradebook-imports"
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - ~/Downloads/tradebook.csv
+      - name: brokerName
+        type: text
+        value: FYERS
+      - name: exchangeName
+        type: text
+        value: NSE
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The same import as "Import a Fyers tradebook" and the other brokers' (W-722), with the same parts, answered in numbers: `recorded`,
+  `alreadyRecorded`, `held`, the same three for `ipoCredits`, `openingsRecorded`, one line in `refusals` for each stock whose rows were
+  not recorded, starting with its code, and the `summary` the text route answers.

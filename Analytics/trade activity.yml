@@ -28,7 +28,8 @@ docs: |-
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/analytics/trade-activity`
 
-  **Query parameters (optional):** `from` and `to`, inclusive, both or neither.
+  **Query parameters (optional):** `from` and `to`, inclusive, both or neither; `accountHolderId`, one
+  account holder instead of all of them (W-708).
 
   **Answer:** `buys`, `sells`, `boughtRupees`, `soldRupees`, `chargesRupees`, `firstTradeOn`; the same split `byBroker`, `byExchange`,
   `byAssetType` and `byMonth`; `profitByStock`, the largest profit first; and `stocksWithoutProfit`, whose cost is not known.

@@ -1,0 +1,30 @@
+info:
+  name: State the Cost of an Opening Position
+  type: http
+  seq: 34
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements/:id/cost"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "totalCost": 1000
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  States what an opening position's shares cost (W-720), where it was recorded without a cost or with a wrong one: `unitCost` for one
+  share or `totalCost` for all of them, one of the two. The holding and the profit of its sales are worked out again. Refused for any
+  other movement and for a voided one. Sending the same cost again changes nothing.

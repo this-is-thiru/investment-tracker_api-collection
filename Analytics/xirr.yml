@@ -16,3 +16,6 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  Add the `accountHolderId` query parameter for one account holder; left out, the figures cover every holder (W-708).
