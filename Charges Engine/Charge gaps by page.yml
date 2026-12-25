@@ -1,0 +1,25 @@
+info:
+  name: Charge gaps by page
+  type: http
+  seq: 25
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/user-charges?gapsOnly=true&size=25"
+  params:
+    - name: gapsOnly
+      value: "true"
+      type: query
+    - name: size
+      value: "25"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The charge history kept to the rows whose charges could not be fully assessed, a page at a time (W-664). Takes the history's `from`, `to`, `assetType` and `search` too.

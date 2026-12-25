@@ -1,0 +1,25 @@
+info:
+  name: Reconciliation rows
+  type: http
+  seq: 27
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/user-charges/reconciliation/rows?only=DIFFERENT&size=25"
+  params:
+    - name: only
+      value: "DIFFERENT"
+      type: query
+    - name: size
+      value: "25"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The rows of the reconciliation, newest first, a page at a time (W-665). `only` is `DIFFERENT`, both figures known and not equal, or `UNRESOLVED`; leave it out for every row.

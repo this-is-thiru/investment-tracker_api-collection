@@ -1,0 +1,18 @@
+info:
+  name: Reconciliation totals
+  type: http
+  seq: 26
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/user-charges/reconciliation/totals"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The totals and counts of the whole reconciliation, without its rows (W-665).
