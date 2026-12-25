@@ -1,0 +1,38 @@
+info:
+  name: Preview a Security Movement
+  type: http
+  seq: 37
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements/preview"
+  body:
+    type: json
+    data: |-
+      {
+        "brokerName": "ZERODHA",
+        "assetType": "EQUITY",
+        "stockCode": "MEESHO",
+        "stockName": "Meesho",
+        "isin": "INE0VDM01015",
+        "direction": "CREDIT",
+        "reasonCode": "IPO_CREDIT",
+        "quantity": 135.0,
+        "movementDate": "2025-12-10",
+        "unitCost": 167.55,
+        "notes": "IPO allotment credited"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  What the change would do (W-731). It is run and undone, so nothing is kept; one that would be refused is refused here in the same words.
+
+  **Answer:** `holdings`, the shares held before and after by stock, broker and account holder, and `years`, each financial year's realised
+  gain before and after. Only what differs is listed.

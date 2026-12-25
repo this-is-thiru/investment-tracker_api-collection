@@ -1,0 +1,30 @@
+info:
+  name: Undo a Custody Transfer With a Reason
+  type: http
+  seq: 41
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/custody-transfers/:id/void"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "reason": "entered twice"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Undoes a custody transfer as `Undo a Custody Transfer` does, keeping why (W-730): `reason` is answered as `voidReason`, with the time as
+  `voidedAt`. The body may be left out.

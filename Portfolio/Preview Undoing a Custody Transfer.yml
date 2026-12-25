@@ -1,0 +1,26 @@
+info:
+  name: Preview Undoing a Custody Transfer
+  type: http
+  seq: 40
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/custody-transfers/:id/void/preview"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  What the change would do (W-731). It is run and undone, so nothing is kept; one that would be refused is refused here in the same words.
+
+  **Answer:** `holdings`, the shares held before and after by stock, broker and account holder, and `years`, each financial year's realised
+  gain before and after. Only what differs is listed.

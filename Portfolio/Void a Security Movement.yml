@@ -10,6 +10,12 @@ http:
     - name: id
       value: ""
       type: path
+  body:
+    type: json
+    data: |-
+      {
+        "reason": "entered twice"
+      }
   auth: inherit
 
 settings:
@@ -30,3 +36,6 @@ docs: |-
   answers as not found.
 
   **Answer:** `200 OK` with the movement as recorded, its `voided` now `true`.
+
+  The body may be left out. A `reason` is kept as `voidReason`, with the time as `voidedAt` (W-730). A refusal carries `refusal` with a
+  `reason` and the `shortSales` (W-732).
