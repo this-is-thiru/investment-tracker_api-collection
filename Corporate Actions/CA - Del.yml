@@ -29,3 +29,7 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+docs: |-
+  **Authorisation:** `SUPER_USER`.
+
+  **Refused with a 400 (W-656):** an action that has been performed or is on a recorded trade, one that put an ISIN on file, and an id no action has.

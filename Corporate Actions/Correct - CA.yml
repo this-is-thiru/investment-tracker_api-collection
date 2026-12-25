@@ -1,0 +1,40 @@
+info:
+  name: Correct | CA
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions/:id"
+  params:
+    - name: id
+      value: 6885ce86a14230c33e85bc82
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "RELIANCE",
+        "stockName": "Reliance Industries Ltd",
+        "type": "BONUS",
+        "assetType": "EQUITY",
+        "description": "One new share for each share held",
+        "priority": 0,
+        "ratio": "1:1",
+        "exDate": "2024-10-28",
+        "recordDate": "2024-10-28",
+        "allotmentDate": "2024-10-30"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+docs: |-
+  **Authorisation:** `SUPER_USER`. Corporate actions are shared by every user, so only an administrator corrects them.
+
+  **Correct (W-655):** the body is the whole action, as `Add | CA` takes it, and replaces what is recorded under the same checks. Omit `legs` to have them derived again from the corrected ratio.
+
+  **Never changes:** the stock and the type (delete it and record the other one), and an ISIN the action already put on file, with its stock and day. Once the action has been performed or is on a recorded trade, only `stockName`, `description` and `announcementDate` can change; anything else is a 400 naming what differs.
