@@ -1,0 +1,34 @@
+info:
+  name: Filter with any of
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/transactions/search"
+  body:
+    type: json
+    data: |-
+      {
+        "queryFilters": [
+          { "filterKey": "broker_name", "operation": "EQUALS", "value": "UPSTOX" },
+          {
+            "anyOf": [
+              { "filterKey": "stock_code", "operation": "CONTAINS_TEXT", "value": "bank" },
+              { "filterKey": "exchange_name", "operation": "EQUALS", "value": "BSE" }
+            ]
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Upstox trades whose stock contains "bank", whatever its case, or whose exchange is BSE (W-663).
+
+  Filters are joined by AND. A filter holding `anyOf` is a group of which at least one must hold; it names no `filterKey` of its own and cannot hold another group. `logicalOperation: OR` is refused with a 400 that names `anyOf`.
