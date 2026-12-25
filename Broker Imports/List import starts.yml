@@ -1,0 +1,18 @@
+info:
+  name: List import starts
+  type: http
+  seq: 27
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/broker-import-starts"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The import starts you have set (W-704): one for each broker and account holder, by broker. "Set the import start" sets one.

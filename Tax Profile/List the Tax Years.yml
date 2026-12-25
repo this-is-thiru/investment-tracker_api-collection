@@ -1,0 +1,18 @@
+info:
+  name: List the Tax Years
+  type: http
+  seq: 62
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/tax-years"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The tax years a draft can be made for (W-706), each with its regimes, the standard one marked, and the kinds of return its forms serve. The kinds that answer a notice (S142_1_I, S148, S268_1_A, S280) are listed too.
