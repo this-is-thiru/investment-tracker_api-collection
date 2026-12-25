@@ -1,0 +1,46 @@
+info:
+  name: Download Holding Entries
+  type: http
+  seq: 35
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries/download"
+  params:
+    - name: stockCode
+      value: "INFY"
+      type: query
+      disabled: true
+    - name: brokerName
+      value: "ZERODHA"
+      type: query
+      disabled: true
+    - name: accountHolderId
+      value: "00000000-0000-0000-0000-000000000000"
+      type: query
+      disabled: true
+    - name: kind
+      value: "TRADE"
+      type: query
+      disabled: true
+    - name: from
+      value: "2025-04-01"
+      type: query
+      disabled: true
+    - name: to
+      value: "2026-03-31"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The caller's holding entries as an Excel workbook (W-713), oldest first, every column, all pages at once.
+
+  **Parameters:** those of `List Holding Entries`, so the workbook holds what the screen shows.

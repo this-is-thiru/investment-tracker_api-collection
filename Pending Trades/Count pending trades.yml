@@ -1,0 +1,21 @@
+info:
+  name: Count pending trades
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/pending-trades/counts"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  How many of the caller's trades wait for an answer, by reason (W-712).
+
+  **Answer:** a list of `reasonCode` and `count`, the reasons with a waiting trade alone; an empty list when nothing waits.

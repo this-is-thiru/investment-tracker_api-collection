@@ -6,6 +6,27 @@ info:
 http:
   method: GET
   url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/corporate-actions"
+  params:
+    - name: ids
+      value: "00000000-0000-0000-0000-000000000000"
+      type: query
+      disabled: true
+    - name: search
+      value: "infosys"
+      type: query
+      disabled: true
+    - name: type
+      value: "STOCK_SPLIT"
+      type: query
+      disabled: true
+    - name: from
+      value: "2025-04-01"
+      type: query
+      disabled: true
+    - name: to
+      value: "2026-03-31"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:
@@ -16,3 +37,5 @@ settings:
 
 docs: |-
   Answers a page (W-358c3b): `content` holds the rows and `page` the size, number and totals; ask for the next with `?page=1` (and `&size=`, 50 by default, at most 200).
+
+  Optional parameters narrow it (W-711): `search`, every word in the code or name of the stock or of the stock it became; `type`; and `from` with `to`, both ends of the record dates kept. Latest record date first.

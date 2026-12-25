@@ -1,0 +1,34 @@
+info:
+  name: CA | Held
+  type: http
+  seq: 17
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/corporate-actions/held?applied=false&page=0&size=50"
+  params:
+    - name: applied
+      value: "false"
+      type: query
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The splits, bonuses and demergers on shares the caller held, broker by broker, and whether each was applied (W-710).
+
+  **Parameters:** `applied`: `true` for those applied already, `false` for those still to apply, both when left out.
+
+  **Answer:** a page, latest record date first. Each row has the `action`, the `brokerName` and `appliedAt`, absent while the action
+  is not applied there. A dividend, a buyback or a rename is not listed, since the app keeps no record of applying one.

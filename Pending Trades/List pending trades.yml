@@ -11,6 +11,10 @@ http:
       value: PENDING
       type: query
       disabled: true
+    - name: reasonCode
+      value: EXCEEDS_HOLDING
+      type: query
+      disabled: true
   auth: inherit
 
 settings:
@@ -24,3 +28,4 @@ docs: |-
   Unified paged list of all trades waiting in `portfolio.pending_trades` (both rows held for your answer and rows awaiting
   a corporate action; W-540b2, C1). Defaults to `status=PENDING` (also accepts `RECORDED`, `NOT_A_TRADE`, `SAME_TRADE`).
   `EXCEEDS_HOLDING` identifies a broker sale held whole because the available lots on its date could not cover it.
+  `reasonCode`, one or several separated by commas, keeps the trades waiting for those reasons alone (W-712).
