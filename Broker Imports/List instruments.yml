@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instruments?search=&unconfirmedOnly=false"
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/instruments?search=&stockCodes=&unconfirmedOnly=false"
   auth: inherit
 
 settings:
@@ -20,6 +20,7 @@ docs: |-
   broker's own names). `confirmedAt` is null while nobody has confirmed its name and kind.
 
   `search` keeps those whose code, name or identifier contains it. `unconfirmedOnly=true` keeps those still to be confirmed; `page.totalElements`
-  is then their count, so `size=1` is enough to read it (W-684).
+  is then their count, so `size=1` is enough to read it (W-684). `stockCodes`, repeated or separated by commas, keeps those
+  whose code is exactly one of them (W-696).
 
   **Authorisation:** `SUPER_USER`.
