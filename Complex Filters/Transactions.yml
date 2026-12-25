@@ -78,6 +78,7 @@ docs: |
   **Supported Filter Keys and Operations:**
   - `transaction_date`: Use with operations like `GREATER_THAN_OR_EQUAL_TO`, `LESSER_THAN` for date range filtering.
   - `stock_code`: Use with `CONTAINS` for partial matches.
+  - `stock_name`: Use with `CONTAINS_TEXT` to find a stock by part of its name (W-669).
   - Additional keys/operations may be supported depending on backend implementation.
 
   **Example Request Body:**

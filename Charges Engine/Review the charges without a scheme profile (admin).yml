@@ -1,0 +1,26 @@
+info:
+  name: Review the charges without a scheme profile (admin)
+  type: http
+  seq: 28
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/user-charges/profile-gaps/review"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Takes the gap mark off stored charges whose fund had no terms on file and that are no gaps any more (W-666): a fund's
+  purchase, and a sale whose fund has terms now. Run the seed first. Meant to run once on each database.
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/user-charges/profile-gaps/review` — `SUPER_USER` only; no body.
+
+  **Answer:** `settled`, how many are gaps no more, and `left`, the others with the `reason`: `TRADE_NOT_RECORDED`,
+  `STILL_A_GAP` or `AMOUNT_WOULD_CHANGE`. No amount changes. A second run settles 0.

@@ -1,0 +1,35 @@
+info:
+  name: Get Several Holding Entries
+  type: http
+  seq: 33
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries?ids=00000000-0000-0000-0000-000000000000,00000000-0000-0000-0000-000000000001&page=0&size=50"
+  params:
+    - name: ids
+      value: "00000000-0000-0000-0000-000000000000,00000000-0000-0000-0000-000000000001"
+      type: query
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Several holding entries in one call (W-668), by the ids a holding's `acquisitions` name, separated by commas.
+
+  **Endpoint:**
+  `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries?ids=` — the token names the user.
+
+  **Answer:** a page as `List Holding Entries` gives, newest first. An id that is unknown, voided or another user's is left
+  out. More than 200 ids answers 400.
