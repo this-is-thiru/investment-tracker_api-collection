@@ -28,3 +28,4 @@ docs: |-
 
   **Answer:** the transfers as recorded, each with its `id`, brokers, stock, quantity, `transferDate`, `dpCharge`, `notes`,
   `voided` and `lots` links.
+  Each result has an empty `released` list.

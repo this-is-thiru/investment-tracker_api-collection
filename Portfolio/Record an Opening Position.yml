@@ -39,3 +39,4 @@ docs: |-
   Supply either a total or a unit cost. Only a `CORPORATE_ACTION` opening may have zero cost.
   A trade or movement already recorded for the holding on or before the movement date prevents the opening.
   The 201 response includes any warnings about a performed split, bonus or demerger that may already be reflected in the quantity.
+  After commit, waiting sales for the receiving holding are retried. `released` lists the newly recorded trades, or `[]` if none went through.

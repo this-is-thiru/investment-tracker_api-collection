@@ -46,3 +46,4 @@ docs: |-
   holder, or is left out for the login's own.
 
   **Answer:** `201 Created` with the recorded movement, including `previousOwnerAcquisitionDate` and `counterpartyHolderId`.
+  After commit, waiting sales for the receiving holding are retried. `released` lists the newly recorded trades, or `[]` if none went through.

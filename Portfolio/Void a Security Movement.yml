@@ -39,3 +39,4 @@ docs: |-
 
   The body may be left out. A `reason` is kept as `voidReason`, with the time as `voidedAt` (W-730). A refusal carries `refusal` with a
   `reason` and the `shortSales` (W-732).
+  Each returned movement has an empty `released` list.
