@@ -1,0 +1,31 @@
+info:
+  name: Search Stocks by Name
+  type: http
+  seq: 60
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/instruments?search=infosys&page=0&size=50"
+  params:
+    - name: search
+      value: "infosys"
+      type: query
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Finds a stock, fund or bond by part of its name, code or ISIN, to record shares of it (W-736).
+
+  **Answer:** a page by stock code: `stockCode`, `name`, `assetType`, `kind`, and every ISIN it has had with its days.

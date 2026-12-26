@@ -1,0 +1,28 @@
+info:
+  name: CA | Perform One
+  type: http
+  seq: 18
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/corporate-actions/:id/perform?brokerName=ZERODHA"
+  params:
+    - name: id
+      value: ""
+      type: path
+    - name: brokerName
+      value: "ZERODHA"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Applies one split, bonus, demerger or conversion at one broker, where `/perform` applies a whole quarter's (W-735).
+
+  **Answer:** the action's entry as `/perform` gives it: its `outcome`, a `reason` when `SKIPPED`, and the `holdings` it rebuilt.

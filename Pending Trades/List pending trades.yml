@@ -29,3 +29,4 @@ docs: |-
   a corporate action; W-540b2, C1). Defaults to `status=PENDING` (also accepts `RECORDED`, `NOT_A_TRADE`, `SAME_TRADE`).
   `EXCEEDS_HOLDING` identifies a broker sale held whole because the available lots on its date could not cover it.
   `reasonCode`, one or several separated by commas, keeps the trades waiting for those reasons alone (W-712).
+  A sale short of shares gives `heldQuantity`, and `missingFrom` and `missingTo` where dates no file covers explain it (W-737).
