@@ -29,4 +29,6 @@ docs: |-
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/user-charges/transaction/:transactionId`
 
+  `enteredCharges` is what the user typed as the trade's charge, empty where nothing was typed (W-770).
+
   Answers 400 with a readable message when no charge was recorded for that transaction.

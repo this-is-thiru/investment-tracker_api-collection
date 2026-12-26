@@ -1,0 +1,39 @@
+info:
+  name: Change a demat account
+  type: http
+  seq: 28
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/charge-accounts/:accountId"
+  params:
+    - name: accountId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "accountHolderId": "",
+        "planCode": null,
+        "openedOn": "2024-01-01",
+        "amcFrequency": "QUARTERLY",
+        "status": "ACTIVE"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Changes a registered demat account's holder, plan, opening day, fee frequency and status (W-772). What it was already billed stays.
+
+  **Endpoint:**
+  `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/charge-accounts/:accountId`
+
+  `accountId` is the `id` List my demat accounts gives. The body is the account as it becomes, whole: a `planCode` or `openedOn` left
+  out is cleared. The broker and number cannot be changed: set a wrongly entered account `INACTIVE` and register the right one.
