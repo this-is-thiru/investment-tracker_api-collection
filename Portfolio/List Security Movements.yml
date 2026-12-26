@@ -32,3 +32,4 @@ docs: |-
 
   **Answer:** the movements as recorded, each with its `id`, `stockCode`, `stockName`, `isin`, `direction`, `reasonCode`,
   `depositoryCode`, `quantity`, `movementDate`, `unitCost`, `totalCost`, `charges`, `notes` and `voided`.
+  Each result has an empty `released` list.

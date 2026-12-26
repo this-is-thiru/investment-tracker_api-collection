@@ -28,3 +28,4 @@ docs: |-
   States what an opening position's shares cost (W-720), where it was recorded without a cost or with a wrong one: `unitCost` for one
   share or `totalCost` for all of them, one of the two. The holding and the profit of its sales are worked out again. Refused for any
   other movement and for a voided one. Sending the same cost again changes nothing.
+  Each returned movement has an empty `released` list.

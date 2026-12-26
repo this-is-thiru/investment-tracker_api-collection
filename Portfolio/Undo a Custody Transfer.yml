@@ -30,3 +30,4 @@ docs: |-
   `DELETE {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/custody-transfers/:id` — the token names the user.
 
   **Answer:** `200 OK` with the transfer marked `voided: true` and its `lots` links.
+  Each returned transfer has an empty `released` list.

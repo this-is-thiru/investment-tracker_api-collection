@@ -44,3 +44,4 @@ docs: |-
   **Answer:** `201 Created` with the transfer and its `lots` links, each carrying `sourceLotId`, `destinationLotId`,
   `movedQuantity`, `originalAcquisitionDate`, `unitCost`, `allocatedBrokerCharges`, `allocatedMiscCharges` and
   `acquisitionMode`.
+  After commit, waiting sales at the destination broker are retried. `released` lists the newly recorded trades, or `[]` if none went through.
