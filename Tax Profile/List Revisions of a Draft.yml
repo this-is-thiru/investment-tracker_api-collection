@@ -19,7 +19,7 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  The draft's saved revisions.
+  The draft's saved revisions, the latest first, each with savedAt in UTC (W-744).
 
   **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/revisions`
 

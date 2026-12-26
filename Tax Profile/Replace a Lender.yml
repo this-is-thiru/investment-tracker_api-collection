@@ -34,4 +34,4 @@ docs: |-
 
   **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/lenders/:id`
 
-  `name` and `kind` (`BANK`, `HOUSING_FINANCE_COMPANY`, `EMPLOYER`, `OTHER`) are required; `pan` is checked if given. 400 where the profile holds no such record.
+  `name` and `kind` (`BANK`, `HOUSING_FINANCE_COMPANY`, `EMPLOYER`, `OTHER`) are required; `pan` is checked if given, and left out or blank the PAN on file stays; `removePan: true` removes it (W-740). 400 where the profile holds no such record.

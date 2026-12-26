@@ -1,0 +1,23 @@
+info:
+  name: Delete a Document
+  type: http
+  seq: 64
+
+http:
+  method: DELETE
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/documents/:documentId"
+  params:
+    - name: documentId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Deletes an uploaded document for good: its file, every reading of it and any confirmation (W-742). What was entered in a draft
+  stays. 400 where the document is not this account's; 503 while documents are switched off.

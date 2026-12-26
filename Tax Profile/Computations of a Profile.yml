@@ -20,7 +20,7 @@ settings:
 
 docs: |-
   Every stored computation of the profile, across its drafts and years, newest first (W-123b): receipt, taxYear,
-  draftLabel, revision, regime and computedAt (UTC; absent for one stored before W-123b, listed last). Take each one's
+  draftLabel, revision, regime, bill and finalAmount (what is left to pay, below nil a refund; W-744) and computedAt (UTC; absent for one stored before W-123b, listed last). Take each one's
   PDF report by its receipt — the copy to keep before asking for the profile to be erased. Each row's read is recorded
   in the access log. 400 where the profile is not this account's or is held for erasure.
 

@@ -41,5 +41,7 @@ docs: |-
     like missing charges
   - `assetType` — `EQUITY`, `MUTUAL_FUND`, and so on
   - `search` — kept where the stock, trade id, broker or rate card contains it, whatever its case (W-660)
+  - `gapsOnly=true` — the rows whose charges could not be fully assessed (W-664)
+  - `accountHolderId` — one family member's rows (W-743)
 
   Answers a page (W-358c3b): `content` holds the rows and `page` the size, number and totals; ask for the next with `?page=1` (and `&size=`, 50 by default, at most 200).
