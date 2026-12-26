@@ -31,8 +31,8 @@ docs: |-
   **Purpose:**
   Clears all portfolio and trade-charge data for one account holder and broker in a single transaction (W-586g g3,
   D-1473, D-1474): deletes that pair's lots, trades, trade amendments, sale rows, holding corrections, security
-  movements, pending trades, covered periods, import start, trade charges, applied corporate actions, and any
-  corporate-action watermarks no other holder at that broker still uses. Refolds affected P&L years (gains and charges)
+  movements, pending trades, covered periods, import start, trade charges and applied corporate actions.
+  Refolds affected P&L years (gains and charges)
   from what remains and marks affected tax drafts stale. Answers the deleted row counts by table.
 
   **Refused (400), nothing deleted:** unknown holder id; `confirmHolderName` does not exactly match the holder's name;
