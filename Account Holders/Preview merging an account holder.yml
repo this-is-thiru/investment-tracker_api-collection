@@ -27,5 +27,5 @@ settings:
 docs: |-
   What a merge would do (W-746). It is run and undone, so nothing is kept; one that would be refused is refused here in the same words.
 
-  `moved` counts the rows that would name `intoId`, by table. `leftBehind` counts the merged holder's profit and loss years, held trades
-  and holding corrections, which a merge does not move.
+  `moved` counts the rows that would name `intoId`, by table. A year of profit and loss both holders have
+  becomes one (W-750).
