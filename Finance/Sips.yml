@@ -1,0 +1,29 @@
+info:
+  name: Sips
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/public/finances/sips"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "calculationType": "FUTURE_VALUE",
+        "initialAmount": 5000,
+        "annualReturnPercent": 12,
+        "months": 120,
+        "stepUpPercent": 10,
+        "stepUpFrequency": "YEARLY"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

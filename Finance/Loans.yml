@@ -1,0 +1,41 @@
+info:
+  name: Loans
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/public/finances/loans"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "calculationType": "EMI",
+        "principalAmount": 1000000,
+        "rateOfInterest": 9,
+        "months": 120,
+        "changes": {
+          "extra": {
+            "frequency": "MONTHLY",
+            "amount": 1000
+          },
+          "otherMonths": [
+            96,
+            144
+          ],
+          "otherRates": [
+            8.5,
+            9.5
+          ]
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
