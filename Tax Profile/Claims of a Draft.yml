@@ -32,3 +32,6 @@ docs: |-
   or the return's due date falls on; a step by the employer's cut-off has none. No Form 16 is compared yet; a donation
   is priced with the donations entry, and the reported-donation entry is listed as not claimed, without a worth
   (W-117e, D-716); notIncluded says so. Stored nowhere. 400 where the draft is not this account's or states no due date.
+  regimes lists the regimes a claim may be made in (W-766); one that forbids it is left out. inPart is true where the
+  regime allows only some of it: from TY 2026-27 the default regime allows a home loan's interest from before the house
+  was finished, and not the rest.

@@ -31,3 +31,5 @@ docs: |-
   claims as counted after the proofs cut-off), plus the return's interest and fees, which an employer never deducts.
   Ranked by the difference, largest first, ties by rule id; a rule equal on both sides is not listed. Amounts are the
   lines' own, not the tax they move.
+  bill, interest and fees are the parts liability is the sum of (W-764), so a page can show the tax and the interest
+  apart. Each rule under drivers carries plainName, what a page calls it in place of its id (W-765).
