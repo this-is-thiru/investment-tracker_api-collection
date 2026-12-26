@@ -91,6 +91,7 @@ docs: |-
     (within a unit's rounding, since fund units are fractional), no lot may be acquired after the
     trade, and each needs an `acquisitionDate`. Every one of those is rejected rather than priced,
     because each way of getting it wrong makes the charge *smaller* rather than making the call fail
+  - `stockCode` — optional for `EQUITY` alone (W-771); a fund's exit load is found by it, so a `BUY` or `SELL` of anything else needs it
   - `lotSize` (defaults to 1), `segment`, `exchange`, `planCode`, `orderId`, `corporateActionType`,
     `attributes`
 

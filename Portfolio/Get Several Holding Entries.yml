@@ -16,6 +16,10 @@ http:
     - name: size
       value: "50"
       type: query
+    - name: instrumentKind
+      value: "COMPANY_SHARE"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:
@@ -33,3 +37,5 @@ docs: |-
 
   **Answer:** a page as `List Holding Entries` gives, newest first. An id that is unknown, voided or another user's is left
   out. More than 200 ids answers 400.
+
+  Optional instrumentKind selects the current register kind, for example COMPANY_SHARE, EXCHANGE_TRADED_FUND, REIT or INVIT. All supplied filters must match.

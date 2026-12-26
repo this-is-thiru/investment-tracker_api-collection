@@ -19,3 +19,5 @@ settings:
 
 docs: |-
   Add the `accountHolderId` query parameter for one account holder; left out, the figures cover every holder (W-708).
+  coverage counts distinct includedStocks and excludedStocks. Exclusions appear once under incompleteHistory,
+  cashNotRecorded, missingPrice or noCashFlow. Check converged separately.

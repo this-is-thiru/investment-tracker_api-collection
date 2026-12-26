@@ -1,0 +1,44 @@
+info:
+  name: Compare brokers for a trade
+  type: http
+  seq: 29
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/simulate/brokers"
+  body:
+    type: json
+    data: |-
+      {
+        "brokerNames": ["ZERODHA", "UPSTOX", "FYERS"],
+        "trade": {
+          "assetType": "EQUITY",
+          "segment": "DELIVERY",
+          "exchange": "NSE",
+          "event": "BUY",
+          "price": 1000,
+          "quantity": 100,
+          "transactionDate": "2025-06-02"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  Prices one trade at several brokers and records nothing (W-771).
+
+  **Endpoint:**
+  `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/simulate/brokers`
+
+  `trade` is the body of Simulate a trade, without its `brokerName`.
+
+  **Answer:** one row for each broker, in the order asked: `charges` (the breakdown), and on a `BUY` also `sellingCharges`, what selling it
+  all at the same price that day would be charged, and `breakEvenPrice`, the price of one unit that covers both. The estimate reprices
+  the sale at the proposed price and rounds up to four decimals. An unresolved leg, an independent amount basis or
+  failure to find a covering price within the bounded search leaves breakEvenPrice empty.

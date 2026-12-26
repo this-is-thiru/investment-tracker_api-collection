@@ -30,3 +30,4 @@ docs: |-
   **Endpoint:**
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/stocks/search` — the token names the user. `dateRange`'s
   `startDate` and `endDate` are `yyyy-MM-dd` and both are required (400 naming them otherwise).
+  instrumentKind gives the current registered kind when known. An EQUITY without a kind is unclassified.

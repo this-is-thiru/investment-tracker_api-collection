@@ -6,6 +6,11 @@ info:
 http:
   method: get
   url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/analytics/asset-allocation"
+  params:
+    - name: splitByKind
+      value: "true"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:
@@ -16,3 +21,5 @@ settings:
 
 docs: |-
   Add the `accountHolderId` query parameter for one account holder; left out, the figures cover every holder (W-708).
+
+  Set splitByKind=true to split each asset type by current instrumentKind. Unclassified equities form a separate group. Percentages use known cost.

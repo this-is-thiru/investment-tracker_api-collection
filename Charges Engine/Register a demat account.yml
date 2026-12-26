@@ -11,7 +11,7 @@ http:
     data: |-
       {
         "brokerName": "ZERODHA",
-        "dematAccountId": "DEMAT-1",
+        "dematAccountId": "1208160000000001",
         "planCode": null,
         "openedOn": "2024-01-01",
         "amcFrequency": "ANNUALLY",
@@ -36,6 +36,9 @@ docs: |-
 
   **Endpoint:**
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/charge-accounts`
+
+  `dematAccountId` is the number on the statement: 16 digits (CDSL), or `IN` and 14 digits (NSDL). An account already registered
+  is refused 400; use Change a demat account (W-772).
 
   The token owns the email: a body naming `email` is refused 400, and so is one naming
   `lastBilledThrough` or `billingEvents`, which only the AMC run writes (W-206). `GET` on the same

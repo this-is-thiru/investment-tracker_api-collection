@@ -31,6 +31,10 @@ http:
       value: "2026-03-31"
       type: query
       disabled: true
+    - name: instrumentKind
+      value: "COMPANY_SHARE"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:
@@ -48,3 +52,5 @@ docs: |-
   **Answer:** `entries`, `firstDate`, `lastDate`, `brokers`, and `boughtRupees`, `soldRupees` and `chargesRupees` in all and for each of the
   `quarters`. Bought and sold are price times quantity before charges, of trades alone: bonus shares, allotments, gifts, openings and moves
   are counted as entries and add no money. A quarter with no trade is left out.
+
+  Optional instrumentKind selects the current register kind, for example COMPANY_SHARE, EXCHANGE_TRADED_FUND, REIT or INVIT. All supplied filters must match.
