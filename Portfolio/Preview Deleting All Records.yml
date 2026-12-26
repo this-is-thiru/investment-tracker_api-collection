@@ -1,0 +1,18 @@
+info:
+  name: Preview Deleting All Records
+  type: http
+  seq: 61
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/deletion-preview"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  How many rows `DELETE /api/v1/me/portfolio` would delete, by table (W-745). Nothing is changed.

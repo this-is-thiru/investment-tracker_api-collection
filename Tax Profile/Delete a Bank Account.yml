@@ -1,0 +1,25 @@
+info:
+  name: Delete a Bank Account
+  type: http
+  seq: 72
+
+http:
+  method: DELETE
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/bank-accounts/:id"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Deletes a saved bank account for good (W-748). No draft names a bank account, so it is always deleted.

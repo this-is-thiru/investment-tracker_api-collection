@@ -1,0 +1,26 @@
+info:
+  name: Delete a Family Member
+  type: http
+  seq: 68
+
+http:
+  method: DELETE
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/family-members/:id"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Deletes a saved family member for good (W-748). A member a draft names is kept (400, naming the draft), and so is every member while a draft or one of its versions, stored before W-503,
+  names members by their place in the list.
