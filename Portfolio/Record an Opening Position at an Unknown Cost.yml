@@ -38,3 +38,4 @@ docs: |-
   The resulting lot carries `UNKNOWN_COST` and price `0`, is listed in `unknownCostStocks` on the portfolio summary,
   is left out of XIRR, and any sale from it is excluded from P&L profit sums (listed under `unknownCostSales`) and
   refused by the tax year until its cost is stated.
+  After commit, waiting sales for the receiving holding are retried. `released` lists the newly recorded trades, or `[]` if none went through.

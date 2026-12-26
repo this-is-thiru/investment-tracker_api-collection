@@ -28,3 +28,4 @@ docs: |-
   **Purpose:**
   Undoes a custody transfer as `Undo a Custody Transfer` does, keeping why (W-730): `reason` is answered as `voidReason`, with the time as
   `voidedAt`. The body may be left out.
+  Each returned transfer has an empty `released` list.

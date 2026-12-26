@@ -46,3 +46,4 @@ docs: |-
 
   **Answer:** `201 Created` with the movement as recorded: its `id`, `stockCode`, `direction`, `reasonCode`,
   `depositoryCode`, `quantity`, `movementDate`, `allotmentOrTransferDate`, `unitCost`, `totalCost`, `charges`, `notes` and `voided`.
+  After commit, waiting sales for the receiving holding are retried. `released` lists the newly recorded trades, or `[]` if none went through.
