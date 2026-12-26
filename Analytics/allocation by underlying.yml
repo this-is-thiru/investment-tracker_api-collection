@@ -1,0 +1,21 @@
+info:
+  name: allocation by underlying
+  type: http
+  seq: 7
+
+http:
+  method: get
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/analytics/allocation-by-underlying"
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  What the money is in, at cost, the largest first (W-785): a gold exchange-traded fund and a gold bond both count as `GOLD`.
+
+  Each row: `underlying` (null for funds nobody has said the holding of yet), `investedRupees`, `percentage` of the known cost, and
+  `unknownCostStocks`, whose cost is not known and adds nothing. Add the `accountHolderId` query parameter for one account holder.

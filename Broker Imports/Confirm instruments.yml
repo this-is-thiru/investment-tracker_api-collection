@@ -16,6 +16,7 @@ http:
             "name": "Dummy Finance 9% 2030",
             "kind": "BOND",
             "category": null,
+            "underlying": null,
             "identifiers": [
               { "kind": "ISIN", "brokerName": null, "value": "INE000A07011", "validFrom": null, "validTo": null },
               { "kind": "SCRIP_CODE", "brokerName": "UPSTOX", "value": "900000", "validFrom": null, "validTo": null }
@@ -39,10 +40,13 @@ docs: |-
   facts and a maturity. A code not on file is added, and needs its ISIN. The values here are made up.
 
   `kind`: `COMPANY_SHARE`, `EXCHANGE_TRADED_FUND`, `REIT`, `INVIT`, `MUTUAL_FUND`, `BOND` or `GOLD_BOND`; the asset type follows from it.
+  `underlying`: what an `EXCHANGE_TRADED_FUND` or a `MUTUAL_FUND` holds, which it must say (W-784): `SHARES`, `GOLD`, `SILVER`, `DEBT`, `PROPERTY`,
+  `INFRASTRUCTURE` or `MIXED`. Null for every other kind, whose kind already says it.
   `identifiers`: only the ones to add, or an ISIN on file with its days (`validFrom`, `validTo`, both inclusive, null for open); those on file
   and not sent stay. Only `SCRIP_CODE` and `BROKER_SYMBOL` name a broker. `bondFacts` and `maturesOn` left out keep what is on file.
 
   **Answers:** each instrument as List instruments gives it. Refused whole, naming the row: a code listed twice, a new code with no
-  ISIN, a kind whose asset type is not its trades', a bond's facts on another kind, or an identifier that already names another stock.
+  ISIN, a kind whose asset type is not its trades', a bond's facts on another kind, a fund with no
+  `underlying` or another kind with one, or an identifier that already names another stock.
 
   **Authorisation:** `SUPER_USER`.
