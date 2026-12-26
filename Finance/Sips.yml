@@ -27,3 +27,10 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  A SIP paid at the start of each month. calculationType names what is asked: FUTURE_VALUE (send initialAmount and
+  annualReturnPercent), MONTHLY_AMOUNT (send targetAmount and annualReturnPercent) or ANNUAL_RETURN (send initialAmount and
+  targetAmount; W-801), the return needed to reach the goal. annualReturnPercent in the answer is the effective annual return
+  to four decimals, below 0 where the goal is less than what is paid in. 400 naming a missing figure, or where the goal would
+  need a return above 100% a month.

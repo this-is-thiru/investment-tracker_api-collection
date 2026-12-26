@@ -21,6 +21,8 @@ settings:
 docs: |-
   The regime, the houses specified as self-occupied and the order the other heads absorb a loss, priced together on the
   draft (W-394): elections lists REGIME, HOUSES and SET_OFF_ORDER, each with chosen (the cheapest choice, described), mode
-  and priced (every choice with its bill, each at its best combination with the others). coarse and says as in "Compare
+  and priced (every choice with its bill, each at its best combination with the others). For HOUSES a priced choice also lists
+  ownResidences, each house by the draft's id and the name the user gave it (null where none, W-803); for SET_OFF_ORDER,
+  absorptionOrder, the heads in order. A house is named by a patch of /entered/houseProperties/0/name, 1 to 100 characters. coarse and says as in "Compare
   Regimes of a Draft". Advice: the draft is unchanged and nothing is stored — enter the houses and the order you choose.
   400 where the draft is not this account's.

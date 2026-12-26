@@ -30,5 +30,7 @@ docs: |-
   whose label is a pay-line component's code or name exactly, with its annual amount (monthly × 12 where only that is given,
   fromMonthly true; a formula cell is taken at its full computed value and the year's amount rounded once to the paisa, so
   =100000/12 a month is 100000.00, W-483); returned: each other row with its amount and why, never guessed and never dropped,
-  a row whose amount is no rupee figure among them, with no amount; components: what a
-  returned row can be mapped to. 400 for another account's draft or an unreadable workbook. Applying the preview to the draft is W-133b.
+  a row whose amount is no rupee figure among them, with no amount; totals: each
+  row that only adds up the rows above it, with adds, the numbers of those rows (W-802): it is named as a total (total,
+  sub-total, gross, CTC or cost to company) and its amount is their sum, within a rupee for each row; it needs no decision. A
+  row named as a total that is not the sum is returned, saying so. components: what a returned row can be mapped to. 400 for another account's draft or an unreadable workbook. Applying the preview to the draft is W-133b.

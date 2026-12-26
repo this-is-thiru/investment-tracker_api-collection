@@ -37,7 +37,8 @@ settings:
 docs: |-
   The previewed workbook applied as one employment on the draft (F28, W-133b). Send the same file again with the decisions:
   the server reads it again and matches it again, so what is written is its own reading. Every row the preview returned needs a
-  decision by row number: mapped to a code of the year's pay-line components, or in leftOut. employment is the employment's own
+  decision by row number: mapped to a code of the year's pay-line components, or in leftOut; a row under totals needs none and
+  is recorded among rowsLeftOut (W-802). employment is the employment's own
   facts, as a manual entry sends them, without components (its pay lines are the workbook's); nothing is defaulted. If-Match
   holds the draft's revision ("rev-N"), as for any save; a stale one is a 409. The revision records the import (importedFrom:
   workbookSha256, rowsApplied, rowsMapped, rowsLeftOut), shown in GET .../revisions. 400 for an undecided, unknown or doubly
