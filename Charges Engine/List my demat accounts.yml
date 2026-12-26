@@ -21,3 +21,7 @@ docs: |-
 
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/charge-accounts` — the token names the user.
+
+  nextFee estimates the end of the next unbilled period and its amount, including applicable taxes. The admin
+  chooses the actual billing day. Check resolution when the amount is missing. Inactive accounts and accounts
+  without a starting date have no estimate.

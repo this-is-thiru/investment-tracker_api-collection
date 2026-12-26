@@ -39,5 +39,6 @@ docs: |-
   `trade` is the body of Simulate a trade, without its `brokerName`.
 
   **Answer:** one row for each broker, in the order asked: `charges` (the breakdown), and on a `BUY` also `sellingCharges`, what selling it
-  all at the same price that day would be charged, and `breakEvenPrice`, the price of one unit that covers both. Both are empty where
-  either trade's charge is not known. The sale's charges are worked out at the price bought, so the true price is very slightly higher.
+  all at the same price that day would be charged, and `breakEvenPrice`, the price of one unit that covers both. The estimate reprices
+  the sale at the proposed price and rounds up to four decimals. An unresolved leg, an independent amount basis or
+  failure to find a covering price within the bounded search leaves breakEvenPrice empty.

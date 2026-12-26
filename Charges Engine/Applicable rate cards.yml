@@ -1,0 +1,33 @@
+info:
+  name: Applicable rate cards
+  type: http
+  seq: 30
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/simulate/rate-cards"
+  body:
+    type: json
+    data: |-
+      {
+        "brokerName": "ZERODHA",
+        "assetType": "EQUITY",
+        "segment": "DELIVERY",
+        "exchange": "NSE",
+        "event": "SELL",
+        "stockCode": "INFY",
+        "price": 1000,
+        "quantity": 100,
+        "transactionDate": "2025-06-02"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Supply the same body as Simulate a trade. The broker and statutory fields hold the matching cards for this
+  event and date. Each can be absent independently. No charge is recorded.
