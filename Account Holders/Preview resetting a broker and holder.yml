@@ -1,0 +1,26 @@
+info:
+  name: Preview resetting a broker and holder
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/account-holders/:holderId/brokers/:broker/reset/preview"
+  params:
+    - name: holderId
+      value: ""
+      type: path
+    - name: broker
+      value: "ZERODHA"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  What a reset would delete, by table, and the years it would work out again (W-745). It is run and undone, so nothing is deleted; one that
+  would be refused is refused here in the same words. The holder's name is asked for only by the reset itself.

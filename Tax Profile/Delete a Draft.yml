@@ -1,0 +1,23 @@
+info:
+  name: Delete a Draft
+  type: http
+  seq: 67
+
+http:
+  method: DELETE
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Deletes a draft for good, with its saved versions and computations (W-747). 400 where it was ever marked as filed, archived since or not:
+  later years read from it.

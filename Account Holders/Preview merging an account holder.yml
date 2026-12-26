@@ -1,0 +1,31 @@
+info:
+  name: Preview merging an account holder
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/account-holders/:holderId/merge/preview"
+  params:
+    - name: holderId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "intoId": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  What a merge would do (W-746). It is run and undone, so nothing is kept; one that would be refused is refused here in the same words.
+
+  `moved` counts the rows that would name `intoId`, by table. `leftBehind` counts the merged holder's profit and loss years, held trades
+  and holding corrections, which a merge does not move.
