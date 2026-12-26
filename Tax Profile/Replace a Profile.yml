@@ -34,7 +34,7 @@ docs: |-
 
   **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId`
 
-  - `name`, `pan`, `kind` (`INDIVIDUAL` or `HUF`) and `residentialStatus` are required; an individual needs `dateOfBirth`.
+  - `name`, `pan`, `kind` (`INDIVIDUAL` or `HUF`) and `residentialStatus` are required, but `pan` left out or blank keeps the one on file (W-760); an individual needs `dateOfBirth`.
   - `disability` (`DISABILITY` or `SEVERE_DISABILITY`), `dateOfDeath` and `accountHolderId` are optional.
   - `accountHolderId` is an id from List account holders: every trade of that holder is this person's gains and held lots
     (W-485, W-502a, W-505b); a profile naming none has none. A body naming `holdsPortfolio` is refused (W-505b).

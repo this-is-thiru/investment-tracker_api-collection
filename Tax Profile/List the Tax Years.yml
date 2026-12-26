@@ -15,4 +15,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  The tax years a draft can be made for (W-706), each with its regimes, the standard one marked, and the kinds of return its forms serve. The kinds that answer a notice (S142_1_I, S148, S268_1_A, S280) are listed too.
+  The tax years a draft can be made for (W-706), each with its regimes, the standard one marked, and the kinds of return its forms serve. The kinds that answer a notice (S142_1_I, S148, S268_1_A, S280) are listed too. filing gives the days a return is due by, each with who it is for (none for anyone else), and the last day for a late or a revised return (W-761).
