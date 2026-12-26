@@ -20,3 +20,4 @@ docs: |-
 
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/mutual-funds` — the token names the user.
+  instrumentKind gives the current registered kind when known. An EQUITY without a kind is unclassified.

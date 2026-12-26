@@ -20,3 +20,6 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  instrumentKind gives the current registered kind when known. An EQUITY without a kind is unclassified.

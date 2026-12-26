@@ -31,6 +31,10 @@ http:
       value: "2026-03-31"
       type: query
       disabled: true
+    - name: instrumentKind
+      value: "COMPANY_SHARE"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:
@@ -44,3 +48,5 @@ docs: |-
   The caller's holding entries as an Excel workbook (W-713), oldest first, every column, all pages at once.
 
   **Parameters:** those of `List Holding Entries`, so the workbook holds what the screen shows.
+
+  Optional instrumentKind selects the current register kind, for example COMPANY_SHARE, EXCHANGE_TRADED_FUND, REIT or INVIT. All supplied filters must match.

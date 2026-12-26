@@ -34,3 +34,5 @@ docs: |-
   **Answer:** `buys`, `sells`, `boughtRupees`, `soldRupees`, `chargesRupees`, `firstTradeOn`; the same split `byBroker`, `byExchange`,
   `byAssetType` and `byMonth`; `profitByStock`, the largest profit first; and `stocksWithoutProfit`, whose cost is not known.
   Voided and held trades are left out, and a bonus or demerger adds no rupees.
+
+  byInstrumentKind splits purchases and sales by assetType and current instrumentKind. byAssetType stays available.
