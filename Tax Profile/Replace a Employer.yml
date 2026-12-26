@@ -35,4 +35,4 @@ docs: |-
 
   **Endpoint:** `PUT {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/employers/:id`
 
-  `name`, `tan` and `type` (`GOVT`, `PSU`, `PRIVATE`) are required; `pan` is checked if given. A TAN the profile already holds is refused: "This profile already holds an employer with that TAN". 400 where the profile holds no such record.
+  `name`, `tan` and `type` (`GOVT`, `PSU`, `PRIVATE`) are required, but `tan` left out or blank keeps the one on file (W-760); `pan` is checked if given, and left out or blank the PAN on file stays; `removePan: true` removes it (W-740). A TAN the profile already holds is refused: "This profile already holds an employer with that TAN". 400 where the profile holds no such record.

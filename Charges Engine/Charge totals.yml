@@ -31,7 +31,7 @@ docs: |-
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/user-charges/totals`
 
-  **Query parameters (all optional):** `from` and `to` (inclusive, both or neither), `assetType`.
+  **Query parameters (all optional):** the history's own: `from` and `to` (inclusive, both or neither), `assetType`, `search`, `gapsOnly`, `accountHolderId` (W-743).
 
   **Answer:** `charges` (rows covered), `withoutFigure` (rows the engine could not price, whose charge is not in the total),
   `totalCharges`, and `byCode`: `code`, `displayName`, `category`, `amount`, the largest first.
