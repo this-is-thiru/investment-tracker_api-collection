@@ -48,3 +48,4 @@ docs: |-
   dated before its record date is still waiting), and, for one performed, the `holdings` it rebuilt — each key's `stockCode`,
   `brokerName`, `accountHolderId`, `status` (`REBUILT` / `UNCHANGED` / a `REFUSED_*` with its `reason`).
 
+  `skipReason` gives the reason of a skipped action as a code (W-836).

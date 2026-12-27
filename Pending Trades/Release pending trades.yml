@@ -20,3 +20,6 @@ docs: |-
   in trade and execution order. A sale that is still short stays pending with its current held and sold quantities.
   The response keeps `recorded`, `stillPending`, `failed` and `message`. It includes the stored trades after the check.
   `released` follows `recorded` order. `stillWaiting` follows `stillPending` order, then lists the trades in `failed`.
+
+  `failures` gives each failed trade's `reason` as a code (`STOCK_RENAMED`, `CORPORATE_ACTION_NOT_APPLIED`, `SAME_DAY_SALE_WITHOUT_BUY`,
+  `ENTERED_BY_HAND`, `OTHER`) beside its `message` (W-836).

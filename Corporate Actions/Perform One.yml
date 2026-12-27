@@ -26,3 +26,6 @@ docs: |-
   Applies one split, bonus, demerger or conversion at one broker, where `/perform` applies a whole quarter's (W-735).
 
   **Answer:** the action's entry as `/perform` gives it: its `outcome`, a `reason` when `SKIPPED`, and the `holdings` it rebuilt.
+
+  `skipReason` gives the reason of a skipped action as a code: `TRADES_WAITING`, `NOT_YET_DUE`, `EX_DATE_MISSING` or
+  `HOLDING_NOT_RECONCILED` (W-836).

@@ -35,3 +35,6 @@ docs: |-
 
   **Answer:** beside the row's own result, `released` holds the other trades this answer let through and `stillWaiting` those that waited
   behind it and still do, each with its `reasonCode` and `reason` now (W-733).
+
+  `failures` gives, for a trade behind this one that was tried and refused, the `reason` as a code; this trade's own refusal has it in
+  `refusal.reason` (W-836).

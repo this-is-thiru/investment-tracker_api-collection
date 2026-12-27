@@ -1,0 +1,26 @@
+info:
+  name: List Removed Holding Entries
+  type: http
+  seq: 64
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries/removed?page=0&size=50"
+  params:
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Every trade, movement and transfer that was removed, the latest removed first (W-834): the `entry`, `removedAt` and any `reason`. It is
+  narrowed by the parameters of "List Holding Entries".

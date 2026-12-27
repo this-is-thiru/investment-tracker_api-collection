@@ -20,6 +20,18 @@ http:
       value: "INFY"
       type: query
       disabled: true
+    - name: search
+      value: "infosys"
+      type: query
+      disabled: true
+    - name: side
+      value: "SELL"
+      type: query
+      disabled: true
+    - name: fromCorporateAction
+      value: "false"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:
@@ -31,3 +43,6 @@ settings:
 docs: |-
   One user's holding entries, read by the owner, to find the trade to correct (W-753). The answer and the other optional
   parameters are those of "List Holding Entries". `SUPER_USER` only.
+
+  `search` keeps the entries whose stock code or name holds every word, `side` trades bought (`BUY`) or sold (`SELL`), and
+  `fromCorporateAction` the trades a corporate action made (`true`) or everything else (`false`) (W-832).

@@ -35,6 +35,18 @@ http:
       value: "COMPANY_SHARE"
       type: query
       disabled: true
+    - name: search
+      value: "infosys"
+      type: query
+      disabled: true
+    - name: side
+      value: "SELL"
+      type: query
+      disabled: true
+    - name: fromCorporateAction
+      value: "false"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:
@@ -50,3 +62,6 @@ docs: |-
   **Parameters:** those of `List Holding Entries`, so the workbook holds what the screen shows.
 
   Optional instrumentKind selects the current register kind, for example COMPANY_SHARE, EXCHANGE_TRADED_FUND, REIT or INVIT. All supplied filters must match.
+
+  `search` keeps the entries whose stock code or name holds every word, `side` trades bought (`BUY`) or sold (`SELL`), and
+  `fromCorporateAction` the trades a corporate action made (`true`) or everything else (`false`) (W-832).
