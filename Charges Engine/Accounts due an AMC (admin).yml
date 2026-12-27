@@ -24,7 +24,8 @@ settings:
 docs: |-
   **Purpose:**
   What an AMC run would bill, without billing it. There is no scheduler, so this is how a run that nobody made becomes
-  visible. Safe to poll: it writes nothing and moves no billing watermark.
+  visible. Safe to poll: it writes nothing and moves no billing watermark. Each account has `nextFee`: the `amount` a run through
+  that day would charge, or none and the `resolution` that says why a run would skip it (W-754).
 
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-accounts/due?frequency=…&billedThrough=yyyy-MM-dd` —

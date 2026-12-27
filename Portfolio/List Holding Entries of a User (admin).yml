@@ -1,0 +1,33 @@
+info:
+  name: List Holding Entries of a User (admin)
+  type: http
+  seq: 62
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/users/:email/holding-entries?page=0&size=50"
+  params:
+    - name: email
+      value: ""
+      type: path
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+    - name: stockCode
+      value: "INFY"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  One user's holding entries, read by the owner, to find the trade to correct (W-753). The answer and the other optional
+  parameters are those of "List Holding Entries". `SUPER_USER` only.

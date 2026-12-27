@@ -1,0 +1,30 @@
+info:
+  name: Record Evidence for an Unlisted Share
+  type: http
+  seq: 63
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries/:id/share-evidence"
+  params:
+    - name: id
+      value: "<id of the purchase or credit>"
+      type: path
+  body:
+    type: json
+    data: |-
+      { "acquisition": { "acquiredOn": "2000-05-01", "choice": "ACTUAL_COST" } }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The cost choice for a share that was not listed on 31 January 2018 (W-805 to W-807), on its purchase or credit; or, on a sale,
+  the seller's `offer`. Safe to repeat.
+  
+  **Answers:** the evidence as stored, and `salesNotTraced`: older sales of the share whose purchase could not be worked out, for
+  which the choice is not used (W-752).

@@ -1,0 +1,22 @@
+info:
+  name: Preview folding a stock code
+  type: http
+  seq: 32
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/portfolio/stock-codes/SUZLONENERGY/fold/preview"
+  body:
+    type: json
+    data: |-
+      { "toStockCode": "SUZLON", "toStockName": "Suzlon Energy" }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  What "Fold a stock code" would move, with nothing moved (W-755): the same counts, or the same refusal. `SUPER_USER` only.
