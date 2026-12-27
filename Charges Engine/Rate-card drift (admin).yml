@@ -23,3 +23,5 @@ docs: |-
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-schedules/drift` — `SUPER_USER` only: it discloses
   the full pricing of every broker.
+
+  `differences` gives the `stored` and the `shipped` value of each differing field (W-830).

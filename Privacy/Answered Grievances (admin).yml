@@ -1,0 +1,25 @@
+info:
+  name: Answered Grievances (admin)
+  type: http
+  seq: 19
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/grievances/answered?page=0&size=50"
+  params:
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Every grievance answered, the latest answer first, until log retention deletes it (W-831). `SUPER_USER` only.

@@ -1,0 +1,30 @@
+info:
+  name: First Figure without a Draft
+  type: http
+  seq: 74
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/workspaces/:taxYear/first-figure/preview"
+  params:
+    - name: profileId
+      value: ""
+      type: path
+    - name: taxYear
+      value: "2026"
+      type: path
+  body:
+    type: json
+    data: |-
+      { "grossPay": { "amountInRupees": 1200000 }, "dueDate": "2027-07-31" }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The figures "First Figure of a Year" would show, under each regime, with no draft and no receipt kept (W-757). Refused where the first
+  figure would be.

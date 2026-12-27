@@ -26,3 +26,5 @@ docs: |-
 
   **Answers:** a list of `{"stockCode", "startDate", "fileName", "differingFields"}`; `differingFields` is `["absent from
   the database"]` where no stored profile matches the scrip and start date.
+
+  `differences` gives the `stored` and the `shipped` value of each differing field (W-830).

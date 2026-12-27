@@ -10,6 +10,18 @@ http:
     - name: applied
       value: "false"
       type: query
+    - name: stockCode
+      value: "INFY"
+      type: query
+      disabled: true
+    - name: brokerName
+      value: "ZERODHA"
+      type: query
+      disabled: true
+    - name: accountHolderId
+      value: ""
+      type: query
+      disabled: true
     - name: page
       value: "0"
       type: query
@@ -28,7 +40,8 @@ docs: |-
   **Purpose:**
   The splits, bonuses and demergers on shares the caller held, broker by broker, and whether each was applied (W-710).
 
-  **Parameters:** `applied`: `true` for those applied already, `false` for those still to apply, both when left out.
+  **Parameters:** `applied`: `true` for those applied already, `false` for those still to apply, both when left out. `stockCode`,
+  `brokerName` and `accountHolderId` each narrow the list (W-758).
 
-  **Answer:** a page, latest record date first. Each row has the `action`, the `brokerName` and `appliedAt`, absent while the action
+  **Answer:** a page, latest record date first. Each row has the `action`, the `brokerName`, the `holders` whose shares it fell on, and `appliedAt`, absent while the action
   is not applied there. A dividend, a buyback or a rename is not listed, since the app keeps no record of applying one.

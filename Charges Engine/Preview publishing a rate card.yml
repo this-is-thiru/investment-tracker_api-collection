@@ -1,0 +1,55 @@
+info:
+  name: Preview publishing a rate card
+  type: http
+  seq: 31
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/charges/charge-schedules/preview"
+  body:
+    type: json
+    data: |-
+      {
+        "scheduleCode": "SAMPLE_ZERODHA_EQ_DELIVERY",
+        "brokerName": "ZERODHA",
+        "assetType": "EQUITY",
+        "segment": "DELIVERY",
+        "exchange": null,
+        "planCode": "TEST_PLAN",
+        "startDate": "2026-04-01",
+        "endDate": null,
+        "status": "ACTIVE",
+        "requiresInstrumentProfile": false,
+        "sourceUrl": "https://zerodha.com/charges",
+        "verifiedOn": null,
+        "rules": [
+          { "code": "BROKERAGE", "displayName": "Brokerage", "category": "BROKERAGE",
+            "basis": "FLAT", "side": "BOTH", "events": ["BUY", "SELL"],
+            "flatAmount": 0.0, "rounding": "HALF_UP_2", "perLot": false, "appliesToCorporateActions": false, "taxable": true, "active": true, "order": 10 },
+
+          { "code": "STT", "displayName": "Securities Transaction Tax", "category": "STATUTORY",
+            "basis": "TURNOVER", "amountBasis": "TURNOVER", "side": "BOTH", "events": ["BUY", "SELL"],
+            "rate": 0.1, "rounding": "HALF_UP_0", "perLot": false, "appliesToCorporateActions": false, "taxable": false, "active": true, "order": 20 },
+
+          { "code": "DP", "displayName": "Depository participant charges", "category": "DEPOSITORY",
+            "basis": "SCOPED_FLAT", "side": "SELL", "events": ["SELL"],
+            "flatAmount": 13.5, "dedupeScope": "PER_SCRIP_PER_DAY",
+            "rounding": "HALF_UP_2", "perLot": false, "appliesToCorporateActions": false, "taxable": true, "active": true, "order": 70 },
+
+          { "code": "GST", "displayName": "Goods and Services Tax", "category": "TAX",
+            "basis": "DERIVED", "side": "BOTH", "events": ["BUY", "SELL"],
+            "rate": 18.0, "baseCodes": ["BROKERAGE", "DP"],
+            "rounding": "HALF_UP_2", "perLot": false, "appliesToCorporateActions": false, "taxable": false, "active": true, "order": 100 }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The open card a publish of this body would close (`closes`) and the last day it would price (`closesOn`), both absent where it
+  replaces none, or the publish's own refusal (W-759). Nothing is written. `SUPER_USER` only.
