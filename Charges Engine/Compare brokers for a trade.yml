@@ -42,3 +42,7 @@ docs: |-
   all at the same price that day would be charged, and `breakEvenPrice`, the price of one unit that covers both. The estimate reprices
   the sale at the proposed price and rounds up to four decimals. An unresolved leg, an independent amount basis or
   failure to find a covering price within the bounded search leaves breakEvenPrice empty.
+
+  On a `SELL` that gives its `lots`, each with `quantity`, `acquisitionDate` and `price`, `buyingCharges` is what buying them was charged at
+  that broker, each on its own day's rates, and `breakEvenPrice` the sale price from which there is no loss after the charges of both sides
+  (W-846). A lot of price 0 was allotted free and had no purchase. With no lots, or no rates for one's day, both are empty.

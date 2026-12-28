@@ -31,4 +31,4 @@ docs: |-
 
   **Refused (400), nothing moved:** the login's own holder merged into another; a holder merged into itself; both holders
   having an import start at one broker; both named by a tax profile. Sent again, the merged id is unknown: a 400 that
-  changes nothing.
+  changes nothing. `refusal.reason` gives which as a code (W-844).
