@@ -1,0 +1,22 @@
+info:
+  name: Total Property Sales
+  type: http
+  seq: 65
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales/totals"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  What your recorded property sales add up to, over every page of List Property Sales (W-837): `sales`, `costRupees`, `acquisitionExpensesRupees`,
+  `considerationRupees` and `transferExpensesRupees`, as entered. It gives no gain.
+  Optional: `search` and `acquisitionMode`, as for the list.
+
+  **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/properties/sales/totals` — no body.
