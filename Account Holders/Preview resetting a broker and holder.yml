@@ -24,3 +24,5 @@ settings:
 docs: |-
   What a reset would delete, by table, and the years it would work out again (W-745). It is run and undone, so nothing is deleted; one that
   would be refused is refused here in the same words. The holder's name is asked for only by the reset itself.
+
+  A transfer in the way gives `refusal.reason` `TRANSFER_IN_THE_WAY` and the `transfer`: its id, day and two brokers (W-827).

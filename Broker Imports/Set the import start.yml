@@ -29,3 +29,5 @@ docs: |-
 
   **Account holder (W-502a):** `accountHolderId`, an id from List account holders, sets another holder's start; left out,
   the start is the login's own holder's.
+
+  A different date gives `refusal.reason` `IMPORT_START_ALREADY_SET` and the `day` on file (W-825).

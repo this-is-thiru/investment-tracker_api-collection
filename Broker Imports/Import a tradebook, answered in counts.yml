@@ -31,3 +31,11 @@ docs: |-
   The same import as "Import a Fyers tradebook" and the other brokers' (W-722), with the same parts, answered in numbers: `recorded`,
   `alreadyRecorded`, `held`, the same three for `ipoCredits`, `openingsRecorded`, one line in `refusals` for each stock whose rows were
   not recorded, starting with its code, and the `summary` the text route answers.
+
+  `refusedStocks` gives each refused stock's code, row, rows left out and `reason` (W-824).
+  
+  A file that is not read gives `refusal.reason` with the `sheet`, `row` and `column` where there is one: `NOT_THIS_BROKERS_FILE`,
+  `NOTHING_IN_FILE`, `ROW_NOT_READ`, `HOLDING_LISTED_TWICE`, `SHEETS_DISAGREE`, `EXCHANGE_NEEDED` or `EXCHANGE_NOT_TAKEN` (W-823).
+  
+  One that is read and not imported gives a reason with the `row`, `stock` and `day` where there is one, such as
+  `IPO_CREDIT_DATE_MISSING`, `BUYBACK_NOT_ON_FILE` or `IMPORT_START_NOT_SET`; `EVERY_STOCK_REFUSED` lists `refusedStocks` (W-824, W-825).

@@ -31,3 +31,6 @@ docs: |-
   Reads a broker's file and records nothing (W-725): `newTrades`, `alreadyRecorded`, `ipoAllotments`, and each of its `trades` with
   `alreadyRecorded`. A trade an earlier import left waiting counts as already recorded. `stockCode` is null while the stock is not on
   file. It needs no import start. Importing a new trade can still hold it, for example a sale of more shares than are held.
+
+  A file that is not read gives `refusal.reason` with the `sheet`, `row` and `column` where there is one: `NOT_THIS_BROKERS_FILE`,
+  `NOTHING_IN_FILE`, `ROW_NOT_READ`, `HOLDING_LISTED_TWICE`, `SHEETS_DISAGREE`, `EXCHANGE_NEEDED` or `EXCHANGE_NOT_TAKEN` (W-823).

@@ -42,3 +42,6 @@ docs: |-
 
   **Account holder (W-502a):** send `accountHolderId`, an id from List account holders, as one more part to compare
   another holder's lots; left out, the login's own are compared.
+
+  A file that is not read gives `refusal.reason` with the `sheet`, `row` and `column` where there is one: `NOT_THIS_BROKERS_FILE`,
+  `NOTHING_IN_FILE`, `ROW_NOT_READ`, `HOLDING_LISTED_TWICE`, `SHEETS_DISAGREE`, `EXCHANGE_NEEDED` or `EXCHANGE_NOT_TAKEN` (W-823).

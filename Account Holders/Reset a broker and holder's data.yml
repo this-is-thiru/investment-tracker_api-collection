@@ -40,3 +40,5 @@ docs: |-
 
   **Idempotent:** a second identical call deletes 0 rows and leaves P&L unchanged. Charge accounts and AMC charges are
   kept.
+
+  A refusal gives `refusal.reason`: `NAME_DOES_NOT_MATCH`, or `TRANSFER_IN_THE_WAY` with the `transfer`: its id, day and two brokers (W-827).

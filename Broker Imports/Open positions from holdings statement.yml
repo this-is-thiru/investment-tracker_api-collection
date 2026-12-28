@@ -45,3 +45,9 @@ docs: |-
 
   **Account holder:** send `accountHolderId`, an id from List account holders, as one more part to open for another
   holder; left out, the login's own is used.
+
+  Each skipped line has a `reasonCode`: `STOCK_NOT_ON_FILE`, `ALREADY_RECORDED`, `KIND_NOT_STATED` or `COST_NOT_STATED`. A statement refused
+  whole gives `refusal.reason` and the `day`: `STATEMENT_NOT_OF_TODAY`, `ACQUIRED_AFTER_STATEMENT` or `IMPORT_START_ALREADY_SET` (W-826).
+  
+  A file that is not read gives `refusal.reason` with the `sheet`, `row` and `column` where there is one: `NOT_THIS_BROKERS_FILE`,
+  `NOTHING_IN_FILE`, `ROW_NOT_READ`, `HOLDING_LISTED_TWICE`, `SHEETS_DISAGREE`, `EXCHANGE_NEEDED` or `EXCHANGE_NOT_TAKEN` (W-823).
