@@ -31,3 +31,5 @@ docs: |-
 
   - `status` is required ("A status change needs a status").
   - `regimeCode` is sent only with `ACTED_ON` — the regime the user elected — and must be one the year offers.
+
+  A status that cannot follow the draft's own is a 400 with `refusal.reason` `STATUS_CANNOT_FOLLOW` (W-822).

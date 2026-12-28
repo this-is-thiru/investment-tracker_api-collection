@@ -44,3 +44,5 @@ docs: |-
   workbookSha256, rowsApplied, rowsMapped, rowsLeftOut), shown in GET .../revisions. 400 for an undecided, unknown or doubly
   decided row, a code not in the year, two rows for one component, nothing left to import, or a workbook already imported into
   the draft (naming the revision).
+
+  That last one has `refusal.reason` `WORKBOOK_ALREADY_IMPORTED` and the `revision`; a 409 has its `reason` (W-822).

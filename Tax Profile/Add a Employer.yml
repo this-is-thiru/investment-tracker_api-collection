@@ -33,3 +33,5 @@ docs: |-
   **Endpoint:** `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/profiles/:profileId/employers`
 
   `name`, `tan` and `type` (`GOVT`, `PSU`, `PRIVATE`) are required; `pan` is checked if given. A TAN the profile already holds is refused: "This profile already holds an employer with that TAN". 400 where the profile is not this account's.
+
+  `refusal.reason` is then `EMPLOYER_ON_FILE` (W-821).

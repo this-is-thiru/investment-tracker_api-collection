@@ -32,3 +32,6 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  `names` gives what a page calls each amount in the answer, by its code (W-818).

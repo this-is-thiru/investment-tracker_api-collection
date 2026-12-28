@@ -24,3 +24,5 @@ settings:
 docs: |-
   Deletes a saved family member for good (W-748). A member a draft names is kept (400, naming the draft), and so is every member while a draft or one of its versions, stored before W-503,
   names members by their place in the list.
+
+  The refusal's `refusal` has `reason` (`NAMED_BY_A_RETURN` or `NAMED_BY_PLACE`), `draftId`, `label` and `taxYearStart` (W-820).

@@ -23,3 +23,6 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  A PAN already on file or a person another profile names is a 400 with `refusal.reason` `PAN_ON_FILE` or `HOLDER_TAKEN` (W-821).

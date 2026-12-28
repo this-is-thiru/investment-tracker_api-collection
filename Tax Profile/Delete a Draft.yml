@@ -21,3 +21,5 @@ settings:
 docs: |-
   Deletes a draft for good, with its saved versions and computations (W-747). 400 where it was ever marked as filed, archived since or not:
   later years read from it.
+
+  `refusal.reason` is then `FILED_IS_KEPT` (W-822).

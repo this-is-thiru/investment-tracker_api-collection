@@ -23,3 +23,5 @@ settings:
 
 docs: |-
   Deletes a saved lender for good (W-748). One a draft names is kept: 400, naming the draft.
+
+  The refusal's `refusal` has `reason` (`NAMED_BY_A_RETURN` or `NAMED_BY_PLACE`), `draftId`, `label` and `taxYearStart` (W-820).
