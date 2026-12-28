@@ -41,3 +41,5 @@ docs: |-
   - `text`: `description`, `consequences`, `mitigation`, `safetyMeasures`, each required.
   - `becameAwareAt`: `yyyy-MM-dd'T'HH:mm:ss`, UTC, not in the future.
   - `scope`: `LISTED` (the users in `emails`) or `EVERY_REGISTERED_USER`; a notice must reach at least one user.
+
+  A refusal gives `refusal.reason`: `BREACH_TIME_IN_FUTURE` or `NOBODY_AFFECTED` (W-828).

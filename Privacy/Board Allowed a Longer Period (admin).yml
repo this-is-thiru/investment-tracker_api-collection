@@ -33,3 +33,5 @@ docs: |-
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/board-extension` — `SUPER_USER` only.
   `reportDueAt` (`yyyy-MM-dd'T'HH:mm:ss`, UTC) and `reference` are required; a due time not later than the current one is
   refused.
+
+  A refusal gives `refusal.reason`: `NO_SUCH_BREACH`, or `REPORT_TIME_NOT_LATER` with the present due time `at` (W-828).

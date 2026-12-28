@@ -34,3 +34,5 @@ docs: |-
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/emailed` — `SUPER_USER` only.
   `emails` must name at least one user, each one the breach affects (400 naming any other). A user already recorded
   keeps the first time, so a repeated call changes nothing.
+
+  A refusal gives `refusal.reason`: `NO_SUCH_BREACH`, or `NOT_AFFECTED` with the `emails` (W-828).

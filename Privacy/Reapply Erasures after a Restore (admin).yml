@@ -28,3 +28,5 @@ docs: |-
   **Endpoint:**
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/erasure/reapply` — `SUPER_USER` only.
   `snapshotTakenAt` (`yyyy-MM-dd'T'HH:mm:ss`, UTC) is required and may not be in the future.
+
+  A time in the future gives `refusal.reason` `SNAPSHOT_TIME_IN_FUTURE` (W-828).

@@ -31,3 +31,5 @@ docs: |-
   **Endpoint:**
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/grievances/:grievanceId/answer` — `SUPER_USER` only.
   `text` is required; a grievance already answered is refused (400, naming when).
+
+  A refusal gives `refusal.reason`: `NO_SUCH_GRIEVANCE`, or `GRIEVANCE_ALREADY_ANSWERED` with the time `at` (W-828).

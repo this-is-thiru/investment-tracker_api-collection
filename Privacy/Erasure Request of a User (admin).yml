@@ -24,3 +24,5 @@ docs: |-
 
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/erasure/users/:email` — `SUPER_USER` only.
+
+  With no request, `refusal.reason` is `NO_ERASURE_REQUESTED` (W-828).

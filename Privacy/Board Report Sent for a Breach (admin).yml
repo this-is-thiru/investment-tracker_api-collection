@@ -25,3 +25,5 @@ docs: |-
 
   **Endpoint:**
   `POST {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/privacy/breach-notices/:noticeId/board-report-sent` — `SUPER_USER` only; no body.
+
+  A refusal gives `refusal.reason`: `NO_SUCH_BREACH`, or `BOARD_STEP_ALREADY_RECORDED` with the time `at` (W-828).
