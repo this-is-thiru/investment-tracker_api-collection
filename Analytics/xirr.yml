@@ -21,3 +21,4 @@ docs: |-
   Add the `accountHolderId` query parameter for one account holder; left out, the figures cover every holder (W-708).
   coverage counts distinct includedStocks and excludedStocks. Exclusions appear once under incompleteHistory,
   cashNotRecorded, missingPrice or noCashFlow. Check converged separately.
+  `coverage.stockNames` gives the name of each stock left out, by its code (W-840).

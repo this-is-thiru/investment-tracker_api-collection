@@ -36,3 +36,6 @@ docs: |-
   Voided and held trades are left out, and a bonus or demerger adds no rupees.
 
   byInstrumentKind splits purchases and sales by assetType and current instrumentKind. byAssetType stays available.
+
+  `intradayProfitByStock` is the profit of squared-off same-day trades, and `stocksNotSquaredOff` the stocks with a day whose bought and
+  sold shares differ (W-838). `stockNames` gives the names of the stocks left out (W-840).
