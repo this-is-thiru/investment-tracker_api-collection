@@ -1,0 +1,18 @@
+info:
+  name: Read the Gazette Cursor (admin)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/tax/gazette-cursor"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Where the Gazette watch reads next and who set it (W-809); 204 until somebody has. `SUPER_USER` only.

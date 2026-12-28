@@ -1,0 +1,22 @@
+info:
+  name: Use of a CA (admin)
+  type: http
+  seq: 19
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions/:id/use"
+  params:
+    - name: id
+      value: 6885ce86a14230c33e85bc82
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  What rests on the action (W-811): `used` when it was performed or is on a recorded trade or lot, and `isinsPutOnFile`, the ISINs recording it put on file. Either refuses a delete. `SUPER_USER` only.
