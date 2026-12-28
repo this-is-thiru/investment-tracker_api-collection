@@ -16,3 +16,4 @@ settings:
 
 docs: |-
   Add the `accountHolderId` query parameter for one account holder; left out, the figures cover every holder (W-708).
+  A sale counts once, however many lots it took (W-839). `stockNames` gives the name of each stock in `stocksWithoutProfit` (W-840).
