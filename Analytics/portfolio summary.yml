@@ -16,3 +16,5 @@ settings:
 
 docs: |-
   Add the `accountHolderId` query parameter for one account holder; left out, the figures cover every holder (W-708).
+
+  `stockNames` gives the name on file of each stock in `unknownCostStocks`, by code (W-845).

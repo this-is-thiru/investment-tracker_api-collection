@@ -18,4 +18,4 @@ docs: |-
   What the money is in, at cost, the largest first (W-785): a gold exchange-traded fund and a gold bond both count as `GOLD`.
 
   Each row: `underlying` (null for funds nobody has said the holding of yet), `investedRupees`, `percentage` of the known cost, and
-  `unknownCostStocks`, whose cost is not known and adds nothing. Add the `accountHolderId` query parameter for one account holder.
+  `unknownCostStocks`, whose cost is not known and adds nothing. `stockNames` gives their names on file, by code (W-845). Add the `accountHolderId` query parameter for one account holder.

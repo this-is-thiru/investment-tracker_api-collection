@@ -27,4 +27,4 @@ settings:
 docs: |-
   **Purpose:**
   Renames a holder; its id stays, and every lot, trade, held trade, import start, demat account and charge naming it reads
-  the new name (W-502a). A name another holder has is a 400; so is an id that is not one of the login's.
+  the new name (W-502a). A name another holder has is a 400; so is an id that is not one of the login's. `refusal.reason` gives which as a code (W-844).

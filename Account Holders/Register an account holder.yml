@@ -23,4 +23,4 @@ settings:
 docs: |-
   **Purpose:**
   Registers a person the login trades for and answers `{id, name, own}` (W-502a). A name another holder of the login has,
-  in any case or spacing, is a 400.
+  in any case or spacing, is a 400. `refusal.reason` gives it as a code, `NAME_TAKEN` (W-844).

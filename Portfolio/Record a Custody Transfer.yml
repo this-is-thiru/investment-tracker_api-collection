@@ -45,3 +45,5 @@ docs: |-
   `movedQuantity`, `originalAcquisitionDate`, `unitCost`, `allocatedBrokerCharges`, `allocatedMiscCharges` and
   `acquisitionMode`.
   After commit, waiting sales at the destination broker are retried. `released` lists the newly recorded trades, or `[]` if none went through.
+
+  A refusal is a 400 with `refusal.reason`, a code, beside the sentence (W-843).
