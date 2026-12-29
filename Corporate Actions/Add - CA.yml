@@ -86,3 +86,5 @@ docs: |-
   **Facts, window & legs (W-540c2):** Optional ISO dates `announcementDate`, `windowOpens`, `windowCloses`, `windowSettles` (`windowOpens <= windowCloses <= windowSettles`) and optional `legs[]` (`kind`: `TO_INSTRUMENT`, `CASH_PER_UNIT`, `FACE_VALUE_TO`, `CALL`, `LAPSE`). When `legs` is omitted, canonical legs are derived automatically for `STOCK_SPLIT`, `BONUS`, `DEMERGER`, `NAME_OR_SYMBOL_CHANGE`, and `ISIN_CHANGE`.
 
   **`refusal` beside the sentence (W-849):** `ALREADY_RECORDED` or `ORDER_TAKEN`, each with `otherActionIds`.
+
+  An event entered wrongly is a 400 with `refusal`: `reason`, such as `MISSING` or `RATIO_NOT_READ`, `field`, and `leg`, counted from 0, where one leg is at fault (W-879).

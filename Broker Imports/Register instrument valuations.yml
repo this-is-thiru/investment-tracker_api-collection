@@ -32,3 +32,5 @@ docs: |-
   The example amount is made up. Enter the source value for the instrument, before adjusting for later splits.
   Use `NOT_LISTED` with no `valuePerUnitRupees` for an unlisted observation.
   The response lists `created` and `skipped` observations. A conflicting value refuses the whole list.
+
+  A refusal gives `refusal`: `reason`, `stockCode` and `valuedOn` (W-881).

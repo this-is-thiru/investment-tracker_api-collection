@@ -43,3 +43,5 @@ docs: |-
   for that year, a year not written as 2025-2026, a share outside 0 – 10000 or a field left out refuses the call, naming it.
 
   **Authorisation:** `SUPER_USER`.
+
+  A refusal gives `refusal`: `reason`, `stockCode` and `taxYear` (W-881).

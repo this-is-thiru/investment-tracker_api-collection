@@ -50,3 +50,5 @@ docs: |-
   `underlying` or another kind with one, or an identifier that already names another stock.
 
   **Authorisation:** `SUPER_USER`.
+
+  A refusal gives `refusal`: `reason`, `stockCodes`, `identifiers` (the ISINs or names at fault) and `assetTypeOnFile` (W-880).
