@@ -24,3 +24,8 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  The form the draft's return is furnished in under the regime given; nothing is stored.
+
+  A regime a late return can no longer choose is a 400 with `refusal.reason` `REGIME_CHOSEN_TOO_LATE` (W-867).

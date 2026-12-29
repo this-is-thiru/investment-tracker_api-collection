@@ -36,3 +36,5 @@ docs: |-
 
   Where a trade or a missing last day to file stands in the way, the 400 has `refusal`: `reason`, `stockCode`, `tradedOn` and
   `transactionId` (W-819).
+
+  A regime a late return can no longer choose is `REGIME_CHOSEN_TOO_LATE` (W-867).

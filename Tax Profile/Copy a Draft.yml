@@ -32,3 +32,5 @@ docs: |-
   A new draft that starts with the entries of the one copyOf names (W-763); without copyOf it starts empty. The two are
   separate from then on: the copy starts at revision 0 with a history of its own, and the workspace's primary draft stays
   the one it was. 400 where copyOf is not this account's draft, or is of another profile or tax year.
+
+  A draft of another year or profile is a 400 with `refusal.reason` `COPY_FROM_ELSEWHERE` (W-867).

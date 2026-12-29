@@ -32,3 +32,5 @@ docs: |-
 
   **Refused (400):** `refusal.reason`, with the `row` as the spreadsheet numbers it, the `column`, and the `accepted` words where the cell
   holds another (W-859). `TRADE_REFUSED` has the trade's own refusal in `refusal.trade`.
+
+  An empty heading is left out; a value under one is `VALUE_WITHOUT_HEADER`, its `column` the letter (W-868).

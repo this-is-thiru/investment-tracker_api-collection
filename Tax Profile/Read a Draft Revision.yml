@@ -25,3 +25,5 @@ docs: |-
   The draft's inputs as they stood at one revision.
 
   **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/revisions/:number`
+
+  **Refused (400):** `refusal.reason` `REVISION_NOT_THERE`, with the latest `revision`, or `REVISION_TOO_OLD` (W-867).
