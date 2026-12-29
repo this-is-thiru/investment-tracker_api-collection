@@ -61,3 +61,5 @@ docs: |-
   a payout and its components above the prize basis; a negative auction discount; a deferred receipt on
   or before the primary payout; a prize offset before the primary payout; an amount with more than two
   decimals.
+
+  A chit that cannot be worked out is a 400 with `refusal`: `reason`, `field`, `instalment` where one is at fault, and `atMost`, the most an amount may be (W-878).

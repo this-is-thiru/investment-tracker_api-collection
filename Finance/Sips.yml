@@ -34,3 +34,5 @@ docs: |-
   targetAmount; W-801), the return needed to reach the goal. annualReturnPercent in the answer is the effective annual return
   to four decimals, below 0 where the goal is less than what is paid in. 400 naming a missing figure, or where the goal would
   need a return above 100% a month.
+
+  A SIP that cannot be worked out is a 400 with `refusal`: `reason` (`FIELD_MISSING`, `RETURN_TOO_HIGH` or `RETURN_NOT_FOUND`) and `field` (W-878).

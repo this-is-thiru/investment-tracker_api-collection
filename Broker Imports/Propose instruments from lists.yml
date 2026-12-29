@@ -31,3 +31,5 @@ docs: |-
   underlying each proposed instrument has now, a new one being absent (W-853).
 
   **Authorisation:** `SUPER_USER`.
+
+  A list that is not read gives `refusal`: `reason` (`NOT_A_KNOWN_LIST`, `ROW_NOT_READ` or `ANOTHER_EXCHANGES_PRICES`), `fileName` and `row` (W-880).

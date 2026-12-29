@@ -1,0 +1,28 @@
+info:
+  name: Find an Account (admin)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/auth/accounts?search=example.com&page=0&size=50"
+  params:
+    - name: search
+      value: example.com
+      type: query
+    - name: page
+      value: "0"
+      type: query
+    - name: size
+      value: "50"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The accounts whose email contains `search`, whatever its case, by email; without it, every account (W-877). Each gives `email`, `lastSignedInAt` and `waitingForErasure`. `SUPER_USER` only.

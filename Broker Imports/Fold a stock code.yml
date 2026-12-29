@@ -31,3 +31,5 @@ docs: |-
   shares, a value or a charge profile for the same year or day, or the two are on file as different kinds.
 
   **Authorisation:** `SUPER_USER`.
+
+  A refusal gives `refusal`: `reason`, `stockCode`, `toStockCode`, and the `taxYears` or `days` both codes have (W-881).
