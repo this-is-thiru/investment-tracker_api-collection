@@ -22,6 +22,18 @@ http:
       value: ""
       type: query
       disabled: true
+    - name: search
+      value: "infosys"
+      type: query
+      disabled: true
+    - name: from
+      value: "2026-04-01"
+      type: query
+      disabled: true
+    - name: to
+      value: "2027-03-31"
+      type: query
+      disabled: true
     - name: page
       value: "0"
       type: query
@@ -41,7 +53,8 @@ docs: |-
   The splits, bonuses and demergers on shares the caller held, broker by broker, and whether each was applied (W-710).
 
   **Parameters:** `applied`: `true` for those applied already, `false` for those still to apply, both when left out. `stockCode`,
-  `brokerName` and `accountHolderId` each narrow the list (W-758).
+  `brokerName` and `accountHolderId` each narrow the list (W-758). `search` takes words of the stock's code or name, or of the stock it became; `from` and `to`
+  are its first and last record dates, given together (W-888).
 
   **Answer:** a page, latest record date first. Each row has the `action`, the `brokerName`, the `holders` whose shares it fell on, and `appliedAt`, absent while the action
-  is not applied there. A dividend, a buyback or a rename is not listed, since the app keeps no record of applying one.
+  is not applied there. `stillToCome` is true while the day it takes effect is after today (W-888). A dividend, a buyback or a rename is not listed, since the app keeps no record of applying one.
