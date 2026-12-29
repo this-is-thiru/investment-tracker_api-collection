@@ -27,3 +27,5 @@ docs: |-
   **Authorisation:** `SUPER_USER` (W-317). Corporate actions are shared by every user, so only an administrator adds, reprioritises or performs them.
 
   Refused once the action has been performed or is on a recorded trade, and while another action of its stock and record date has the number (W-812). To swap two, first move one to a free number.
+
+  `refusal.reason` is `ALREADY_USED`, `ORDER_TAKEN` with `otherActionIds`, `ORDER_UNCHANGED` or `NOT_ON_FILE` (W-849).

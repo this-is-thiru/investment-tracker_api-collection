@@ -33,3 +33,5 @@ docs: |-
   **Authorisation:** `SUPER_USER`.
 
   **Refused with a 400 (W-656):** an action that has been performed or is on a recorded trade, one that put an ISIN on file, and an id no action has.
+
+  `refusal.reason` is `ALREADY_USED`, `ISIN_PUT_ON_FILE` with the `isins`, or `NOT_ON_FILE` (W-849).

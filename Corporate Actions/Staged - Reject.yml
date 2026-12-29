@@ -26,3 +26,5 @@ settings:
 
 docs: |-
   **Authorisation:** `SUPER_USER` (W-540q1). Marks a `PENDING_REVIEW` staged row `REJECTED` with its `reviewNote` and answers the updated staged row. The unique source key `(source_exchange, stock_code, ex_date, raw_purpose)` keeps a later overlapping upload from staging it again.
+
+  `refusal.reason` is `NOT_ON_FILE` or `ALREADY_DECIDED` (W-870).

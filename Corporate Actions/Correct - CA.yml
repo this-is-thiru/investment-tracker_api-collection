@@ -38,3 +38,5 @@ docs: |-
   **Correct (W-655):** the body is the whole action, as `Add | CA` takes it, and replaces what is recorded under the same checks. Omit `legs` to have them derived again from the corrected ratio.
 
   **Never changes:** the stock and the type (delete it and record the other one), and an ISIN the action already put on file, with its stock and day. Once the action has been performed or is on a recorded trade, only `stockName`, `description` and `announcementDate` can change; anything else is a 400 naming what differs.
+
+  **`refusal` beside the sentence (W-849):** `reason` is `NOT_ON_FILE`, `ANOTHER_STOCK_OR_TYPE`, `ALREADY_USED` (`fields` names what may not change), `ISIN_PUT_ON_FILE` (`isins`), `ALREADY_RECORDED` or `ORDER_TAKEN` (`otherActionIds`). A mistake in the body's own fields keeps its sentence alone.

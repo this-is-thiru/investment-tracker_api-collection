@@ -84,3 +84,5 @@ docs: |-
   **A new stock says what it is (W-783):** a demerged stock not on file is put on file with its `stockName`, `isin` and `instrumentKind` (the ISIN here is made up); naming only one of the last two is refused. One on file needs no `instrumentKind`, and another than the one on file is refused.
 
   **Facts, window & legs (W-540c2):** Optional ISO dates `announcementDate`, `windowOpens`, `windowCloses`, `windowSettles` (`windowOpens <= windowCloses <= windowSettles`) and optional `legs[]` (`kind`: `TO_INSTRUMENT`, `CASH_PER_UNIT`, `FACE_VALUE_TO`, `CALL`, `LAPSE`). When `legs` is omitted, canonical legs are derived automatically for `STOCK_SPLIT`, `BONUS`, `DEMERGER`, `NAME_OR_SYMBOL_CHANGE`, and `ISIN_CHANGE`.
+
+  **`refusal` beside the sentence (W-849):** `ALREADY_RECORDED` or `ORDER_TAKEN`, each with `otherActionIds`.

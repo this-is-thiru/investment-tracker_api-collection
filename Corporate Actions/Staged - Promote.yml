@@ -33,3 +33,5 @@ settings:
 
 docs: |-
   **Authorisation:** `SUPER_USER` (W-540q1). Records the reviewer's confirmed `CorporateActionDto` through the corporate-action service, marks the staged row `PROMOTED` with its `promotedActionId`, and answers the updated staged row. It never performs the action: `PUT /api/v1/admin/corporate-actions/:id/perform` stays a separate step. Only a `PENDING_REVIEW` row can be promoted, and only once its stock is on file; `stockCode` must be that stock's (W-650e).
+
+  `refusal.reason` is `NOT_ON_FILE`, `ALREADY_DECIDED`, `STOCK_NOT_ON_FILE` or `ANOTHER_STOCK` (W-870); the checks of `Add | CA` give their own.
