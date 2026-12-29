@@ -39,3 +39,6 @@ docs: |-
 
   While trades of its stock, broker and holder wait for an answer it is refused: `refusal.reason` is `TRADES_WAITING`, with
   `pendingTradeIds` (W-829).
+
+  Refused for what it says (W-855): `refusal.reason`, such as `FIELD_MISSING` or `DATED_IN_THE_FUTURE`, with `field`, the field to
+  correct; where that is `exchangeName`, `acceptedExchanges` lists the ones this kind of stock takes.

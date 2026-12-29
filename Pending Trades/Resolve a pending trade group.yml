@@ -29,3 +29,6 @@ docs: |-
   **Purpose:**
   Resolves a group of pending trades whole or not at all (W-540b2, R4, Q4). Supports `NOT_A_TRADE`, `SAME_TRADE`, `RECORD`,
   and `RECORD_CORRECTED` (with `corporateActionId`; `quantity`/`price` overrides are refused on multi-row groups).
+
+  An answer that does not fit has its own `refusal.reason` (W-856), such as `ALREADY_ANSWERED` or `STOCK_NOT_KNOWN`. With
+  `WAITS_BEHIND_EARLIER`, `answerFirst` is the trade to answer before; with `MORE_ACCEPTED_THAN_TENDERED`, `mostShares` is the most.

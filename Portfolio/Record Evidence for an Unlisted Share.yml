@@ -28,3 +28,6 @@ docs: |-
   
   **Answers:** the evidence as stored, and `salesNotTraced`: older sales of the share whose purchase could not be worked out, for
   which the choice is not used (W-752).
+
+  **Refused (400):** `refusal.reason` says what does not fit, such as `OFFER_DIFFERS_FROM_SALE`, `VALUE_ABOVE_SALE_PRICE` or
+  `TAXED_ON_RECEIPT` (W-857).

@@ -34,3 +34,5 @@ docs: |-
   row that only adds up the rows above it, with adds, the numbers of those rows (W-802): it is named as a total (total,
   sub-total, gross, CTC or cost to company) and its amount is their sum, within a rupee for each row; it needs no decision. A
   row named as a total that is not the sum is returned, saying so. components: what a returned row can be mapped to. 400 for another account's draft or an unreadable workbook. Applying the preview to the draft is W-133b.
+
+  A workbook not read has `refusal.reason` `WORKBOOK_EMPTY`, `WORKBOOK_TOO_LARGE` or `WORKBOOK_NOT_READ` (W-858).
