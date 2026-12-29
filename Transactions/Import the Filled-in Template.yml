@@ -1,0 +1,34 @@
+info:
+  name: Import the Filled-in Template
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/transactions/template-imports?quarter=Q1"
+  params:
+    - name: quarter
+      value: Q1
+      type: query
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value: []
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The filled-in template (Transactions/Template | Download), its sheet for the `quarter` (W-861). All its trades are recorded, or on a
+  refusal none.
+
+  **Answers:** `recorded`, `alreadyRecorded` by an earlier upload, and `held` for an answer (Pending Trades).
+
+  **Refused (400):** `refusal.reason`, with the `row` as the spreadsheet numbers it, the `column`, and the `accepted` words where the cell
+  holds another (W-859). `TRADE_REFUSED` has the trade's own refusal in `refusal.trade`.

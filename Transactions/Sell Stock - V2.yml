@@ -39,3 +39,6 @@ docs: |-
 
   Refused for what it says (W-855): `refusal.reason`, such as `FIELD_MISSING` or `DATED_IN_THE_FUTURE`, with `field`, the field to
   correct; where that is `exchangeName`, `acceptedExchanges` lists the ones this kind of stock takes.
+
+  A trade that does not agree with what is on file of its stock (W-862) has `STOCK_NOT_ON_FILE`, `ASSET_TYPE_DIFFERS` with
+  `assetTypeOnFile`, `ISIN_NOT_ON_FILE`, or `ISIN_DIFFERS` with `isinOnFile`.

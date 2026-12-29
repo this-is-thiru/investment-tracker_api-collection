@@ -41,3 +41,6 @@ docs: |-
 
   An answer that does not fit has its own `refusal.reason` (W-856), such as `ALREADY_ANSWERED` or `STOCK_NOT_KNOWN`. With
   `WAITS_BEHIND_EARLIER`, `answerFirst` is the trade to answer before; with `MORE_ACCEPTED_THAN_TENDERED`, `mostShares` is the most.
+
+  `KEEP_RESIDUAL_OPENING` refused says why (W-863), such as `DATES_NOT_COVERED` or `MORE_FOUND_THAN_STATED`, with `sharesFound` and
+  `sharesStated` where the counts are the reason.
