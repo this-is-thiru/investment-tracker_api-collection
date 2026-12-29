@@ -35,3 +35,6 @@ settings:
 
 docs: |-
   `names` gives what a page calls each amount in the answer, by its code (W-818).
+
+  A change that cannot be tried is a 400 with `refusal`: `reason`, the `code` of the component, fund or term in the way, and
+  `cashAsEntered` where the pay as entered already leaves less than `cashFloor` (W-851).

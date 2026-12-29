@@ -27,6 +27,7 @@ docs: |-
   held trade, matched by ISIN alone (W-650c). Nothing is stored.
 
   **Answers:** `proposals`, each in the shape Confirm instruments takes; `unsettled`, each with why the lists do not settle it;
-  `unchanged`, how many are confirmed already as the lists have them.
+  `unchanged`, how many are confirmed already as the lists have them; `onFile`, by stock code, the name, kind, category and
+  underlying each proposed instrument has now, a new one being absent (W-853).
 
   **Authorisation:** `SUPER_USER`.

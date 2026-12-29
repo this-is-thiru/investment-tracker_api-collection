@@ -1,0 +1,20 @@
+info:
+  name: List the tax jobs (admin)
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/tax/jobs"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Every tax job by name, and whether it can be run now: `canRun` is false for the Gazette watch while its own switch is off (W-852).
+
+  **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/tax/jobs` — `SUPER_USER` only.

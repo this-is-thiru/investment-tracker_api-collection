@@ -39,3 +39,7 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+docs: |-
+  A loan that cannot be worked out is a 400 with `refusal`: `reason`, the `field` that is missing, and `mustExceed`, the amount the
+  payment or the total must be more than (W-850).

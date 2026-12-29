@@ -38,3 +38,4 @@ docs: |-
   `stored` and `replayed` values (`absent` where one side has none) and `hasV1OrFlowlessTrade`: the holding holds a
   trade from the removed V1 flow or from before trades recorded their flow, so a difference there is read against V1's
   rules (one lot per day, unpriced sales). An empty page means every replayed holding matches what is stored.
+  `stockName` and `accountHolderName` give the names behind the code and the id (W-854).
