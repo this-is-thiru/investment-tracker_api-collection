@@ -79,3 +79,5 @@ docs: |-
   **Superseding does not change `status`.** The window closes; the record stays `ACTIVE` because a
   superseded card must still price the trades inside its own window — a quarter uploaded in 2026 for
   2024 resolves against the 2024 card.
+
+  A refusal gives `refusal.reason`: `INVALID` with each of the card's `problems` (`kind`, `chargeCode`, `field`, `says`), `ALREADY_ON_FILE`, or `STARTS_BEFORE_THE_OPEN_CARD` with the two cards in `clashes` (W-884).

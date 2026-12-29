@@ -53,3 +53,5 @@ settings:
 docs: |-
   The open card a publish of this body would close (`closes`) and the last day it would price (`closesOn`), both absent where it
   replaces none, or the publish's own refusal (W-759). Nothing is written. `SUPER_USER` only.
+
+  A refusal gives `refusal.reason`: `INVALID` with each of the card's `problems` (`kind`, `chargeCode`, `field`, `says`), `ALREADY_ON_FILE`, or `STARTS_BEFORE_THE_OPEN_CARD` with the two cards in `clashes` (W-884).

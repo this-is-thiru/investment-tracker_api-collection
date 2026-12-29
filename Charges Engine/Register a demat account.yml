@@ -45,3 +45,5 @@ docs: |-
   path lists the accounts registered for a user.
 
   `amcFrequency` is `ANNUALLY` or `QUARTERLY`.
+
+  A refusal gives `refusal.reason`: `ALREADY_REGISTERED` (W-885).

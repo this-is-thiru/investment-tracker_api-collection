@@ -38,3 +38,5 @@ docs: |-
   **Authorisation:** `SUPER_USER`.
 
   Answers 400 if `endDate` precedes the card's own start date.
+
+  A refusal gives `refusal.reason`: `NOT_ON_FILE` or `ENDS_BEFORE_IT_STARTS` (W-884).

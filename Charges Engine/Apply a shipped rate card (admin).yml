@@ -33,3 +33,5 @@ docs: |-
 
   **Refusals (400):** no shipped file has the code; the card is not on file (seed it); applying it would make two cards of
   one scope overlap where they did not (names both). Back up the row first: deploy runbook §3.
+
+  A refusal gives `refusal.reason`: `NOT_SHIPPED`, `NOT_ON_FILE`, or `DAYS_OVERLAP` with each pair of cards in `clashes` (W-884).

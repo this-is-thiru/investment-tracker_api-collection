@@ -32,3 +32,5 @@ docs: |-
 
   An answer that does not fit has its own `refusal.reason` (W-856), such as `ALREADY_ANSWERED` or `STOCK_NOT_KNOWN`. With
   `WAITS_BEHIND_EARLIER`, `answerFirst` is the trade to answer before; with `MORE_ACCEPTED_THAN_TENDERED`, `mostShares` is the most.
+
+  A refusal gives `refusal.reason` `NOT_ON_FILE`, `EVENT_NOT_ON_FILE`, `CORRECTIONS_NOT_EXPECTED` or `ACCEPTED_SHARES_NOT_EXPECTED` too (W-886).

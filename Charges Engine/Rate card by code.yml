@@ -24,3 +24,5 @@ docs: |-
 
   **Endpoint:**
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/charges/charge-schedules/:scheduleCode`
+
+  A refusal gives `refusal.reason`: `NOT_ON_FILE` (W-884).

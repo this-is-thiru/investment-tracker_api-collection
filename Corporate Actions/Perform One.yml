@@ -29,3 +29,5 @@ docs: |-
 
   `skipReason` gives the reason of a skipped action as a code: `TRADES_WAITING`, `NOT_YET_DUE`, `EX_DATE_MISSING` or
   `HOLDING_NOT_RECONCILED` (W-836).
+
+  A refusal gives `refusal.reason` and the `event`: `ALLOTMENT_DATE_MISSING`, `RATIO_NOT_READ` or `RECORDED_ONLY` (W-883).

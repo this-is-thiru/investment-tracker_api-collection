@@ -44,3 +44,5 @@ docs: |-
 
   `KEEP_RESIDUAL_OPENING` refused says why (W-863), such as `DATES_NOT_COVERED` or `MORE_FOUND_THAN_STATED`, with `sharesFound` and
   `sharesStated` where the counts are the reason.
+
+  A refusal gives `refusal.reason` `NOT_ON_FILE`, `EVENT_NOT_ON_FILE`, `CORRECTIONS_NOT_EXPECTED` or `ACCEPTED_SHARES_NOT_EXPECTED` too (W-886).

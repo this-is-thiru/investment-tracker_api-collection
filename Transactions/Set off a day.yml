@@ -31,3 +31,5 @@ docs: |-
   is split and the rest stays a delivery. Do not call it for a share that was in the trade-for-trade segment that day: every such
   trade is delivered. Refused, changing nothing (400): no trade on that day, a buyback open that day, an entry made by a company
   event, or a holding the rebuild refuses. A second call answers `intradayQuantity` 0 and changes nothing.
+
+  A refusal gives `refusal.reason`: `NO_TRADE_THAT_DAY`, `NOT_ONLY_SHARES_TRADED`, `BUYBACK_OPEN`, or that of a holding that cannot be worked out again (W-886).

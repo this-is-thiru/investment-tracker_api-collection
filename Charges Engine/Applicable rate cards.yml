@@ -31,3 +31,5 @@ settings:
 docs: |-
   Supply the same body as Simulate a trade. The broker and statutory fields hold the matching cards for this
   event and date. Each can be absent independently. No charge is recorded.
+
+  A refusal gives `refusal.reason`, the `field`, and for a purchase its place in `lots`, counted from 0, as `lot` (W-885).

@@ -36,3 +36,5 @@ docs: |-
 
   **Refusals (400):** no shipped file matches the scrip and start date; the profile is not on file (seed it). Back up the
   row first: deploy runbook §3.
+
+  A refusal gives `refusal.reason`: `NOT_SHIPPED` or `NOT_ON_FILE` (W-884).

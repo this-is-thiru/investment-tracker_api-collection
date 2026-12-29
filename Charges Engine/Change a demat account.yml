@@ -37,3 +37,5 @@ docs: |-
 
   `accountId` is the `id` List my demat accounts gives. The body is the account as it becomes, whole: a `planCode` or `openedOn` left
   out is cleared. The broker and number cannot be changed: set a wrongly entered account `INACTIVE` and register the right one.
+
+  A refusal gives `refusal.reason`: `NOT_ON_FILE` (W-885).

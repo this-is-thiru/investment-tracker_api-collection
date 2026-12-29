@@ -101,3 +101,5 @@ docs: |-
   `NO_SCHEDULE` is a gap in the rate cards, while one under `CORPORATE_ACTION_EXEMPT` is correct.
 
   **Authentication:** bearer token. Nothing is persisted by this call.
+
+  A refusal gives `refusal.reason`, the `field`, and for a purchase its place in `lots`, counted from 0, as `lot` (W-885).

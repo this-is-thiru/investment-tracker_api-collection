@@ -49,3 +49,5 @@ docs: |-
   `brokerName`, `accountHolderId`, `status` (`REBUILT` / `UNCHANGED` / a `REFUSED_*` with its `reason`).
 
   `skipReason` gives the reason of a skipped action as a code (W-836).
+
+  A refusal gives `refusal.reason`: `BROKER_MISSING`, `NOT_A_QUARTERS_START`, or with the `event` `ALLOTMENT_DATE_MISSING` or `RATIO_NOT_READ` (W-883).
