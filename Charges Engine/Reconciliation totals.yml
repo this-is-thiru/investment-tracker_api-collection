@@ -15,4 +15,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  The totals and counts of the whole reconciliation, without its rows (W-665).
+  The totals and counts of the whole reconciliation, without its rows (W-665). `notEnteredCount` is the priced trades with no charge entered, which no total counts (W-872).
