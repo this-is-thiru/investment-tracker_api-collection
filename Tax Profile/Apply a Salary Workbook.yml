@@ -46,3 +46,6 @@ docs: |-
   the draft (naming the revision).
 
   That last one has `refusal.reason` `WORKBOOK_ALREADY_IMPORTED` and the `revision`; a 409 has its `reason` (W-822).
+
+  Rows in the way are listed in `refusal.rows`, as the spreadsheet numbers them, with the `reason`: `ROWS_UNDECIDED`,
+  `ROWS_DECIDED_TWICE`, `ROWS_NOT_ASKED`, `NOT_A_PAY_COMPONENT`, `ROW_WITHOUT_AMOUNT` or `SAME_COMPONENT_TWICE` (W-858).
