@@ -25,4 +25,5 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  Renames a draft in any status, a filed one included (W-747). Its entries, versions and `ETag` stay as they are. 400 on a blank label.
+  Renames a draft in any status, a filed one included (W-747). Its entries, versions and `ETag` stay as they are. 400 on a blank label,
+  or one past 200 characters (W-909).

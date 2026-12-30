@@ -26,3 +26,4 @@ settings:
 
 docs: |-
   A PAN already on file or a person another profile names is a 400 with `refusal.reason` `PAN_ON_FILE` or `HOLDER_TAKEN` (W-821).
+  A name past 200 characters is a 400 (W-909).
