@@ -1,0 +1,22 @@
+info:
+  name: Remove a Property Sale and Get It Back
+  type: http
+  seq: 67
+
+http:
+  method: DELETE
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/property-sales/:saleId"
+  params:
+    - name: saleId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Removes the sale as `Remove a Property Sale` does and answers the sale removed (W-933), so a page can offer to enter it again.

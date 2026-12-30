@@ -39,3 +39,6 @@ docs: |-
   A download that cannot be made as asked is refused with 400 and `refusal` (W-902): `reason` is `LIST_MISSING` or `LIST_NOT_KNOWN` for
   `entityName`, `COLUMN_NOT_KNOWN` for `selectedColumns`, or `FILTERS_NOT_TAKEN` where `holding-entries` is sent `queryFilters`; `unknown`
   holds the names not known and `accepted` the names that can be sent.
+
+  **As the page shows it (W-932):** for `assets` alone, `search` keeps the holdings whose code or name has each of its words, and `instrumentKind`,
+  such as `EXCHANGE_TRADED_FUND`, those of that kind. Left out, neither narrows; sent for another list, they are refused as `FILTERS_NOT_TAKEN`.

@@ -1,0 +1,18 @@
+info:
+  name: Reset Portfolio
+  type: http
+  seq: 68
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/reset"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Deletes every portfolio record of yours**, exactly as `Clear User Records` does, and answers how many rows of each table were deleted, under the names `Preview Deleting All Records` counts them by (W-936). It cannot be undone; another user's records are untouched.

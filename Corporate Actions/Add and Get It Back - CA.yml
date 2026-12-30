@@ -1,0 +1,33 @@
+info:
+  name: Add and Get It Back | CA
+  type: http
+  seq: 20
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/admin/corporate-actions/entries"
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "RELIANCE",
+        "stockName": "Reliance Industries Ltd",
+        "type": "BONUS",
+        "assetType": "EQUITY",
+        "description": "One new share for each share held",
+        "priority": 0,
+        "ratio": "1:1",
+        "exDate": "2024-10-28",
+        "recordDate": "2024-10-28",
+        "allotmentDate": "2024-10-30"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Authorisation:** `SUPER_USER`. Records the action as `Add | CA` does, under the same checks, and answers 201 with it as recorded, its `id` and `legs` included (W-934).
