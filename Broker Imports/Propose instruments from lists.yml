@@ -33,3 +33,6 @@ docs: |-
   **Authorisation:** `SUPER_USER`.
 
   A list that is not read gives `refusal`: `reason` (`NOT_A_KNOWN_LIST`, `ROW_NOT_READ` or `ANOTHER_EXCHANGES_PRICES`), `fileName` and `row` (W-880).
+
+  Each of `unsettled` gives a `code` beside its sentence: `HELD_ISIN_NOT_LISTED`, `STOCK_CODE_TAKEN` (with `takenStockCode`), `NOT_LISTED`,
+  `KIND_NOT_STATED` or `KINDS_DIFFER` (with the `kinds`) (W-915).

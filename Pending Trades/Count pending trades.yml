@@ -19,3 +19,4 @@ docs: |-
   How many of the caller's trades wait for an answer, by reason (W-712).
 
   **Answer:** a list of `reasonCode`, `count` and `valueRupees` (quantity times price, W-738), the reasons with a waiting trade alone; an empty list when nothing waits.
+  `search`, `brokerName`, `accountHolderId`, and `from` with `to` narrow the counts as they do the list (W-912).

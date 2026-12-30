@@ -39,3 +39,4 @@ docs: |-
 
   `intradayProfitByStock` is the profit of squared-off same-day trades, and `stocksNotSquaredOff` the stocks with a day whose bought and
   sold shares differ (W-838). `stockNames` gives the names of the stocks left out (W-840).
+  Each of `profitByStock` gives its stock's `instrumentKind` (W-913).
