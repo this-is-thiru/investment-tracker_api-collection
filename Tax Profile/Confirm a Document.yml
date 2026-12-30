@@ -33,3 +33,7 @@ docs: |-
   failed reading, one already confirmed, a row the reading cannot take, a correction that does not read, or the
   document's PAN (Form No. 130's Part A item 11, partA.employee.pan; the AIS's Part A PAN, partA.pan) missing or not
   the profile's. 503 while switched off.
+
+  A refusal has `refusal` (W-893): `reason` `NOT_THE_LATEST_READING`, `READING_FAILED` or `ALREADY_CONFIRMED`; or, with the `line`,
+  `PAN_OF_ANOTHER`, `PAN_NOT_READ`, `LINE_NOT_READ`, `LINE_NOT_WRITABLE`, `ACCEPTED_AND_CORRECTED`, `NOT_AN_AMOUNT`,
+  `NOT_A_PERIOD` or `NOT_YES_OR_NO`.

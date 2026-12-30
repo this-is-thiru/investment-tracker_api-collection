@@ -28,3 +28,5 @@ docs: |-
   is taken by its latest confirmed reading. Computed under the draft's elected regime, or the year's default; stored
   nowhere. 503 while app.tax.documents.enabled is off; 400 where the draft is not this account's or no certificate
   of its year is confirmed.
+
+  No confirmed certificate is `refusal.reason` `NO_PAPER_CONFIRMED` (W-894).

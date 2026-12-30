@@ -35,3 +35,5 @@ docs: |-
   A status that cannot follow the draft's own is a 400 with `refusal.reason` `STATUS_CANNOT_FOLLOW` (W-822).
 
   A regime the year does not offer is `REGIME_NOT_OFFERED`, with `regimesOffered` (W-867).
+
+  A missing `status` is `STATUS_MISSING`, and a `regimeCode` sent with another status than `ACTED_ON` is `REGIME_BEFORE_ACTING` (W-894).

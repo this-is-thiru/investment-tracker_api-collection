@@ -37,3 +37,6 @@ docs: |-
   account's profiles and a tax year whose pack has its layout (2026 on);
   otherwise 400 naming why. The same bytes again under the profile return the stored document with newlyStored false.
   Read in the background within a minute. 503 while app.tax.documents.enabled is false, as every profile yaml ships it.
+
+  A refused file has `refusal` (W-892): `reason` `TYPE_NOT_READ`, `YEAR_NOT_READ`, `EMPTY`, `TOO_LARGE` with `mostBytes`,
+  `MALWARE_FOUND`, `NOT_A_PDF`, `NOT_TEXT`, `PASSWORD_PROTECTED`, `NOT_READABLE`, `NO_PAGES`, or `TOO_MANY_PAGES` with `mostPages`.
