@@ -42,3 +42,7 @@ docs: |-
 
   A trade that does not agree with what is on file of its stock (W-862) has `STOCK_NOT_ON_FILE`, `ASSET_TYPE_DIFFERS` with
   `assetTypeOnFile`, `ISIN_NOT_ON_FILE`, or `ISIN_DIFFERS` with `isinOnFile`.
+
+  A trade dated before entries or company events already on file rebuilds the holding. A trade refused because it cannot be worked out again is a 400 with
+  `refusal`: `reason` `SHARES_GIVEN_OR_MOVED`, `RECORDED_IN_FIRST_FLOW`, `HISTORY_NOT_REPLAYED` or `SALE_SHORT_OF_SHARES` (with
+  `shortSales`), and `events`, the company events already applied after the trade's day, each with its `type` and `recordDate` (W-897).

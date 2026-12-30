@@ -21,3 +21,5 @@ settings:
 docs: |-
   Deletes an uploaded document for good: its file, every reading of it and any confirmation (W-742). What was entered in a draft
   stays. 400 where the document is not this account's; 503 while documents are switched off.
+
+  A paper that is not there, or is another account's, is a 400 with `refusal.reason` `NO_SUCH_DOCUMENT` (W-898).

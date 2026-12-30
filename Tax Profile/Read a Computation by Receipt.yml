@@ -23,3 +23,5 @@ docs: |-
   "Report of a Computation".
 
   **Endpoint:** `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/computations/:receipt` — 400 "This account holds no such receipt" where it is not this account's. The read is recorded in the access log.
+
+  A receipt that is not there, or is another account's, has `refusal.reason` `NO_SUCH_COMPUTATION` (W-898).

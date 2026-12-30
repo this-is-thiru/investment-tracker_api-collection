@@ -37,3 +37,5 @@ docs: |-
   A refusal has `refusal` (W-893): `reason` `NOT_THE_LATEST_READING`, `READING_FAILED` or `ALREADY_CONFIRMED`; or, with the `line`,
   `PAN_OF_ANOTHER`, `PAN_NOT_READ`, `LINE_NOT_READ`, `LINE_NOT_WRITABLE`, `ACCEPTED_AND_CORRECTED`, `NOT_AN_AMOUNT`,
   `NOT_A_PERIOD` or `NOT_YES_OR_NO`.
+
+  A paper that is not there, or is another account's, is a 400 with `refusal.reason` `NO_SUCH_DOCUMENT` (W-898).

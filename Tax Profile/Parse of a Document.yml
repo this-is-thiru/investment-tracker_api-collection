@@ -23,3 +23,5 @@ docs: |-
   outcome, rows (path, text read, value as text, confidence, page), unread text and notes; employeePan (the AIS's PAN for an AIS) MATCHES,
   DIFFERS or NOT_READ against the profile's PAN, which is never printed; and whether the reading is confirmed. Each
   call is recorded as a read of the document. 400 where the document is not this account's; 503 while switched off.
+
+  A paper that is not there, or is another account's, is a 400 with `refusal.reason` `NO_SUCH_DOCUMENT` (W-898).

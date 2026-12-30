@@ -49,3 +49,5 @@ docs: |-
   After commit, waiting sales for the receiving holding are retried. `released` lists the newly recorded trades, or `[]` if none went through.
 
   A refusal is a 400 with `refusal.reason`, a code, beside the sentence (W-842).
+
+  Where company events applied after the movement's day are in the way, `refusal.events` names each with its `type` and `recordDate` (W-897).

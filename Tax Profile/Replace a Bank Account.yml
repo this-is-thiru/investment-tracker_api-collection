@@ -38,3 +38,5 @@ docs: |-
 
   `bankName` and `kind` (`SAVINGS`, `TIME_DEPOSIT`, `CURRENT`, `POST_OFFICE`) are required; `ifsc`, `maskedNumber` and `nominatedForRefund` are optional. 400 where the profile holds no such record. `maskedNumber` is held masked: four or more `X`, `x` or `*`, then at most the account's last four digits (`XXXX1234`); any other shape is refused with 400.
   Setting `nominatedForRefund` to true clears the mark on this profile’s other accounts. Otherwise they keep their marks.
+
+  A record the taxpayer does not have is a 400 with `refusal.reason` `NO_SUCH_RECORD`; a taxpayer this account does not have, `NO_SUCH_PROFILE` (W-898).
