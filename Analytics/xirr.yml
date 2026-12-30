@@ -25,3 +25,5 @@ docs: |-
 
   With no return, `xirr` is 0, `converged` is false and `noReturnReason` says why (W-848): `TOO_FEW_CASH_FLOWS`, `ONE_WAY_CASH_FLOWS` or
   `NO_RATE_FOUND` (all on one day, or a loss too steep to say by the year). Otherwise `noReturnReason` is null.
+
+  A stock priced twice is a 400 with `refusal.fields` naming `currentPrices` (W-955).
