@@ -40,3 +40,5 @@ docs: |-
   A regime a late return can no longer choose is `REGIME_CHOSEN_TOO_LATE` (W-867).
 
   A missing regime is `REGIME_MISSING`, and a draft this account does not hold `NO_SUCH_DRAFT` (W-894).
+
+  Where a trade stands in the way, `refusal` also gives the stock's `stockName` (W-930).

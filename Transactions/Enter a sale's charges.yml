@@ -34,3 +34,5 @@ docs: |-
   charge engine priced, or STT left out where the exchange is not recorded.
 
   A refusal gives `refusal.reason`: `SALE_NOT_ON_FILE`, `PRICED_BY_RATE_CARD`, `NOTHING_TO_BREAK_DOWN`, or with the `side` `CODE_NOT_KNOWN`, `AMOUNT_NOT_IN_PAISE` or `STT_NEEDED` and the `chargeCode`, or `DOES_NOT_ADD_UP` with `enteredRupees` and `recordedRupees` (W-882).
+
+  The answer gives its `accountHolderName` (W-929).

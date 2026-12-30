@@ -24,3 +24,5 @@ settings:
 docs: |-
   Every trade, movement and transfer that was removed, the latest removed first (W-834): the `entry`, `removedAt` and any `reason`. It is
   narrowed by the parameters of "List Holding Entries".
+
+  Each `entry` gives its `accountHolderName` (W-929).

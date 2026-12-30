@@ -31,3 +31,5 @@ docs: |-
   lenderCertificateHeld. Conditions that are not documents, such as how a payment was made, are applied in the
   computation itself. Nothing is stored and no figure of the draft moves. 400 where the draft is not this account's or
   states no due date.
+
+  Each of `unsupportedTenancies` gives its `location`, and each of `unsupportedLoans` its `houseName`, absent where the house was given no name (W-931).

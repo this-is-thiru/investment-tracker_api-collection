@@ -38,3 +38,5 @@ docs: |-
   and, for `SALE_SHORT_OF_SHARES`, the `shortSales` (W-718).
 
   A refusal gives `refusal.reason` `NOT_ON_FILE`, `QUANTITY_NOT_ABOVE_NIL` or `PRICE_BELOW_NIL` too (W-886).
+
+  `accountHolderName` names the holder (W-929). In a refusal, each of `shortSales` gives the stock's `stockName` on file (W-927).

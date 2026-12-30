@@ -16,3 +16,5 @@ settings:
 
 docs: |-
   The import starts you have set (W-704): one for each broker and account holder, by broker. "Set the import start" sets one.
+
+  Each gives its `accountHolderName` (W-928).

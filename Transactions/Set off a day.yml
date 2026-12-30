@@ -33,3 +33,5 @@ docs: |-
   event, or a holding the rebuild refuses. A second call answers `intradayQuantity` 0 and changes nothing.
 
   A refusal gives `refusal.reason`: `NO_TRADE_THAT_DAY`, `NOT_ONLY_SHARES_TRADED`, `BUYBACK_OPEN`, or that of a holding that cannot be worked out again (W-886).
+
+  Each of `corrections` gives its `accountHolderName` (W-929).

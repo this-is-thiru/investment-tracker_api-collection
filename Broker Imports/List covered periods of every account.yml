@@ -17,3 +17,5 @@ settings:
 docs: |-
   Every broker and account holder with a file on record (W-723), by broker: `brokerName`, `accountHolderId` and the `coverage` that
   "List covered periods" answers for one of them.
+
+  Each account gives its `accountHolderName`, and each of `heldSales` the stock's `stockName` on file (W-928).

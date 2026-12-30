@@ -81,3 +81,5 @@ docs: |-
   `search` keeps the entries whose stock code or name holds every word, `side` trades bought (`BUY`) or sold (`SELL`), and
   `fromCorporateAction` the trades a corporate action made (`true`) or everything else (`false`) (W-832).
   Each entry gives its stock's `instrumentKind`, as on file now (W-913).
+
+  Each entry gives its `accountHolderName` (W-929).

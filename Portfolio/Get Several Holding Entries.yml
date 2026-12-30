@@ -39,3 +39,5 @@ docs: |-
   out. More than 200 ids answers 400.
 
   Optional instrumentKind selects the current register kind, for example COMPANY_SHARE, EXCHANGE_TRADED_FUND, REIT or INVIT. All supplied filters must match.
+
+  Each entry gives its `accountHolderName` (W-929).

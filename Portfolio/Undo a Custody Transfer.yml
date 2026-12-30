@@ -31,3 +31,5 @@ docs: |-
 
   **Answer:** `200 OK` with the transfer marked `voided: true` and its `lots` links.
   Each returned transfer has an empty `released` list.
+
+  The answer gives its `accountHolderName` (W-929).

@@ -33,3 +33,5 @@ docs: |-
   and after (W-716).
 
   Optional (W-916): `stockCode`, `brokerName` and `accountHolderId` of the trade corrected; an empty one is as if left out.
+
+  Each row gives its `accountHolderName` (W-929).

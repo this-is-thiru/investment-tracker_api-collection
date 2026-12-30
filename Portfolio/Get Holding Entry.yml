@@ -26,3 +26,5 @@ docs: |-
   `GET {{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/holding-entries/{id}`
 
   **Answer:** the entry, or 404 when it is unknown, voided or another user's.
+
+  The entry gives its `accountHolderName` (W-929).

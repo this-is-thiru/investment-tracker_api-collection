@@ -26,3 +26,5 @@ docs: |-
   Add the `accountHolderId` query parameter for another holder. Omit it to use the caller's own holder.
   On a broker tradebook upload, supply both `coversFrom` and `coversTo` multipart fields in yyyy-MM-dd
   format to declare its export period. Otherwise the first and last file dates determine the period.
+
+  Each of `heldSales` gives the stock's `stockName` on file (W-928).

@@ -51,3 +51,5 @@ docs: |-
   A refusal is a 400 with `refusal.reason`, a code, beside the sentence (W-842).
 
   Where company events applied after the movement's day are in the way, `refusal.events` names each with its `type` and `recordDate` (W-897).
+
+  `accountHolderName` and `counterpartyHolderName` name the two people, where both are holders of this login (W-929).

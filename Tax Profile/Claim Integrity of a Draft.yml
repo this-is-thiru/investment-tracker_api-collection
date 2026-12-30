@@ -35,3 +35,5 @@ docs: |-
   Beside `says` (W-847): `standing` (`FULLY_EVIDENCED`, `NOT_YET_EVIDENCED`, `RISES_WITH_LESS_EVIDENCE`); `missing`, each kind of proof not
   yet held with its `outstanding` `months` or `amount`; and on a rent row `unsupportedTenancies`, each with `tenancyId`, `from`, `to` and
   `gap` (`NOT_LINKED`, `PARTICULARS_NOT_ON_FILE`).
+
+  Each of `unsupportedTenancies` also gives its `location` (W-931).
