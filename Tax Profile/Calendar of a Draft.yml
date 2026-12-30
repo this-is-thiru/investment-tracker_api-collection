@@ -32,3 +32,5 @@ docs: |-
   nowhere. 400 where the draft is not this account's or states no due date.
   Each entry carries plainName, what a page calls its rule in place of the id: "Interest for a late return"; on a
   REGIME_ELECTION entry it is the regime moved to, "the old regime" (W-765).
+  A REGIME_ELECTION entry also carries regimeChange, each part apart: movesTo, withdraws and withdrawsName where the change withdraws an earlier
+  choice, and form where the choice is made in one; empty on every other entry (W-900). rule still joins them in one text.

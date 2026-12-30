@@ -40,6 +40,8 @@ docs: |-
   - `privacyNoticeVersion` (string, required): the `version` of the privacy notice the person read before consenting (W-250;
     DPDP Act s.5(1), s.6(10)). Run *Privacy / Read the Privacy Notice as JSON* first: it stores the version as
     `{{PRIVACY_NOTICE_VERSION}}`. A missing or older version is refused with 400, and nothing is stored. `refusal.reason` is then `PRIVACY_NOTICE_CHANGED` (W-844).
+  - An address that cannot be registered is refused with 400 and `refusal.reason` `EMAIL_NOT_ACCEPTED`, the same whether it is taken or held for
+    erasure, so the answer does not tell which (W-903).
 
   **Note:**
   - This request is similar to the 'Auth - register' request in the collection and follows the same structure for user registration.

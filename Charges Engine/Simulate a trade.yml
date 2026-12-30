@@ -103,3 +103,5 @@ docs: |-
   **Authentication:** bearer token. Nothing is persisted by this call.
 
   A refusal gives `refusal.reason`, the `field`, and for a purchase its place in `lots`, counted from 0, as `lot` (W-885).
+  Where two rate cards, or two charge profiles of the stock, would both price the trade, `refusal.reason` is `DAYS_OVERLAP` and `clashes` names
+  each two; for profiles `code` is the stock's code (W-904).

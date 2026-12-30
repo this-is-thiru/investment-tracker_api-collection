@@ -23,3 +23,4 @@ settings:
 
 docs: |-
   instrumentKind gives the current registered kind when known. An EQUITY without a kind is unclassified.
+  A stock the person has no purchase of is refused with 400 and `refusal.reason` `STOCK_NOT_HELD` (W-901).

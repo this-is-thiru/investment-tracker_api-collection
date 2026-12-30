@@ -31,4 +31,4 @@ docs: |-
 
   `enteredCharges` is what the user typed as the trade's charge, empty where nothing was typed (W-770).
 
-  Answers 400 with a readable message when no charge was recorded for that transaction.
+  Answers 400 with a readable message when no charge was recorded for that transaction, with `refusal.reason` `NO_CHARGES_RECORDED` (W-901).
