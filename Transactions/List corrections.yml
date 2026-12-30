@@ -1,0 +1,35 @@
+info:
+  name: List corrections
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/transactions/amendments"
+  params:
+    - name: stockCode
+      value: INFY
+      type: query
+      disabled: true
+    - name: brokerName
+      value: ZERODHA
+      type: query
+      disabled: true
+    - name: accountHolderId
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Purpose:**
+  The caller's past trade corrections, newest first, a page at a time (W-540k K2), each with the trade it corrected and its fields before
+  and after (W-716).
+
+  Optional (W-916): `stockCode`, `brokerName` and `accountHolderId` of the trade corrected; an empty one is as if left out.

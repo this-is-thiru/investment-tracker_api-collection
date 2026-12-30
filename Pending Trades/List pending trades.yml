@@ -15,6 +15,26 @@ http:
       value: EXCEEDS_HOLDING
       type: query
       disabled: true
+    - name: search
+      value: infy
+      type: query
+      disabled: true
+    - name: brokerName
+      value: ZERODHA
+      type: query
+      disabled: true
+    - name: accountHolderId
+      value: ""
+      type: query
+      disabled: true
+    - name: from
+      value: "2025-04-01"
+      type: query
+      disabled: true
+    - name: to
+      value: "2026-03-31"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:
@@ -31,3 +51,5 @@ docs: |-
   `EXCEEDS_HOLDING` identifies a broker sale held whole because the available lots on its date could not cover it.
   `reasonCode`, one or several separated by commas, keeps the trades waiting for those reasons alone (W-712).
   A sale short of shares gives `heldQuantity`, and `missingFrom` and `missingTo` where dates no file covers explain it (W-737).
+  `search` keeps the trades that hold every word typed, in the stock's code or name, the broker, buy or sell, or the day; `brokerName`,
+  `accountHolderId`, and `from` with `to` on the trade date narrow it further (W-912). Each trade gives its stock's `instrumentKind` (W-913).
