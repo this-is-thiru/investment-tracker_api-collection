@@ -29,3 +29,5 @@ docs: |-
 
   **Limits on an entry** (W-951, W-952, W-954): a number is a finite one; a quantity, price or amount is at most 1000000000000; a date is 1900-01-01 or
   later; a property's name is at most 200 characters, and a note or reason 1000.
+  The same limits hold for every other entry (W-955): an address or a stock's name is at most 1000 characters, a bank's name and an `idempotencyKey`
+  200, a grievance 10000. A chit's amounts have at most 11 digits before the point and 2 after it.

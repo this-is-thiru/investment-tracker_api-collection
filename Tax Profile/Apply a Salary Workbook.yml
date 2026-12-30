@@ -49,3 +49,5 @@ docs: |-
 
   Rows in the way are listed in `refusal.rows`, as the spreadsheet numbers them, with the `reason`: `ROWS_UNDECIDED`,
   `ROWS_DECIDED_TWICE`, `ROWS_NOT_ASKED`, `NOT_A_PAY_COMPONENT`, `ROW_WITHOUT_AMOUNT` or `SAME_COMPONENT_TWICE` (W-858).
+
+  An `employment` sent with `components` is `PAY_LINES_SENT` (W-955).
