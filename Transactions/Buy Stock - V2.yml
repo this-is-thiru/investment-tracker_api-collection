@@ -49,3 +49,6 @@ docs: |-
   A trade dated before entries or company events already on file rebuilds the holding. A trade refused because it cannot be worked out again is a 400 with
   `refusal`: `reason` `SHARES_GIVEN_OR_MOVED`, `RECORDED_IN_FIRST_FLOW`, `HISTORY_NOT_REPLAYED` or `SALE_SHORT_OF_SHARES` (with
   `shortSales`), and `events`, the company events already applied after the trade's day, each with its `type` and `recordDate` (W-897).
+
+  Also refused, with `field` (W-952, W-954): `AMOUNT_TOO_LARGE` past 1000000000000, `DATED_TOO_EARLY` before 1900-01-01, `TIME_ZONE_NOT_KNOWN`, and
+  `TEXT_TOO_LONG` past 200 characters for `orderId` or 1000 for `stockName` and `comment`. A `segment` of null is `DELIVERY`.
