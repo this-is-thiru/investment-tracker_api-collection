@@ -34,3 +34,5 @@ docs: |-
   holds another (W-859). `TRADE_REFUSED` has the trade's own refusal in `refusal.trade`.
 
   An empty heading is left out; a value under one is `VALUE_WITHOUT_HEADER`, its `column` the letter (W-868).
+
+  An empty file is `FILE_EMPTY`; a workbook with no sheet for the quarter and no header is `QUARTER_SHEET_MISSING` (W-953).

@@ -24,5 +24,8 @@ docs: |-
   **A request refused before its route runs**, on any route, is a 400 with `refusal` (W-908): `reason` is `FIELDS_NOT_VALID`, `BODY_MISSING`
   or `BODY_NOT_READABLE`, and `fields` lists each field or parameter to correct: `field`, `reason`, `needs` in words, and `accepted`, the
   values it takes where it takes only some. A field's `reason` is `MISSING`, `VALUE_NOT_ACCEPTED`, `WRONG_FORMAT`, `TOO_SMALL`, `TOO_LARGE`,
-  `TOO_MANY_DIGITS`, `TOO_LONG`, `ZERO_CHARACTER` (W-906), `FIELD_NOT_KNOWN` or `NOT_VALID`. A `page` past 10737418 is `TOO_LARGE`, and an
+  `TOO_MANY_DIGITS`, `TOO_LONG`, `TOO_EARLY`, `ZERO_CHARACTER` (W-906), `FIELD_NOT_KNOWN` or `NOT_VALID`. A `page` past 10737418 is `TOO_LARGE`, and an
   answer asked for in a format the route does not write is a 406 (W-907).
+
+  **Limits on an entry** (W-951, W-952, W-954): a number is a finite one; a quantity, price or amount is at most 1000000000000; a date is 1900-01-01 or
+  later; a property's name is at most 200 characters, and a note or reason 1000.

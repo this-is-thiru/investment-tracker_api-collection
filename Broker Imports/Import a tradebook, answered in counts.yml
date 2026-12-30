@@ -41,3 +41,5 @@ docs: |-
   `IPO_CREDIT_DATE_MISSING`, `BUYBACK_NOT_ON_FILE` or `IMPORT_START_NOT_SET`; `EVERY_STOCK_REFUSED` lists `refusedStocks` (W-824, W-825).
 
   Each of `refusedStocks` gives the stock's `stockName` on file (W-928).
+
+  An empty file is `FILE_EMPTY` (W-953).
