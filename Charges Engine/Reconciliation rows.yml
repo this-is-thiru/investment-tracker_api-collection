@@ -22,4 +22,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  The rows of the reconciliation, newest first, a page at a time (W-665). `only` is `DIFFERENT`, both figures known and not equal, or `UNRESOLVED`; leave it out for every row. Each row names its stock (W-874). A trade with no charge entered, as a broker's file leaves it, has no `entered` and no `delta`, and is in neither kind (W-872).
+  The rows of the reconciliation, newest first, a page at a time (W-665). `only` is `DIFFERENT`, both figures known and not equal, or `UNRESOLVED`; leave it out for every row. Each row names its stock (W-874). A trade with no charge entered, as a broker's file leaves it, has no `entered` and no `delta`, and is in neither kind (W-872). A row that is not compared has a `notComparedReason` beside its `note`: `CHARGES_NOT_WORKED_OUT`, `TRADE_NOT_ON_FILE` or `NO_CHARGE_ENTERED` (W-921).
