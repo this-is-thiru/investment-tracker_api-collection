@@ -51,3 +51,4 @@ docs: |-
   `skipReason` gives the reason of a skipped action as a code (W-836).
 
   A refusal gives `refusal.reason`: `BROKER_MISSING`, `NOT_A_QUARTERS_START`, or with the `event` `ALLOTMENT_DATE_MISSING` or `RATIO_NOT_READ` (W-883).
+  Each action and each holding gives the `stockName` on file, and each holding its `accountHolderName` (W-923).

@@ -32,3 +32,4 @@ docs: |-
 
   **Answer:** `holdings`, the shares held before and after by stock and broker, and `years`, the realised gain before and after. A
   correction that would be refused is refused here in the same words.
+  Each of `holdings` gives the stock's `stockName` and `instrumentKind` on file (W-922).

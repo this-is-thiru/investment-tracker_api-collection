@@ -36,3 +36,4 @@ docs: |-
 
   **Answer:** `holdings`, the shares held before and after by stock, broker and account holder, and `years`, each financial year's realised
   gain before and after. Only what differs is listed.
+  Each of `holdings` gives the stock's `stockName` and `instrumentKind` on file, and the `accountHolderName` (W-922).
