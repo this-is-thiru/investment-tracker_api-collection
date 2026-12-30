@@ -36,3 +36,5 @@ docs: |-
   row named as a total that is not the sum is returned, saying so. components: what a returned row can be mapped to. 400 for another account's draft or an unreadable workbook. Applying the preview to the draft is W-133b.
 
   A workbook not read has `refusal.reason` `WORKBOOK_EMPTY`, `WORKBOOK_TOO_LARGE` or `WORKBOOK_NOT_READ` (W-858).
+
+  Each returned row has a `code` beside its `why` (W-920): `NO_NAME`, `AMOUNT_NOT_A_FIGURE`, `NOT_THE_SUM`, `NAME_NOT_KNOWN` or `NO_AMOUNT`.

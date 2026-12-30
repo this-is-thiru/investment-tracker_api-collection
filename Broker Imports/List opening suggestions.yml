@@ -20,3 +20,6 @@ docs: |-
   would cover the held sales, or `null` with a `reason` when a corporate action that a run applies — a split, bonus,
   merger or demerger, among others — falls between `openOn` and the last held sale), and `pendingTradeIds`. Nothing is stored; confirm by posting an `OPENING_POSITION` movement
   through `POST /api/v1/me/portfolio/movements`.
+
+  `stockName` is the stock's name on file. Where there is a `reason`, `reasonCode` is `CORPORATE_ACTION_BETWEEN` and `eventsBetween` lists each event in
+  the way, oldest first, with its `corporateActionId`, `type` and `date` (W-918).
