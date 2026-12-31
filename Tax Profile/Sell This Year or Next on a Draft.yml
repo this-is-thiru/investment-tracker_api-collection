@@ -1,0 +1,40 @@
+info:
+  name: Sell This Year or Next on a Draft
+  type: http
+  seq: 83
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/sale-across-years"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "INFY",
+        "brokerName": "ZERODHA",
+        "exchangeName": "NSE",
+        "quantity": 10,
+        "price": 1500,
+        "soldOn": "2027-03-31",
+        "soldNextYearOn": "2027-04-01"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  One sale made in the draft's year or in the next, at the same price, over the tax of both years (W-965), with nothing sold.
+  soldOn is today when left out, soldNextYearOn the first day of the next tax year.
+  noSale, soldThisYear and soldNextYear each give both years; leftInHandOverBoth is the sale value less charges and less what the sale
+  adds to the two bills, and waitingSaves the two bills with the sale made this year less with it made next, below nil where waiting costs tax.
+  nextYearEstimated is true while the next year has no law of its own: this year's rates and limits are used, a guess.
+  leftOutOfNextYear lists what was entered this year and taken not to happen again. 400 as Try a Sale on a Draft, and where a day is
+  outside its year.
