@@ -1,0 +1,34 @@
+info:
+  name: Decide on a Step of a Plan
+  type: http
+  seq: 85
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/plan/decisions"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "kind": "PAYMENT",
+        "code": "DED-NPS-OWN",
+        "decision": "TURNED_DOWN"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Marks one step of the draft's plan (W-944) and answers the plan with it. kind and code are the step's own, as Plan of a Draft gives them.
+  decision is DONE, TURNED_DOWN or LATER; the last one on a step stands. A step turned down is left out of the best sets, and
+  decisions[].takingItBackSaves says what having it back would save. A step done or left for later stays; says tells where the draft does
+  not show a step marked done. The first decision on a draft also keeps the plan as it was before it (Changes to a Plan).
+  400 where the draft is not this account's or can no longer change, or its plan offers no such step.

@@ -1,0 +1,23 @@
+info:
+  name: Keep a Plan to Follow
+  type: http
+  seq: 87
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/plan/followed"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Keeps the plan as it is now, with what it was worked out from, in place of any kept before (W-945). Answers as Changes to a Plan.
+  400 where the draft is not this account's, can no longer change or is not ready to compute.
