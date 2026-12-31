@@ -1,0 +1,26 @@
+info:
+  name: Undo a Decision on a Plan
+  type: http
+  seq: 86
+
+http:
+  method: DELETE
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/plan/decisions/:decisionId"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+    - name: decisionId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Forgets a decision on a step (W-944) and answers the plan without it. decisionId is decisions[].id of the plan.
+  400 where the draft is not this account's or can no longer change, or holds no such decision.
