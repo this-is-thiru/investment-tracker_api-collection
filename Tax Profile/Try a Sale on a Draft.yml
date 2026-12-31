@@ -1,0 +1,42 @@
+info:
+  name: Try a Sale on a Draft
+  type: http
+  seq: 77
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/sale-what-if"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "INFY",
+        "brokerName": "ZERODHA",
+        "exchangeName": "NSE",
+        "quantity": 10,
+        "price": 1500,
+        "soldOn": "2026-12-31"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The draft's tax before and after a sale that is only tried (W-957), and the same sale on the first day all of its units are
+  long-term (W-958). The sale is made as a real one is and undone, so its lots, charges and refusals are a real sale's; nothing
+  is kept. price is the caller's own, since no market price is stored; soldOn is a day from today to the last of the draft's
+  year, today when left out.
+  sale gives each lot's gain and term, the charges (chargesPriced false where no rate card priced them in full), the year with
+  the sale, the change in the bill in the regime the person stands in and in the cheapest, and leftInHand: the sale value less
+  the charges and that change. fundSharesFrom names the earlier year a fund's holdings shares were estimated from, where the
+  year's own are not registered. waiting gives longTermFrom and the sale on that day, or says why there is none to compare.
+  notIncluded says what the figures leave out. 400 where the draft is not this account's, its taxpayer takes no trades, the day
+  is outside the year left, or the sale would be refused or would wait for an answer if it were made (WAITS_FOR_ANSWER).
