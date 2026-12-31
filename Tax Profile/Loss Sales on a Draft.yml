@@ -1,0 +1,42 @@
+info:
+  name: Loss Sales on a Draft
+  type: http
+  seq: 80
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/loss-sales"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "holdings": [
+          {
+            "stockCode": "INFY",
+            "brokerName": "ZERODHA",
+            "exchangeName": "NSE",
+            "quantity": 10,
+            "price": 1200
+          }
+        ],
+        "soldOn": "2026-12-31"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Which loss sales cut the draft's tax this year (W-960), with nothing sold. Give 1 to 20 holdings, each once, at your own price;
+  quantity left out means every unit that can be sold. soldOn is a day from today to the last of the draft's year, today when left out.
+  sales gives each holding sold by itself: the sale as Try a Sale on a Draft answers one, gain (below nil for a loss), lossSetOff and
+  lossLeft, and use: CUTS_TAX, MEETS_UNTAXED_GAINS (set against gains that bore no tax this year anyway), LEFT_OVER or NO_LOSS. A cut
+  under ₹10 is not counted. together is the year with all of them sold, whose saving can be less than the sales' own added up.
+  400 as Try a Sale on a Draft, and where a holding is named twice.

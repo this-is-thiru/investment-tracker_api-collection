@@ -1,0 +1,38 @@
+info:
+  name: Units Before Tax on a Draft
+  type: http
+  seq: 79
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/units-before-tax"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "stockCode": "INFY",
+        "brokerName": "ZERODHA",
+        "exchangeName": "NSE",
+        "price": 1500,
+        "soldOn": "2026-12-31"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  How many units of a holding can be sold before the draft's tax goes up (W-959), with nothing sold. price is the caller's own;
+  soldOn is a day from today to the last of the draft's year, today when left out.
+  held is what can be sold that day and units the most one sale can take with neither it nor a smaller one raising the bill, in the
+  regime the person stands in: every unit, else whole units. A rise under ₹10 is not counted, since rounding alone moves the bill a
+  little. sale is the sale of those units, null where even one raises it, and saleOfAll the sale of every unit, both as Try a Sale on
+  a Draft answers one. 400 where the draft is not this account's, its taxpayer takes no trades, the day is outside the year left, or
+  the sale would be refused or would wait for an answer if it were made.
