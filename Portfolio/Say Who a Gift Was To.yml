@@ -1,0 +1,30 @@
+info:
+  name: Say Who a Gift Was To
+  type: http
+  seq: 69
+
+http:
+  method: PUT
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/portfolio/movements/:id/relationship"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "relationship": "SPOUSE"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  What the receiver of a gift between two account holders was to the giver on the day of the gift (W-968): SPOUSE, SONS_WIFE or OTHER.
+  Either half of the gift takes it, and both keep it. The law counts the sale of a gift to a spouse or a son's wife as the giver's.
+  400 where the entry is not the user's (NOT_ON_FILE) or not such a gift (NOT_A_GIFT_BETWEEN_HOLDERS).

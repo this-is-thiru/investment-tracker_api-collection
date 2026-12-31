@@ -1,0 +1,27 @@
+info:
+  name: A Family's Year Together
+  type: http
+  seq: 89
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/families/year"
+  body:
+    type: json
+    data: |-
+      {
+        "drafts": ["", ""],
+        "everyAdultAgrees": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Several people's tax for one year side by side (W-967), with nothing kept. Give 2 to 6 drafts of one year, one for each person.
+  Each person: the year's bills, taxFreeGains left, losses for later years, deductions with room, and giftedSales with whose income each
+  sale of gifted shares is counted as (W-968). billAsItStands and billCheapest add the bills up; nobody is taxed as one with another.
