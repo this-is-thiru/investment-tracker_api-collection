@@ -1,0 +1,31 @@
+info:
+  name: Who in a Family Should Take a Step
+  type: http
+  seq: 90
+
+http:
+  method: POST
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/families/plan"
+  body:
+    type: json
+    data: |-
+      {
+        "drafts": ["", ""],
+        "everyAdultAgrees": true,
+        "sales": [
+          {"draftId": "", "sale": {"stockCode": "", "brokerName": "ZERODHA", "exchangeName": "NSE", "quantity": 1, "price": 1}},
+          {"draftId": "", "sale": {"stockCode": "", "brokerName": "ZERODHA", "exchangeName": "NSE", "quantity": 1, "price": 1}}
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Who should make a payment more than one person has room for, and who should sell (W-969), with nothing kept. Give 2 to 6 drafts of one
+  year. payments tries the same amount on each person, the family's cheapest bill first. sales is optional: one possible sale for each of
+  two or more people, the least cost for each rupee sold first; a sale that is refused comes last with why. best is left out below ₹10.
