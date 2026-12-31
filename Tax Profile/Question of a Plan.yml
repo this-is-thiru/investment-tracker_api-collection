@@ -1,0 +1,28 @@
+info:
+  name: Question of a Plan
+  type: http
+  seq: 81
+
+http:
+  method: GET
+  url: "{{INVESTMENT_TRACKER_SERVICE}}/api/v1/me/tax/drafts/:draftId/plan/question"
+  params:
+    - name: draftId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  The one missing fact that could change the draft's plan most (W-942). ask holds the question (asks), the part of the draft that
+  answers it (step), the sum supposed, taxAtStake (what following today's plan could cost, up to) and putAsideForNothing.
+  withoutMoney and withMoney are the two plans were the fact true: followingToday is the bill if today's plan is followed all the
+  same, bill the new plan's. mistakes is what people get wrong about it. ask is null where no fact that can be measured would
+  change the plan; says then gives the reason and next the first unanswered part whose effect is not measured. Marking a part
+  answered (/onboarding/answered) stops its question. Stored nowhere. 400 where the draft is not this account's or states no due
+  date.
